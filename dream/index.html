@@ -4,7 +4,7 @@
 <meta name="claude:search" content="เกมไขปริศนาและวางแผนภาษาไทย ผู้เล่นสืบเบาะแสจากห้องและคำพูดของลูกค้า ต่อเบาะแสหาต้นเหตุ แล้วเลือกเส้นทางกับของติดตัวพาเขาไปถึงฝัน มีหลายฉากจบ ภาพแนวกระดาษตัดสีสด เล่นในเบราว์เซอร์ได้ทุกเครื่อง">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="description" content="สืบ ต่อเบาะแส วางแผน แล้วลุ้นว่าเขาจะไปถึงฝันไหม เล่นได้เลยไม่ต้องลงแอป">
-<meta property="og:title" content="นักวางแผนฝัน"><meta property="og:description" content="ห้าลูกค้า ห้าความลับ เลือกคนที่คุณอยากช่วย"><meta property="og:image" content="https://vasuudomsub-stack.github.io/sangwian-dueat/dream/icon-512.png">
+<meta property="og:title" content="นักวางแผนฝัน"><meta property="og:description" content="เลือกคนที่คุณอยากช่วย ถาม จับคู่เบาะแส แล้ววางแผนให้เขาทีละข้อ"><meta property="og:image" content="https://vasuudomsub-stack.github.io/sangwian-dueat/dream/icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="นักวางแผนฝัน"><meta name="theme-color" content="#0f7f78">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,20 +37,20 @@ h1,h2{font-family:Chonburi,Loma,serif;font-weight:400;margin:0;line-height:1.3}
 h1{font-size:37px}h2{font-size:23px}
 p{margin:0}
 .say{background:var(--soft);border-radius:16px;padding:9px 13px 10px;flex:1 1 auto;min-height:92px;position:relative;width:100%}
-.say b{display:block;font-size:14px;color:var(--ac)}.say p{font-size:16.5px;line-height:1.5}.say .h{opacity:0}
-.say.nar p{font-family:Mali,Loma;font-weight:500;font-size:15.5px}
+.say b{display:block;font-size:14px;color:var(--ac)}.say p{font-size:18px;line-height:1.5}.say .h{opacity:0}
+.say.nar p{font-weight:400}
 .say .tap{position:absolute;right:12px;bottom:6px;font-size:13px;color:#6f5c7b}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.op{min-height:46px;border-radius:14px;background:#fff;border:2px solid var(--ac);padding:6px 12px;font-weight:600;font-size:15.5px;line-height:1.3;display:flex;align-items:center;gap:8px;width:100%}
+.op{min-height:50px;border-radius:14px;background:#fff;border:2px solid var(--ac);padding:6px 12px;font-weight:600;font-size:16.5px;line-height:1.3;display:flex;align-items:center;gap:8px;width:100%}
 .op .ic{color:var(--ac)}.op:active{background:var(--soft)}.op:disabled{border-color:#e3dae7;color:#988aa1;cursor:default}.op:disabled .ic{color:#c4b8cb}
 .go{min-height:52px;border-radius:26px;background:var(--ac);color:#fff;font-weight:700;font-size:17px;padding:8px 20px;text-align:center;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
 .go:active{filter:brightness(.88)}.go:disabled{background:#d8cfdd;color:#6f6178}
 .gh{min-height:52px;border-radius:26px;font-weight:600;font-size:15px;padding:8px 15px;background:var(--soft);display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.2;text-align:center}
 .row{display:flex;gap:8px;align-items:center}.push{margin-top:auto}
 .tea{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600;white-space:nowrap}.tea .ic{width:19px;height:19px;color:#ddd3e2}.tea .f .ic{color:#c8532a}
-.hint{font-size:14px;line-height:1.4;color:#5d4b69}
+.hint{font-size:15.5px;line-height:1.4;color:#5d4b69}
 /* ฉาก */
-.hot{cursor:pointer}.hot .dot{animation:dot 1.8s infinite}.hot.done .dot{display:none}.hot:focus-visible>rect{stroke:#fff;stroke-width:3}
+.hot{cursor:pointer}g:not(.hot)>.dot{display:none}.hot .dot{animation:dot 1.8s infinite}.hot.done .dot{display:none}.hot:focus-visible>rect{stroke:#fff;stroke-width:3}
 @keyframes dot{50%{opacity:.35}}
 .steam{animation:st 2.6s ease-in-out infinite}@keyframes st{50%{transform:translateY(-4px);opacity:.5}}
 .buzz{animation:st .3s infinite}
@@ -67,7 +67,7 @@ p{margin:0}
 .clue{background:#fff;border-radius:5px;padding:8px 9px;font-family:Mali,Loma;font-weight:500;font-size:14px;line-height:1.35;display:flex;gap:7px;align-items:flex-start;min-height:64px;box-shadow:0 3px 0 rgba(43,24,54,.22);width:100%}
 .clue:nth-child(odd){transform:rotate(-.8deg)}.clue:nth-child(3n){transform:rotate(.9deg)}
 .clue .ic{color:var(--ac);margin-top:1px}.clue.on{background:var(--ink);color:#fff}.clue.on .ic{color:#fff}.clue em{font-style:normal;font-size:13px;display:block;color:#a02448;font-weight:700}.clue.on em{color:#ffc0cd}
-.thr{display:flex;gap:9px;align-items:flex-start;border-top:2px solid var(--soft);padding-top:8px;line-height:1.4;font-size:15px}.thr .ic{color:#e2445c;margin-top:1px}.thr b{display:block;font-size:16px;line-height:1.3}
+.thr{display:flex;gap:9px;align-items:flex-start;padding:0 2px;line-height:1.4;font-size:15px}.thr .ic{color:#0f6e43;margin-top:1px}.thr b{display:block;font-size:16px;line-height:1.3}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* แผนที่ */
 #map{position:absolute;inset:0;background:linear-gradient(#bfeee6,#fff3c4 62%,#ffd6a0)}
@@ -95,7 +95,7 @@ p{margin:0}
 .spot{position:absolute;border-radius:16px;box-shadow:0 0 0 3000px rgba(43,24,54,.72),0 0 0 4px #ffc928}
 .bub{position:absolute;background:#fff;border-radius:18px;padding:12px 14px 10px;font-size:17px;line-height:1.45;font-weight:600}
 .bub .row{justify-content:space-between;margin-top:8px}.bub button{min-height:44px;border-radius:22px;padding:4px 16px;font-size:15px;font-weight:700}
-#cn{background:var(--ac);color:#fff}#cx{font-weight:400;color:#5d4b69;padding:4px 2px;font-size:14px}
+#cn{background:var(--ac);color:#fff}#cx{font-weight:400;color:#5d4b69;padding:0 2px;font-size:14px}
 .hqb{float:right;margin:-3px -7px 2px 6px;min-height:36px;padding:2px 12px;border-radius:18px;background:#fff;font-weight:600;font-size:14px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g3 .gh{font-size:14px;padding:6px 8px;gap:6px}
 .cast{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
@@ -103,6 +103,19 @@ p{margin:0}
 .fc i{width:60px;height:60px;border-radius:50%;border:4px solid;overflow:hidden;display:grid;place-items:end center;box-shadow:0 4px 0 rgba(43,24,54,.25)}.fc svg{width:52px;height:50px;display:block}
 .fc b{font-size:14px;margin-top:6px;white-space:nowrap}.fc small{font-size:13px;color:#5d4b69;white-space:nowrap}
 .nm{pointer-events:none}
+.now{background:var(--ink);color:#fff;border-radius:14px;padding:9px 14px 10px;line-height:1.35;flex:none}.now b{display:block;font-size:18px}.now span{font-size:15px}.now .cups{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.now .tea .ic{color:#75638a}.now .tea .f .ic{color:#ffc928}
+.got{display:flex;gap:10px;align-items:center;background:#fff3c4;border-radius:14px;padding:9px 13px;font-size:16px;line-height:1.35}.got b{display:block;font-size:14px;color:#8a5a00}.got .ic{width:28px;height:28px;color:#8a5a00}
+.fact{background:#fff3c4;border-radius:16px;padding:12px 16px 14px}.fact p{font-size:17.5px;line-height:1.5}
+.wide{flex:1}.clue.tipc{box-shadow:0 0 0 4px #ffc928,0 3px 0 4px rgba(43,24,54,.3)}
+.stp{display:flex;gap:11px;align-items:center;width:100%;border:2px solid var(--ac);border-radius:16px;padding:6px 12px;font-size:15px;line-height:1.3;background:#fff}.stp>.ic{width:30px;height:30px;color:var(--ac)}.stp b{display:block;font-size:17.5px}.stp small{display:block;font-size:14px;color:#a02448;font-weight:600}.stp:active,.stp.was{background:var(--soft)}
+.bubs{background:#fff;border-radius:18px;padding:9px 15px;font-size:16px;line-height:1.4;font-weight:600;max-width:330px;box-shadow:0 4px 0 rgba(43,24,54,.2)}
+#panel.wiz{height:calc(var(--ph) + 80px);gap:8px}#panel.pack{height:calc(var(--ph) + 40px)}.land #panel.wiz,.land #panel.pack{height:100%}
+.todo{grid-template-columns:1fr;gap:6px;padding-bottom:8px}.td{background:#fff;border-radius:12px;padding:4px 12px 6px;font-size:14.5px;line-height:1.35}.td>.row{justify-content:space-between}.td>.row b{font-size:15.5px}.td p{display:flex;gap:7px;align-items:flex-start;color:#2352a8}.td p.c{color:#0f6e43}.td p.u{color:#5d4b69}.td .ic{width:19px;height:19px;margin-top:1px}
+.chg{font-size:14px;font-weight:600;color:#5d4b69;text-decoration:underline;padding:8px 6px;margin:-8px -6px}
+.bag{grid-template-columns:1fr 1fr}.land .bag{grid-template-columns:repeat(3,1fr)}.it{height:auto;min-height:44px;display:flex;align-items:center;gap:8px;padding:4px 10px;font-weight:600;font-size:14.5px;line-height:1.25;border-color:var(--ac);color:var(--ink)}.it .ic{color:var(--ac)}.it.on .ic{color:#fff}
+.pack .inf{min-height:50px;flex:none;font-size:15.5px}.md{font-size:14.5px}
+.land .stp{padding:5px 11px;font-size:14px;line-height:1.3}.land .stp b{font-size:16.5px}.land .wiz .now{padding:6px 14px}.land .wiz .now b,.land .wiz .now span{display:inline;margin-right:8px}
+#panel.pack{height:calc(var(--ph) + 42px)}#panel.pack .now{padding:7px 14px}#panel.pack .bag{gap:6px}#panel.pack{gap:8px}.land #panel.pack{height:100%}
 /* จบ */
 .end h2{font-size:25px}#panel.end{height:auto;min-height:var(--ph);max-height:66%}.land #panel.end{height:100%;max-height:none}#panel.plan{height:calc(var(--ph) - 18px)}.land #panel.plan{height:100%}.big p{font-size:18.5px}.end p{font-size:16px;line-height:1.55}.les{font-family:Mali,Loma;font-weight:700;color:var(--ac);font-size:16px!important}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#8a5a00}.tag .ic{width:18px;height:18px}.tag .ic path{fill:#ffc928;stroke:#c98a00}
@@ -158,7 +171,7 @@ const CASES = [
     { id: 'gift', t: 'เงินไม่ได้หมดกับตัวบีม', s: 'กับตัวเองเขาประหยัดสุดๆ เงินไหลออกไปหาคนอื่นต่างหาก', p: ['shoes+bill', 'shoes+fridge', 'bill+fridge', 'shoes+payday', 'fridge+payday', 'bill+payday'], rev: ['party', 'leak'] },
     { id: 'fear', t: 'บีมกลัวความเงียบ', s: 'เลี้ยงแล้วมีคนคุย ไม่เลี้ยงแล้วเงียบ เขาเลยเลี้ยงต่อไปเรื่อยๆ', p: ['quiet+payday', 'quiet+bill', 'quiet+shoes', 'quiet+photo'], rev: ['lone', 'party'] },
     { id: 'real', t: 'ความหรูเป็นแค่ฉาก', s: 'ของที่เขาโชว์ไม่ใช่ของที่เขาอยากได้ ห้องหรูจะกลายเป็นภาระ', p: ['sun+lux', 'sun+photo', 'lux+fridge', 'photo+fridge', 'photo+lux'], rev: ['load'] },
-    { id: 'debt', t: 'บีมหลบหน้าน้าเพราะอาย', s: 'เขาไม่ได้ลืมคืนเงิน เขาแค่อายที่คืนได้ทีละนิด มีเส้นทางใหม่เปิดบนแผนที่', p: ['env+aunt', 'env+quiet', 'env+payday'], rev: ['shame'], open: 1 }],
+    { id: 'debt', t: 'บีมหลบหน้าน้าเพราะอาย', s: 'เขาไม่ได้ลืมคืนเงิน เขาแค่อายที่คืนได้ทีละนิด ตอนวางแผนจะมีทางเลือกใหม่ให้เขา', p: ['env+aunt', 'env+quiet', 'env+payday'], rev: ['shame'], open: 1 }],
   causes: [
     { t: 'บีมช้อปให้ตัวเองเพลินไปหน่อย', m: 'ok', say: 'อ๋อ… ครับ คงงั้นมั้ง (บีมก้มมองรองเท้าคู่เก่าของตัวเอง แล้วไม่พูดอะไรต่อ)' },
     { t: 'บีมใช้เงินซื้อความรู้สึกว่ามีคนรัก', ok: 1, m: 'sad', say: '…พี่ ผมไม่เคยพูดคำนี้ออกมาเลยนะ แต่ใช่ครับ ผมกลัวว่าถ้าไม่จ่าย จะไม่มีใครอยู่' },
@@ -236,7 +249,7 @@ const CASES = [
     { id: 'lend', t: 'เงินไปอยู่กับคนที่มาขอยืม', s: 'ใครเดือดร้อนก็มาหาครู และจะมีคนมาอีกแน่ๆ', p: ['book+jar', 'slip+jar', 'book+slip', 'book+gone', 'slip+gone', 'book+cups', 'gone+jar'], rev: ['ask'] },
     { id: 'sorry', t: 'ครูกลัวคนอื่นผิดหวัง มากกว่ากลัวจน', s: 'ทวงก็ไม่กล้า ปฏิเสธก็ไม่กล้า แม้แต่บอกราคาก็ไม่กล้า', p: ['draft+free', 'draft+book', 'draft+slip', 'free+slip', 'free+jam', 'free+book', 'free+than'], rev: ['mute', 'give'] },
     { id: 'trap', t: '“เซ็นเป็นพิธี” ไม่มีอยู่จริง', s: 'เซ็นค้ำแล้ว ถ้าเขาไม่จ่าย ครูต้องจ่ายแทน เรื่องนี้ครูไม่กล้าปฏิเสธเหมือนเดิม', p: ['guar+slip', 'guar+draft', 'guar+book', 'guar+free', 'guar+jar'], rev: ['sign', 'ask'] },
-    { id: 'back', t: 'บีมไม่ได้หนี เขาแค่อาย', s: 'น้ารอหลาน หลานก็รอความกล้า มีเส้นทางใหม่เปิดบนแผนที่', p: ['draft+gone', 'env1+gone', 'env1+book', 'env1+slip', 'env1+draft'], rev: ['mute'], open: 1 }],
+    { id: 'back', t: 'บีมไม่ได้หนี เขาแค่อาย', s: 'น้ารอหลาน หลานก็รอความกล้า ตอนวางแผนจะมีทางเลือกใหม่ให้เขา', p: ['draft+gone', 'env1+gone', 'env1+book', 'env1+slip', 'env1+draft'], rev: ['mute'], open: 1 }],
   causes: [
     { t: 'ครูเก็บเงินไม่เป็น', m: 'sad', say: 'นั่นสิคะ ครูก็ว่าอย่างนั้น ขอโทษนะคะ (ครูปิดสมุดฝากเงินที่ฝากครบยี่สิบปีลงเบาๆ)' },
     { t: 'ครูหมดเงินไปกับของชงกาแฟ', m: 'ok', say: 'เอ๊ะ ครูไม่เคยซื้อเลยนะคะ แต่… ถ้าคุณว่าอย่างนั้นก็คงใช่ค่ะ เกรงใจ' },
@@ -315,8 +328,8 @@ const CASES = [
     { id: 'trick', t: 'รีบ ลับ และให้ชิมกำไรก่อน', s: 'สามอย่างนี้มาด้วยกันเมื่อไร คือสูตรของมิจฉาชีพ', p: ['rush+hush', 'hush+pass', 'rush+pass'], rev: ['bait', 'loss'] },
     { id: 'shy', t: 'ยายกับหลานต่างเกรงใจกัน', s: 'ขวัญไม่ได้ลืม ยายก็ไม่ได้อยากให้ลืม แค่ไม่มีใครโทรก่อน', p: ['shift+cal', 'shift+plate', 'never+cal', 'shift+never', 'shift+care'], rev: ['burden'] },
     { id: 'taste', t: 'ของที่ขวัญอยากได้ อาจไม่ใช่เงิน', s: 'หลานเคยขอสูตรขนมตั้งแต่เด็ก แต่ยายยังไม่เคยถามอีกเลย', p: ['khanom+never', 'khanom+shift', 'khanom+cal'], rev: ['fog'] },
-    { id: 'copy', t: 'ข้อความเดียวกัน ส่งทั้งซอย', s: 'คำหวานของธันเป็นข้อความสำเร็จรูป ยายไม่ได้เจอเรื่องนี้คนเดียว มีเส้นทางใหม่เปิดบนแผนที่', p: ['than2+morn', 'than2+care', 'than2+lane', 'lane+morn', 'lane+care'], rev: ['bait', 'loss'], open: 1 },
-    { id: 'face', t: '“ธัน” ไม่มีตัวตน!', s: 'หนุ่มในรูปคือบีม! รถคันนั้นเขายืมถ่ายด้วยซ้ำ มีคนขโมยรูปบีมมาใช้ มีเส้นทางใหม่เปิดบนแผนที่', p: ['prof+car1'], rev: ['bait', 'loss'], open: 1 }],
+    { id: 'copy', t: 'ข้อความเดียวกัน ส่งทั้งซอย', s: 'คำหวานของธันเป็นข้อความสำเร็จรูป ยายไม่ได้เจอเรื่องนี้คนเดียว ตอนวางแผนจะมีทางเลือกใหม่ให้เขา', p: ['than2+morn', 'than2+care', 'than2+lane', 'lane+morn', 'lane+care'], rev: ['bait', 'loss'], open: 1 },
+    { id: 'face', t: '“ธัน” ไม่มีตัวตน!', s: 'หนุ่มในรูปคือบีม! รถคันนั้นเขายืมถ่ายด้วยซ้ำ มีคนขโมยรูปบีมมาใช้ ตอนวางแผนจะมีทางเลือกใหม่ให้เขา', p: ['prof+car1'], rev: ['bait', 'loss'], open: 1 }],
   causes: [
     { t: 'ยายอยากได้กำไรเยอะๆ', m: 'sad', say: 'ยายจะเอาไปทำอะไรลูก ปีหน้าก็แปดสิบแล้ว (ยายเลื่อนจานที่สองไปเก็บเงียบๆ)' },
     { t: 'ยายเหงา แต่ไม่อยากเป็นภาระใคร', ok: 1, m: 'sad', say: '…หนูนี่ ตาดีกว่ายายเยอะเลยนะ (ยายจับมือคุณไว้) ยายรู้ว่ามันแปลกๆ ลูก แต่ถ้าเลิกคุยกับเขา ตอนเช้าก็ไม่เหลือใครแล้ว' },
@@ -402,7 +415,7 @@ CASES.push({
     { id: 'one', t: 'ทั้งอู่ยืนอยู่บนคนคนเดียว', s: 'ถ้าเขาหายไปหนึ่งเดือน เงินก็หยุด และไม่มีใครรู้แม้แต่รหัสตู้เซฟ', p: ['wall+six', 'wall+month', 'six+month', 'wall+rest', 'six+rest', 'er+month'], rev: ['shut', 'mess', 'load'] },
     { id: 'echo', t: 'เขากำลังทำเหมือนพ่อของเขา', s: 'พ่อปิดไว้จนล้ม ลูกก็กำลังปิดไว้เหมือนกัน เพราะกลัวว่าถ้าพูดออกมา ทุกคนจะล้มตาม', p: ['dad+nut', 'dad+er', 'dad+rest', 'dad+six'], rev: ['proud', 'faint'] },
     { id: 'son', t: 'ยังไม่มีใครถามอาร์มเลย', s: 'ป้ายสั่งไว้แล้ว แต่ไม่กล้าแขวน เพราะไม่รู้ว่าลูกจะรับแบบไหน', p: ['paint+noask', 'sign+noask', 'sign+paint', 'dad+sign'], rev: ['fit'] },
-    { id: 'seen', t: 'คืนนั้น ขวัญเป็นคนวัดความดันให้เขา', s: 'มีคนที่โกเมธยอมฟังอยู่แล้วหนึ่งคน มีเส้นทางใหม่เปิดบนแผนที่', p: ['er+nut', 'er+shift1', 'nut+shift1', 'rest+shift1'], rev: ['proud'], open: 1 },
+    { id: 'seen', t: 'คืนนั้น ขวัญเป็นคนวัดความดันให้เขา', s: 'มีคนที่โกเมธยอมฟังอยู่แล้วหนึ่งคน ตอนวางแผนจะมีทางเลือกใหม่ให้เขา', p: ['er+nut', 'er+shift1', 'nut+shift1', 'rest+shift1'], rev: ['proud'], open: 1 },
     { id: 'gang', t: 'รถที่ครูอ้อยเกือบค้ำ คือรถซากคันนั้น', s: 'โกเมธช่วยคนในซอยไว้โดยไม่รู้ตัว คนที่ดูแลทุกคนขนาดนี้ จะยอมรับยากเวลามีใครมาดูแลเขา', p: ['wreck+guar1'], rev: ['proud'] }],
   causes: [
     { t: 'โกเมธงก ไม่อยากจ่ายค่าหมอ', m: 'shock', say: 'ผมไม่ได้งก! เดือนก่อนลูกน้องคลอดลูก ผมออกค่าโรงพยาบาลให้ทั้งหมด! …แล้วทำไมคุณทำหน้าแบบนั้น' },
@@ -468,7 +481,7 @@ CASES.push({
       { t: 'เตรียมงานกันสองคน เหนื่อยไหมครับ', k: 'h', tr: 1, m: 'sad|sad', say: 'พลอย: …เหนื่อยค่ะ นัท: เหนื่อยเหรอ? พลอย: นัทล่ะ? นัท: …เหนื่อยเหมือนกัน (สองคนนี้เพิ่งรู้เรื่องนี้พร้อมคุณ)' },
       { t: 'คนจัดงานมีสัญญาหรือหน้าร้านไหมครับ', k: 's', tr: 0, clue: 'paper', m: 'worry|worry', say: 'นัท: เขาบอกว่าไม่ต้องมีสัญญาครับ เพราะ “เราเป็นครอบครัวเดียวกันแล้ว” พลอย: ฟังดูอบอุ่นดี… ใช่ไหมคะ? ใช่ไหม?' }] }],
   clues: {
-    hotel: { ic: 'tower', t: 'โน้ตบนใบจอง “เพื่อนัท” กับ “เพื่อพลอย”' }, helmet: { ic: 'hand', t: 'มีหมวกกันน็อก แต่ไม่มีมอเตอร์ไซค์' },
+    hotel: { ic: 'tower', t: 'โน้ตบนใบจอง “เพื่อนั⁠ท” กับ “เพื่อพลอย”' }, helmet: { ic: 'hand', t: 'มีหมวกกันน็อก แต่ไม่มีมอเตอร์ไซค์' },
     yoga: { ic: 'moon', t: 'พลอยแอบทำกะดึก บอกว่าไปโยคะ' }, cat: { ic: 'house', t: 'บ้านหลังเล็กหลังเดียวกัน ถูกวงด้วยปากกาสองสี' },
     ring: { ic: 'ring', t: 'แหวนที่นัทซ่อนไว้ จ่ายสดทั้งวง' }, small: { ic: 'heart', t: 'ตอบพร้อมกันว่าอยากแต่ง “เล็กๆ”' },
     point: { ic: 'chat', t: 'พลอยชี้นัท นัทชี้พลอย ไม่มีใครเสนอโรงแรม' }, dunno: { ic: 'lock', t: 'ไม่เคยบอกกันว่ามีเงินเท่าไร' },
@@ -483,7 +496,7 @@ CASES.push({
     { id: 'home', t: 'ฝันจริงของทั้งคู่คือบ้านหลังเดียวกัน', s: 'ปากกาคนละสี บ้านหลังเดียว แต่ถ้าเงินหมดไปกับงานวันเดียว บ้านก็หายไปด้วย', p: ['cat+small', 'cat+hotel', 'cat+yoga', 'cat+mom', 'cat+ring', 'cat+after'], rev: ['empty', 'debt'] },
     { id: 'purse', t: 'ไม่เคยเปิดกระเป๋าให้กันดู', s: 'ที่เงินไม่ลงตัว เพราะไม่มีใครรู้ว่ามีอยู่เท่าไรจริงๆ', p: ['dunno+yoga', 'dunno+ring', 'dunno+helmet', 'dunno+hotel', 'dunno+after', 'dunno+bike1'], rev: ['secret'] },
     { id: 'day', t: 'งานวันเดียว แต่จ่ายไปอีกนาน', s: 'สี่ร้อยที่ ถ้ายืมเขามาจัด วันรุ่งขึ้นทั้งคู่จะเริ่มชีวิตคู่ด้วยหนี้', p: ['after+hotel', 'after+list'], rev: ['empty', 'debt'] },
-    { id: 'than', t: '“ธัน” คนจัดงานที่ไม่มีใครเคยเจอ', s: 'เร่งให้โอน แต่ไม่มีสัญญา ไม่มีหน้าร้าน คนในซอยก็เคยโดนทักแบบนี้ ครูอ้อยน่าจะช่วยได้ มีเส้นทางใหม่เปิดบนแผนที่', p: ['plan+than3', 'plan+rush1', 'plan+paper', 'paper+rush1', 'paper+than3'], rev: ['fake'], open: 1 }],
+    { id: 'than', t: '“ธัน” คนจัดงานที่ไม่มีใครเคยเจอ', s: 'เร่งให้โอน แต่ไม่มีสัญญา ไม่มีหน้าร้าน คนในซอยก็เคยโดนทักแบบนี้ ครูอ้อยน่าจะช่วยได้ ตอนวางแผนจะมีทางเลือกใหม่ให้เขา', p: ['plan+than3', 'plan+rush1', 'plan+paper', 'paper+rush1', 'paper+than3'], rev: ['fake'], open: 1 }],
   causes: [
     { t: 'ทั้งคู่ใช้เงินเกินตัว', m: 'shock|worry', say: 'พลอย: เกินตัว?! เรากินไข่ต้มกันมาสามเดือนแล้วค่ะ! นัท: ไข่ของผมสุกไม่เท่ากันด้วยครับ' },
     { t: 'ครอบครัวกดดันให้จัดงานใหญ่', m: 'worry|ok', say: 'นัท: แม่ผมถามแค่เรื่องที่จอดรถไถครับ พลอย: แม่หนูก็ไม่เคยขออะไรเลย… เอ๊ะ แล้วใครขอ' },
@@ -758,20 +771,15 @@ const A = $('#art'), N = $('#panel'), app = $('#app');
 const on = (sel, f, root = app) => $$(sel, root).forEach(b => { b.onclick = e => { e.stopPropagation(); sfx.tap(); f(b, e); }; if (b.tagName === 'g') b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(b, e); } }; });
 function look(c) { app.style.setProperty('--bg', c?.bg || '#17a598'); app.style.setProperty('--ac', c?.ac || '#0f6e68'); document.body.style.background = c?.ac || '#0f7f78'; }
 const hearts = () => Array.from({ length: 5 }, (_, i) => `<span class="${i < S.tr ? 'f' : ''}">${ic('heart')}</span>`).join('');
-const hud = (mid = true, back = 'home') => `<div id="hud"><button class="rb" id="bk" aria-label="กลับ">${ic('back')}</button><div id="who">${mid && C ? `<div>${C.name}<small aria-label="ความไว้ใจ ${S.tr} จาก 5">ไว้ใจ ${hearts()}</small></div>` : ''}</div>${mid ? `<button class="rb" id="hp" aria-label="วิธีเล่น">${ic('ask')}</button>` : ''}<button class="rb" id="snd" aria-label="เปิดปิดเสียง">${ic(mute ? 'off' : 'on')}</button></div>`;
-function bindHud(back = home) { on('#bk', () => { clearTimeout(typer); $('#coach')?.remove(); back(); }); on('#hp', () => howto()); on('#snd', () => { mute = !mute; save.mute = mute; keep(); if (ac) master.gain.setTargetAtTime(mute ? 0 : 1, ac.currentTime, .02); if (mute) silent?.pause(); $('#snd').innerHTML = ic(mute ? 'off' : 'on'); }); }
+const hud = (mid = true, help = mid) => `<div id="hud"><button class="rb" id="bk" aria-label="กลับ">${ic('back')}</button><div id="who">${mid && C ? `<div>${C.name}<small aria-label="ความไว้ใจ ${S.tr} จาก 5">ไว้ใจ ${hearts()}</small></div>` : ''}</div>${help ? `<button class="rb" id="hp" aria-label="วิธีเล่น">${ic('ask')}</button>` : ''}<button class="rb" id="snd" aria-label="เปิดปิดเสียง">${ic(mute ? 'off' : 'on')}</button></div>`;
+function bindHud(back = home) { on('#bk', () => { $('#coach')?.remove(); back(); }); on('#hp', () => howto()); on('#snd', () => { mute = !mute; save.mute = mute; keep(); if (ac) master.gain.setTargetAtTime(mute ? 0 : 1, ac.currentTime, .02); if (mute) silent?.pause(); $('#snd').innerHTML = ic(mute ? 'off' : 'on'); }); }
 function setMood(m) { mood = m; const a = $('#act'); if (a) a.innerHTML = person(C.id, m); }
-let typer = 0, typing = null;
-function type(el, txt) { // ค่อยๆ พิมพ์ แตะเพื่อข้าม
-  if (C?.id === 'duo') txt = lines(txt);
-  clearTimeout(typer); if (calm) { el.textContent = txt; typing = null; return; } let i = 0; el.innerHTML = '<span></span><span class="h"></span>'; const [a, b] = el.children;
-  const put = n => { a.textContent = txt.slice(0, n); b.textContent = txt.slice(n); }; typing = () => { clearTimeout(typer); put(txt.length); typing = null; };
-  (function go() { i = Math.min(txt.length, i + 2); put(i); if (i % 6 === 0) sfx.blip(); if (i < txt.length) typer = setTimeout(go, 26); else typing = null; })();
+function type(el, txt) { // ขึ้นครบทันทีให้อ่านตามสบาย มีแค่เสียงพูดสั้นๆ
+  el.textContent = C?.id === 'duo' ? lines(txt) : txt; if (!calm) for (let i = 0; i < 5; i++) setTimeout(sfx.blip, i * 85);
 }
 const lines = t => t.replace(/ (?=(?:พลอย|นัท|แมว): )/g, '\n');
-const sayBox = (name, nar, tap) => `<div class="say${nar ? ' nar' : ''}${tap ? ' big' : ''}" id="say">${name ? `<b>${name}</b>` : ''}<p></p>${tap ? '<span class="tap">แตะเพื่อไปต่อ</span>' : ''}</div>`;
-const tip = (k, t) => save.tip[k] ? '' : (save.tip[k] = 1, keep(), `<p class="hint">${t}</p>`);
-const shell = (cls = '') => { scr = cls; $('#coach')?.remove(); app.classList.toggle('full', cls === 'full'); N.className = ['end', 'plan'].includes(cls) ? cls : ''; N.scrollTop = 0; };
+const sayBox = (name, nar, tap) => `<div class="say${nar ? ' nar' : ''}${tap ? ' big' : ''}" id="say">${name ? `<b>${name}</b>` : ''}<p></p>${tap ? '' : ''}</div>`;
+const shell = (cls = '') => { scr = cls; $('#coach')?.remove(); app.classList.toggle('full', cls === 'full'); N.className = ['end', 'plan', 'wiz', 'pack'].includes(cls) ? cls : ''; N.scrollTop = 0; };
 
 /* ---------- หน้าแรก ---------- */
 function home() {
@@ -793,41 +801,44 @@ function enter(i) {
 function again() {
   cur = again;
   shell('room'); mood = 'ok'; A.innerHTML = roomSVG(C, 'ok') + hud(); bindHud(); const n = [0, 1, 2, 3, 4].filter(k => save.ends[C.id + k]).length;
-  N.innerHTML = `<h2>${C.name}</h2><p>${C.job} เจอแล้ว ${n} จาก 5 ฉากจบ เบาะแสที่เคยเจอยังอยู่ครบ</p><button class="op" id="a">${ic('split')}ลองวางแผนเส้นทางอื่น</button><button class="op" id="b">${ic('chat')}ชวนคุยและสืบต่อ</button><button class="op" id="c">${ic('clock')}เริ่มเคสนี้ใหม่ทั้งหมด</button>`;
-  on('#a', plan); on('#b', () => { S.tea = Math.max(S.tea, 3); room(); }); on('#c', () => { save.c[C.id] = null; delete save.c[C.id]; S = save.c[C.id] = fresh(C); for (const [a, b, k] of C.carry || []) if (save.found[a + ':' + b]) S.cl.push(k); keep(); intro(0); });
+  N.innerHTML = `<h2>${C.name}</h2><p>${C.job} เจอแล้ว ${n} จาก 5 ฉากจบ เบาะแสที่เคยเจอยังอยู่ครบ</p><button class="op" id="a">${ic('split')}ลองแผนอื่น</button><button class="op" id="b">${ic('chat')}ถามเพิ่มอีก 3 ครั้ง</button><button class="op" id="c">${ic('clock')}เริ่มเคสนี้ใหม่ทั้งหมด</button>`;
+  on('#a', () => { S.route = []; S.bag = []; plan(); }); on('#b', () => { S.tea = Math.max(S.tea, 3); room(); }); on('#c', () => { save.c[C.id] = null; delete save.c[C.id]; S = save.c[C.id] = fresh(C); for (const [a, b, k] of C.carry || []) if (save.found[a + ':' + b]) S.cl.push(k); keep(); intro(0); });
 }
 function intro(i) {
   cur = () => { A.innerHTML = roomSVG(C, 'ok') + hud(); bindHud(); intro(i); };
   shell('room'); const [m, t] = C.intro[i]; if (!i) { A.innerHTML = roomSVG(C, m) + hud(); bindHud(); } setMood(m);
-  N.innerHTML = `<h2>${C.job}</h2>` + sayBox(C.name, 0, 1); type($('#say p'), t);
-  N.onclick = () => { if (typing) return typing(); sfx.tap(); N.onclick = null; if (C.intro[i + 1]) intro(i + 1); else { S.intro = 1; keep(); room(); } };
+  N.innerHTML = `<h2>${C.job}</h2>` + sayBox(C.name, 0, 1) + '<div class="row"><button class="go tap">ต่อไป</button></div>'; type($('#say p'), t);
+  N.onclick = () => { sfx.tap(); N.onclick = null; if (C.intro[i + 1]) intro(i + 1); else { S.intro = 1; keep(); room(); } };
 }
 
-/* ---------- 1. สืบ ---------- */
-const teaUI = () => `<div class="tea" aria-label="น้ำชาเหลือ ${S.tea}">น้ำชา ${Array.from({ length: Math.max(6, S.tea) }, (_, i) => `<span class="${i < S.tea ? 'f' : ''}">${ic('cup')}</span>`).join('')}</div>`;
+/* ---------- 1. สืบ: จออ่านกับจอเลือกแยกกัน ทำทีละอย่าง ---------- */
+const now = (t, x = '') => `<div class="now"><b>${t}</b>${x}</div>`; // แถบบอกว่าตอนนี้ต้องทำอะไร
+const teaUI = () => `<span class="tea" aria-label="ถามได้อีก ${S.tea} ครั้ง">${Array.from({ length: Math.max(6, S.tea) }, (_, i) => `<span class="${i < S.tea ? 'f' : ''}">${ic('cup')}</span>`).join('')}</span>`;
 const topicDone = (t, i) => { const u = S.used[i] || []; return u.length >= t.o.length || t.o.every((o, k) => u.includes(k) || (o.clue && S.cl.includes(o.clue)) || (!o.clue && t.o.some((x, j) => x.clue && u.includes(j)))); };
 function room(msg) {
   cur = () => room();
-  shell('room'); N.onclick = null; A.innerHTML = roomSVG(C, msg?.m || 'ok', 1) + hud(); bindHud(); mood = msg?.m || 'ok';
+  shell('room'); N.onclick = null; mood = msg?.m || 'ok'; A.innerHTML = roomSVG(C, mood, !msg && S.tea > 0) + hud(); bindHud();
+  if (msg) { // จออ่านคำตอบ
+    const c = msg.clue && C.clues[msg.clue];
+    N.innerHTML = sayBox(msg.nar ? 'คุณเห็นว่า' : C.name, msg.nar) + (c ? `<div class="got pop">${ic(c.ic)}<span><b>ได้เบาะแส</b>${c.t}</span></div>` : '') + `<div class="row push"><button class="go" id="ct">ต่อไป</button></div>`;
+    type($('#say p'), msg.t); if (c) sfx.clue(); if (msg.tr) note(msg.tr > 0 ? `${C.name}ไว้ใจคุณมากขึ้น` : `${C.name}ไว้ใจคุณน้อยลง`, 'heart'); on('#ct', () => room()); return;
+  }
   $$('.hot').forEach(g => S.obj.includes(g.dataset.o) && g.classList.add('done'));
-  const t0 = S.tea ? (S.cl.length ? 'อยากรู้อะไรอีก ถามหรือแตะของในห้องได้เลย' : `${C.name}รินชาให้คุณ ทุกครั้งที่ถามหรือดูของ จะใช้ชาหนึ่งถ้วย`) : 'น้ำชาหมดกาแล้ว ได้เวลาเอาสิ่งที่รู้มาต่อกัน';
-  N.innerHTML = sayBox(msg ? (msg.nar ? '' : C.name) : '', !msg || msg.nar) + `<div class="g2">${C.talk.map((t, i) => `<button class="op tp" data-i="${i}" ${topicDone(t, i) || !S.tea ? 'disabled' : ''}>${ic(topicDone(t, i) ? 'check' : 'chat')}${t.q}</button>`).join('')}</div><div class="row push">${teaUI()}<button class="go" id="nx" ${S.cl.length < 2 ? 'disabled' : ''}>ต่อเบาะแส</button></div>`;
-  type($('#say p'), msg?.t || t0); on('#say', () => typing?.());
-  if (msg?.clue) got(msg.clue); else if (msg?.tr) note(msg.tr > 0 ? `${C.name}ไว้ใจคุณมากขึ้น` : `${C.name}ไว้ใจคุณน้อยลง`, 'heart');
-  on('.tp', b => ask(+b.dataset.i)); on('#nx', () => board()); on('.hot', b => peek(b.dataset.o)); if (!msg) coach('room');
+  const n = S.cl.length; N.innerHTML = (S.tea ? now('แตะเรื่องที่อยากถาม หรือแตะของในห้อง', `<span class="cups">ถามได้อีก ${S.tea} ครั้ง ${teaUI()}</span>`) + `<div class="g2">${C.talk.map((t, i) => `<button class="op tp" data-i="${i}" ${topicDone(t, i) ? 'disabled' : ''}>${ic(topicDone(t, i) ? 'check' : 'chat')}${t.q}</button>`).join('')}</div>` : now(n < 2 ? `${C.name}ยังเล่าไม่พอ` : 'ถามครบแล้ว ไปดูกันว่าอะไรเกี่ยวกับอะไร'))
+    + `<div class="row push">${n < 2 ? (S.tea ? `<p class="hint">ได้เบาะแสแล้ว ${n} ใบ ต้องมีอย่างน้อย 2 ใบ</p>` : '<button class="go" id="mt">ขอคุยต่ออีกหน่อย</button>') : `<button class="${S.tea ? 'gh wide' : 'go'}" id="nx">${S.tea ? `พอแล้ว ดูเบาะแส ${n} ใบ` : `ดูเบาะแส ${n} ใบ`}</button>`}</div>`;
+  on('.tp', b => ask(+b.dataset.i)); on('#nx', () => board()); on('.hot', b => peek(b.dataset.o)); on('#mt', () => { S.tea = 3; keep(); room(); }); if (S.tea) coach('room');
 }
-function got(k) { const c = C.clues[k]; sfx.clue(); note(c.t, c.ic); }
-function add(k) { if (!k || S.cl.includes(k)) return false; S.cl.push(k); save.found[C.id + ':' + k] = 1; S.rope = Math.min(6, S.rope + 1); (C.clues[k].rev || []).forEach(know); return true; }
+function add(k) { if (!k || S.cl.includes(k)) return false; S.cl.push(k); save.found[C.id + ':' + k] = 1; (C.clues[k].rev || []).forEach(know); return true; }
 const know = h => { if (!S.known.includes(h)) S.known.push(h); };
 function peek(id) {
   const o = C.obj.find(x => x.id === id); if (S.obj.includes(id)) return room({ t: `ดูไปแล้ว: ${C.clues[id].t}`, nar: 1 });
-  if (o.need && S.tr < o.need) return room({ t: o.lock, nar: 1, m: 'shy' }); if (!S.tea) return room();
+  if (o.need && S.tr < o.need) return room({ t: `${o.lock}\n\nถ้า${C.name}ไว้ใจคุณมากขึ้น อาจจะยอมให้ดู`, nar: 1, m: 'shy' }); if (!S.tea) return room();
   S.tea--; S.obj.push(id); add(id); sty('d', .4); keep(); room({ t: o.say, nar: 1, m: o.m, clue: id });
 }
-const mix = (i) => { const r = [[1, 0, 2], [2, 1, 0], [0, 2, 1], [1, 2, 0]][(i + C.id.length) % 4]; return r; };
+const mix = i => [[1, 0, 2], [2, 1, 0], [0, 2, 1], [1, 2, 0]][(i + C.id.length) % 4];
 function ask(i) {
-  cur = () => { room(); ask(i); }; const t = C.talk[i], u = S.used[i] || []; $('#got')?.remove(); setMood('ok');
-  N.innerHTML = `<p class="hint">คุณจะพูดว่า…</p>` + mix(i).filter(k => !u.includes(k)).map(k => `<button class="op" data-k="${k}">${t.o[k].t}</button>`).join('') + `<div class="row push"><button class="gh" id="no">ยังไม่ถามดีกว่า</button></div>`;
+  cur = () => { room(); ask(i); }; const t = C.talk[i], u = S.used[i] || []; $('#got')?.remove(); setMood('ok'); $$('.hot').forEach(g => { g.onclick = null; g.classList.remove('hot'); });
+  N.innerHTML = now('เลือกว่าจะพูดแบบไหน') + mix(i).filter(k => !u.includes(k)).map(k => `<button class="op" data-k="${k}">${t.o[k].t}</button>`).join('') + `<div class="row push"><button class="gh wide" id="no">กลับไปเลือกเรื่องอื่น</button></div>`;
   on('#no', () => room()); on('.op', b => {
     const k = +b.dataset.k, o = t.o[k]; let say = o.say, tr = o.tr, cl = o.clue; if (o.need) { if (S.tr >= o.need) tr = o.okTr; else { say = o.alt; cl = null; } }
     S.tea--; (S.used[i] ||= []).push(k); const was = S.tr; S.tr = Math.max(0, Math.min(5, S.tr + tr)); const nw = add(cl); sty(o.k, { h: 1.1, b: 1.3 }[o.k] || 1); keep(); tr < 0 ? sfx.no() : 0;
@@ -835,80 +846,75 @@ function ask(i) {
   }, N);
 }
 
-/* ---------- 2. ต่อเบาะแสและชี้ต้นเหตุ ---------- */
-let pick = [];
+/* ---------- 2. จับคู่เบาะแสและบอกต้นเหตุ ---------- */
+let pick = [], helped = 0;
 const pairOf = (a, b) => C.ins.find(i => i.p.some(p => { const q = p.split('+'); return q.includes(a) && q.includes(b); }));
-const canLink = () => C.ins.some(i => !S.ins.includes(i.id) && i.p.some(p => p.split('+').every(x => S.cl.includes(x))));
-function board(msg) {
-  cur = () => board();
+const openPair = () => { for (const i of C.ins) if (!S.ins.includes(i.id)) for (const p of i.p) { const q = p.split('+'); if (q.every(x => S.cl.includes(x))) return q; } };
+const canLink = () => !!openPair();
+function board() {
+  cur = () => board(); helped = 0;
   shell('board'); mood = 'ok'; pick = []; A.innerHTML = `<div class="board">${S.cl.map(k => { const c = C.clues[k]; return `<button class="clue" data-k="${k}">${ic(c.ic)}<span>${c.from ? `<em>จากเคส${c.from}</em>` : ''}${c.t}</span></button>`; }).join('')}</div>` + hud(); bindHud(() => room());
-  drawN(msg); on('.clue', b => {
-    const k = b.dataset.k; if (pick.includes(k)) pick = pick.filter(x => x !== k); else pick.push(k); $$('.clue').forEach(x => x.classList.toggle('on', pick.includes(x.dataset.k))); if (pick.length < 2) return;
+  drawN(); on('.clue', b => {
+    const k = b.dataset.k; if (pick.includes(k)) pick = pick.filter(x => x !== k); else pick.push(k); $$('.clue').forEach(x => x.classList.toggle('on', pick.includes(x.dataset.k))); if (pick.length === 1) return drawN({ t: 'เลือกแล้ว 1 ใบ แตะอีกใบที่เกี่ยวกัน' }); if (!pick.length) return drawN();
     const it = pairOf(...pick), els = $$('.clue.on'); pick = [];
-    if (it && !S.ins.includes(it.id)) { S.ins.push(it.id); it.rev.forEach(know); sty('d', .5); keep(); sfx.link(); setTimeout(() => $$('.clue').forEach(x => x.classList.remove('on')), 500); drawN({ new: it.id }); }
-    else { if (it) drawN({ t: 'สองใบนี้ชี้ไปเรื่องเดิมที่รู้แล้ว ลองหาคู่ใหม่' }); else { S.rope--; keep(); sfx.no(); drawN({ t: 'ทั้งคู่จริง แต่ยังไม่บอกอะไรใหม่ด้วยกัน ลองหาใบที่ขัดกัน หรือใบที่อธิบายอีกใบได้' }); } els.forEach(x => { x.classList.add('shake'); setTimeout(() => x.classList.remove('on', 'shake'), 380); }); }
-    if (S.rope <= 0) $$('.clue').forEach(x => x.disabled = true);
+    if (it && !S.ins.includes(it.id)) { S.ins.push(it.id); it.rev.forEach(know); sty('d', .5); keep(); sfx.link(); helped = 0; $$('.clue').forEach(x => x.classList.remove('tipc')); setTimeout(() => $$('.clue').forEach(x => x.classList.remove('on')), 900); drawN({ new: it }); }
+    else { sfx.no(); drawN({ t: it ? 'คู่นี้รู้แล้ว ลองคู่อื่น' : 'สองใบนี้ยังไม่เกี่ยวกัน ลองคู่อื่นได้เลย' }); els.forEach(x => { x.classList.add('shake'); setTimeout(() => x.classList.remove('on', 'shake'), 380); }); }
   });
-  if (S.rope <= 0) $$('.clue').forEach(x => x.disabled = true);
   coach('board');
 }
 function drawN(msg) {
-  const more = canLink(), f = [...S.ins].reverse().map(id => C.ins.find(i => i.id === id));
-  N.innerHTML = `<h2>${f.length ? 'เรื่องเริ่มปะติดปะต่อ' : 'อะไรเกี่ยวกับอะไร'}</h2><p class="hint">${msg?.t || (S.rope <= 0 ? 'ด้ายหมดแล้ว หาเบาะแสใหม่เพื่อได้ด้ายเพิ่ม หรือไปต่อด้วยสิ่งที่รู้' : f.length ? (more ? 'ยังมีเบาะแสที่ต่อกันได้อีก' : S.tea ? 'ต่อครบแล้วเท่าที่มี ถ้าสืบเพิ่ม อาจเจอเรื่องใหม่' : 'ต่อครบแล้วเท่าที่มี') : more ? 'แตะเบาะแสสองใบที่ขัดกัน หรืออธิบายกันและกัน' : 'เบาะแสที่มียังต่อกันไม่ได้ ลองกลับไปสืบเพิ่ม')}</p>
-  ${f.map(i => `<div class="thr${msg?.new === i.id ? ' pop' : ''}">${ic('heart')}<div><b>${i.t}</b>${i.s}</div></div>`).join('')}
-  <div class="row push"><span class="tea" style="gap:5px">ด้ายแดง ${Math.max(0, S.rope)}</span>${S.tea ? '<button class="gh" id="bkr">สืบต่อ</button>' : ''}<button class="go" id="nx">${S.ok ? 'วางแผน' : 'บอก' + C.name}</button></div>`;
-  N.scrollTop = 0; on('#bkr', () => room()); on('#nx', () => S.ok ? plan() : cause());
+  const more = canLink(), f = [...S.ins].reverse().map(id => C.ins.find(i => i.id === id)), tell = S.ok ? 'ไปวางแผน' : 'บอก' + C.name;
+  if (msg?.new) N.innerHTML = now('ใช่เลย! สองใบนี้บอกว่า') + `<div class="fact pop"><h2>${msg.new.t}</h2><p>${msg.new.s}</p></div><div class="row push"><button class="go" id="ct">ต่อไป</button></div>`;
+  else N.innerHTML = now(msg?.t || (more ? (f.length ? 'ยังมีอีก แตะ 2 ใบที่เกี่ยวกัน' : 'แตะเบาะแส 2 ใบที่เกี่ยวกัน') : f.length ? `จับคู่ครบแล้ว กด “${tell}”` : 'เบาะแสยังไม่พอ กลับไปถามเพิ่มนะ')) + `<div>${f.map(i => `<div class="thr">${ic('check')}<b>${i.t}</b></div>`).join('')}</div><div class="row push">${more ? '<button class="gh" id="hint">ช่วยใบ้</button>' : ''}${S.tea ? `<button class="gh${f.length ? '' : ' wide'}" id="bkr">ถามเพิ่ม</button>` : ''}${f.length || (!S.tea && !more) ? `<button class="go" id="nx">${tell}</button>` : ''}</div>`;
+  N.scrollTop = 0; on('#ct', () => drawN()); on('#bkr', () => room()); on('#nx', () => S.ok ? plan() : cause());
+  on('#hint', () => { const q = openPair(); helped = Math.min(2, helped + 1); $$('.clue').forEach(x => x.classList.toggle('tipc', q.slice(0, helped).includes(x.dataset.k))); $('.clue.tipc')?.scrollIntoView({ block: 'nearest' }); $('.now b').textContent = helped === 1 ? 'ใบขอบเหลืองเกี่ยวกับอีกใบหนึ่ง ใบไหนนะ' : 'สองใบขอบเหลืองนี้แหละ ลองแตะดู'; });
 }
 function cause() {
   cur = cause;
   shell('room'); A.innerHTML = roomSVG(C, 'ok') + hud(); bindHud(() => board()); mood = 'ok';
-  N.innerHTML = `<p><b>${C.name}มองหน้าคุณ</b> คุณคิดว่าต้นเหตุจริงๆ คืออะไร</p>` + C.causes.map((c, i) => `<button class="op" data-i="${i}">${c.t}</button>`).join('');
+  N.innerHTML = now(`คุณคิดว่าปัญหาของ${C.name}คืออะไร`) + C.causes.map((c, i) => `<button class="op" data-i="${i}">${c.t}</button>`).join('');
   on('.op', b => {
-    const i = +b.dataset.i, c = C.causes[i]; S.cause = i; S.ok = c.ok ? 1 : 0; const w = S.tr; S.tr = Math.max(0, Math.min(5, S.tr + (c.ok ? 1 : -1))); keep(); c.ok ? sfx.link() : sfx.no();
+    const i = +b.dataset.i, c = C.causes[i]; S.cause = i; S.ok = c.ok ? 1 : 0; S.tr = Math.max(0, Math.min(5, S.tr + (c.ok ? 1 : -1))); keep(); c.ok ? sfx.link() : sfx.no();
     A.innerHTML = roomSVG(C, c.m) + hud(); bindHud(() => board()); mood = c.m;
-    N.innerHTML = sayBox(C.name).replace('say"', 'say big"') + `<p class="hint">${c.ok ? `${C.name}เปิดใจแล้ว แผนที่ต้องฝืนตัวเองก็จะไหวมากขึ้น` : `${C.name}รับคำ แต่คุณรู้สึกว่ายังไม่ใช่ทั้งหมด`}</p><div class="row push">${c.ok ? '' : '<button class="gh" id="re">คิดใหม่</button>'}<button class="go" id="nx">วางแผนด้วยกัน</button></div>`;
-    type($('#say p'), c.say); on('#say', () => typing?.()); on('#re', () => board()); on('#nx', plan);
-  }, N); coach('cause');
+    N.innerHTML = sayBox(C.name).replace('say"', 'say big"') + `<p class="hint"><b>${c.ok ? `คุณเข้าใจถูกแล้ว ${C.name}พร้อมทำตามแผนมากขึ้น` : 'ดูเหมือนยังไม่ใช่ ลองดูเบาะแสอีกครั้งได้'}</b></p><div class="row push">${c.ok ? '' : '<button class="gh" id="nx">วางแผนเลย</button>'}<button class="go" id="${c.ok ? 'nx' : 're'}">${c.ok ? 'ไปวางแผนกัน' : 'คิดใหม่'}</button></div>`;
+    type($('#say p'), c.say); on('#re', () => cause()); on('#nx', () => plan());
+  }, N);
 }
 
-/* ---------- 3. วางแผน ---------- */
+/* ---------- 3. วางแผน: ตอบทีละข้อ 3 ข้อ แล้วเลือกของ ---------- */
 const X = { a: 17.5, b: 50, c: 82.5 }, Y = { 1: 71, 2: 44, 3: 17.5 }, pos = n => [X[n[0]], Y[n[1]]], START = [50, 99.5];
 const vis = id => !C.nodes[id].secret || C.ins.some(i => i.open && S.ins.includes(i.id));
 const nexts = r => (C.edges[r.length ? r[r.length - 1] : 's'] || []).filter(vis);
-let sel = null;
 const cover = h => S.bag.some(k => C.items[k].c.includes(h));
 function strain(r = S.route, b = S.bag) { return r.reduce((s, n) => s + C.nodes[n].st, 0) + b.reduce((s, k) => s + (C.items[k].st || 0), 0); }
 const room4 = () => S.tr + (S.ok ? 2 : 0);
-function mapHTML(edit) {
-  let s = ''; const ln = (a, b, on) => { const [x1, y1] = a, [x2, y2] = b, m = (y1 + y2) / 2; return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}" fill="none" stroke="${on ? C.ac : '#fff'}" stroke-width="${on ? 6 : 4}" vector-effect="non-scaling-stroke" ${on ? '' : 'stroke-dasharray="2 9"'} stroke-linecap="round"/>`; };
-  const seq = ['s', ...S.route], hot = (a, b) => seq.some((x, i) => x === a && seq[i + 1] === b);
+function mapHTML() { // แผนที่ใช้ตอนลุ้นผลเท่านั้น
+  let s = ''; const seq = ['s', ...S.route], ln = (a, b, on) => { const [x1, y1] = a, [x2, y2] = b, m = (y1 + y2) / 2; return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}" fill="none" stroke="${on ? C.ac : '#fff'}" stroke-width="${on ? 7 : 3}" vector-effect="non-scaling-stroke" ${on ? '' : 'stroke-dasharray="2 9" opacity=".7"'} stroke-linecap="round"/>`; }, hot = (a, b) => seq.some((x, i) => x === a && seq[i + 1] === b);
   for (const p of [0, 1]) for (const a in C.edges) for (const b of C.edges[a]) if (vis(b) && (a === 's' || vis(a)) && +hot(a, b) === p) s += ln(a === 's' ? START : pos(a), pos(b), p);
-  const nx = nexts(S.route), nd = Object.keys(C.nodes).filter(vis).map(id => {
-    const n = C.nodes[id], [x, y] = pos(id), row = +id[1], pre = S.route.slice(0, row - 1), can = pre.length === row - 1 && nexts(pre).includes(id), on = S.route.includes(id);
-    return `<button class="nd ${id === 'c3' ? 'tp' : id[0] === 'c' ? 'rt' : ''} ${on ? 'on' : can ? '' : 'far'} ${sel === id ? 'sel' : ''}" data-n="${id}" style="left:${x}%;top:${y}%"><i>${ic(n.ic)}</i><span>${n.n}</span><div class="cloud">${n.hz.map(h => S.known.includes(h) ? (cover(h) ? `<u class="c">${ic('check')}</u>` : `<u class="k">${ic('rain')}</u>`) : '<u>?</u>').join('')}</div></button>`; }).join('');
+  const nd = Object.keys(C.nodes).filter(vis).map(id => { const [x, y] = pos(id), on = S.route.includes(id); return `<div class="nd ${on ? 'on' : 'far'}" style="left:${x}%;top:${y}%"><i>${ic(C.nodes[id].ic)}</i>${on ? `<span>${C.nodes[id].n}</span>` : ''}</div>`; }).join('');
   return `<div id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100V62q18 -9 40 -3t60 -7v48z" fill="#8fd6a0"/><path d="M0 100V80q30 -10 55 -2t45 -5v27z" fill="#6cc48a"/><path d="M0 40q12 -16 26 -8t30 -8 44 6v32H0z" fill="#a9e2d6" opacity=".8"/>${s}</svg>${nd}<div id="tok" class="${C.id}" style="left:${START[0]}%;top:${START[1]}%">${headD(C.id, 'ok')}</div></div>`;
 }
-function plan() {
-  cur = plan;
-  shell('plan'); mood = 'ok'; N.onclick = null; S.route = S.route.filter(vis); S.route.forEach((n, i) => { if (!(C.edges[i ? S.route[i - 1] : 's'] || []).includes(n)) S.route.length = i; });
-  if (sel && !C.nodes[sel] && !C.items[sel]) sel = null; A.innerHTML = mapHTML(1) + hud(false); bindHud(() => board()); planN();
-  on('.nd', b => {
-    const id = b.dataset.n, row = +id[1], pre = S.route.slice(0, row - 1), can = pre.length === row - 1 && nexts(pre).includes(id); sel = id;
-    if (can) { if (S.route[row - 1] === id) S.route.length = row - 1; else { const rest = S.route.slice(row); S.route = [...pre, id]; for (const r of rest) if (nexts(S.route).includes(r)) S.route.push(r); else break; } keep(); }
-    plan();
-  }); coach('plan');
+const feel = () => { const g = room4() - strain(); return g < 0 ? ['shy', 'แผนนี้ฝืนใจเกินไป'] : g === 0 ? ['worry', 'ฝืนนิดหน่อย พอไหว'] : ['joy', 'แผนนี้ทำไหวสบาย']; };
+const meet = id => { const h = C.nodes[id].hz, k = h.filter(x => S.known.includes(x)); return k.length ? 'อาจเจอ: ' + k.map(x => C.haz[x].n).join(' และ ') + (k.length < h.length ? ' และเรื่องที่ยังไม่รู้' : '') : 'ยังไม่รู้ว่าจะเจออะไร'; };
+const ASKS = ['เริ่มจากอะไรดี', 'แล้วทำอะไรต่อ', 'สุดท้ายไปให้ถึงอะไร'];
+function plan(k) {
+  S.route = S.route.filter(vis); S.route.forEach((n, i) => { if (!(C.edges[i ? S.route[i - 1] : 's'] || []).includes(n)) S.route.length = i; });
+  if (k == null) k = S.route.length; k = Math.min(k, S.route.length); if (k > 2) return pack();
+  cur = () => plan(k); shell('wiz'); N.onclick = null; const pre = S.route.slice(0, k), last = pre[k - 1], g = room4() - pre.reduce((s, n) => s + C.nodes[n].st, 0); mood = k ? (g < 0 ? 'worry' : 'joy') : 'ok';
+  A.innerHTML = roomSVG(C, mood) + hud(false, 1); bindHud(() => k ? plan(k - 1) : board());
+  if (last) A.insertAdjacentHTML('beforeend', `<div id="got"><div class="bubs pop">${C.id === 'duo' ? lines(C.nodes[last].say).replace(/\n/g, '<br>') : `“${C.nodes[last].say}”`}</div></div>`);
+  N.innerHTML = now(ASKS[k], `<span>ข้อ ${k + 1} จาก 3 เลือก 1 อย่าง</span>`) + nexts(pre).map(id => { const n = C.nodes[id]; return `<button class="stp ${S.route[k] === id ? 'was' : ''}" data-n="${id}">${ic(n.ic)}<span><b>${n.n}</b>${n.d}<small>${meet(id)}</small></span></button>`; }).join('');
+  on('.stp', b => { const id = b.dataset.n, rest = S.route.slice(k + 1); S.route = [...pre, id]; for (const r of rest) if (nexts(S.route).includes(r)) S.route.push(r); else break; keep(); plan(k + 1 > S.route.length ? undefined : S.route.length > k + 1 ? undefined : k + 1); });
 }
-function planN() {
-  const n = C.nodes[sel], it = C.items[sel]; let inf;
-  if (n) { const row = +sel[1], pre = S.route.slice(0, row - 1), can = pre.length === row - 1 && nexts(pre).includes(sel); inf = `<b>${n.n}</b> ${n.d}${can ? '' : ' (ยังไม่มีทางเชื่อมจากที่เลือกไว้)'}` + n.hz.map(h => S.known.includes(h) ? `<div class="hz ${cover(h) ? 'c' : ''}">${ic(cover(h) ? 'check' : 'rain')}<span><b>${C.haz[h].n}</b> ${C.haz[h].d}</span></div>` : `<div class="hz q">${ic('ask')}<span>มีเมฆ แต่ยังไม่รู้ว่าเป็นเรื่องอะไร เบาะแสอาจบอกได้</span></div>`).join(''); if (S.route.includes(sel)) inf += `<div class="hz" style="color:var(--ac);font-weight:600">${C.id === 'duo' ? lines(n.say).replace(/\n/g, '<br>') : `${C.name}: “${n.say}”`}</div>`; }
-  else if (it) inf = `<b>${it.n}</b> ${S.bag.includes(sel) ? '(อยู่ในกระเป๋าแล้ว)' : S.bag.length >= 3 ? '(กระเป๋าเต็ม เอาชิ้นอื่นออกก่อน)' : ''}<br>${it.d}`;
-  else inf = `<b>พา${C.name}ไปให้ถึงฝัน</b><br>แตะจุดบนแผนที่ทีละขั้นจากล่างขึ้นบน แล้วเลือกของติดตัว 3 ชิ้นให้ตรงกับเมฆที่รออยู่ สะดุดได้หนึ่งครั้ง ถ้าสองครั้งแผนจะล้ม`;
-  const gap = room4() - strain(), full = S.route.length === 3, mm = !S.route.length ? ['ok', 'รอดูแผนของคุณ'] : gap < 0 ? ['shy', 'พยักหน้า แต่ไม่ยอมสบตา'] : gap === 0 ? ['worry', 'ฝืนนิดๆ แต่น่าจะไหว'] : ['joy', 'ดูทำไหวสบาย'];
-  N.innerHTML = `<div class="inf"><button class="hqb" id="hq">วิธีเล่น</button>${inf}</div><div class="bag">${Object.entries(C.items).map(([k, i]) => `<button class="it ${S.bag.includes(k) ? 'on' : ''} ${sel === k ? 'sel' : ''}" data-k="${k}" aria-label="${i.n}" aria-pressed="${S.bag.includes(k)}">${ic(i.ic)}</button>`).join('')}</div>
-  <div class="row push"><div class="md">${headD(C.id, mm[0])}<span>${mm[1]}<br>กระเป๋า ${S.bag.length}/3</span></div><button class="go" id="nx" ${full ? '' : 'disabled'}>ออกเดินทาง</button></div>`;
-  on('#hq', () => howto()); on('.it', b => { const k = b.dataset.k; if (S.bag.includes(k)) { S.bag = S.bag.filter(x => x !== k); sel = k; } else if (S.bag.length < 3) { S.bag.push(k); sel = k; } else sel = k; keep(); plan(); });
-  on('#nx', () => { if (S.bag.length < 3 && !N.dataset.w) { N.dataset.w = 1; $('.inf').innerHTML = `<b>กระเป๋ายังว่างอยู่</b><br>หยิบของได้อีก ${3 - S.bag.length} ชิ้น จะไปทั้งอย่างนี้ก็กดออกเดินทางอีกครั้ง`; return; } delete N.dataset.w; walk(); });
+function pack(tell) { // เลือกของ 3 ชิ้น ข้างบนคือเรื่องที่จะเจอ ช่วยได้แล้วเป็นสีเขียว
+  cur = () => pack(); shell('pack'); mood = 'ok'; const f = feel(), full = S.bag.length === 3;
+  A.innerHTML = `<div class="board todo">${S.route.map((id, i) => { const n = C.nodes[id]; return `<div class="td"><div class="row"><b>${i + 1}. ${n.n}</b><button class="chg" data-i="${i}">เปลี่ยน</button></div>${n.hz.map(h => S.known.includes(h) ? `<p class="${cover(h) ? 'c' : ''}">${ic(cover(h) ? 'check' : 'rain')}<span><b>${C.haz[h].n}</b> ${cover(h) ? 'มีตัวช่วยแล้ว' : C.haz[h].d}</span></p>` : `<p class="u">${ic('ask')}<span>ยังไม่รู้ว่าจะเจออะไร</span></p>`).join('')}</div>`; }).join('')}</div>` + hud(false, 1); bindHud(() => plan(2));
+  const it = C.items[tell]; N.innerHTML = now(full ? 'ครบ 3 ชิ้นแล้ว กด “ลองแผนนี้”' : `เลือกของไปช่วยเขา (${S.bag.length} จาก 3)`) + `<div class="bag">${Object.entries(C.items).map(([k, i]) => `<button class="it ${S.bag.includes(k) ? 'on' : ''}" data-k="${k}" aria-pressed="${S.bag.includes(k)}">${ic(i.ic)}<span>${i.n}</span></button>`).join('')}</div>
+  <div class="inf">${tell === '!' ? '<b>หยิบได้แค่ 3 ชิ้น</b> แตะชิ้นที่ไม่ใช้เพื่อเอาออกก่อน' : it ? `<b>${it.n}</b> ${it.d}` : full ? 'อยากเปลี่ยน แตะชิ้นเดิมเพื่อเอาออก' : S.route.some(n => C.nodes[n].hz.some(h => S.known.includes(h) && !cover(h))) ? 'แตะของที่ช่วยเรื่องข้างบนได้ ช่วยได้แล้วจะเป็นสีเขียว' : 'เรื่องที่ยังไม่รู้ ลองเดาดูได้ ผิดก็แก้แผนใหม่ได้'}</div>
+  <div class="row push"><div class="md">${headD(C.id, f[0])}<span>${f[1]}</span></div>${full ? '<button class="go" id="nx">ลองแผนนี้</button>' : ''}</div>`;
+  on('.chg', b => plan(+b.dataset.i)); on('.it', b => { const k = b.dataset.k; if (S.bag.includes(k)) S.bag = S.bag.filter(x => x !== k); else if (full) return pack('!'); else S.bag.push(k); keep(); pack(k); }); on('#nx', walk); if (!tell) coach('bag');
 }
+
 
 /* ---------- 4. ลุ้นผล ---------- */
 function resolve(c, route, bag, cap) { // คืนเหตุการณ์ทั้งหมด จุดที่ล้ม และฉากจบ
@@ -920,21 +926,21 @@ function resolve(c, route, bag, cap) { // คืนเหตุการณ์�
   const d = route[2], end = hit > 1 ? 4 : d === 'b3' ? 2 : d === 'c3' ? 3 : route[1] === 'b2' && !bad.b2 ? 1 : 0; return { ev, hit, end };
 }
 function walk() {
-  shell('plan'); sel = null; S.runs++; const r = resolve(C, S.route, S.bag, room4());
+  shell('plan'); S.runs++; const r = resolve(C, S.route, S.bag, room4());
   if (S.runs <= 3) { S.bag.forEach(k => C.items[k].safe && sty('s', .8)); S.route.forEach(n => (C.nodes[n].st >= 3 || ['b1', 'c2', 'b3'].includes(n)) && sty('b', .8)); if (S.route.includes('b2')) sty('b', .5); if (r.end === 4) sty('b', .4); } keep();
-  A.innerHTML = mapHTML() + hud(false); $('#bk').remove(); bindHud(); $$('.nd').forEach(b => { b.disabled = true; if (!S.route.includes(b.dataset.n)) b.style.opacity = .35; });
+  A.innerHTML = mapHTML() + hud(false); $('#bk').remove(); bindHud(); 
   let i = -1, at = null; const wait = calm ? 0 : 1050, tok = $('#tok');
   const next = () => { i++; $('.wx')?.remove(); if (i >= r.ev.length) return finish(r); const e = r.ev[i]; N.innerHTML = '<div class="say nar"><p>…</p></div>'; if (e.id !== at) { at = e.id; const [x, y] = pos(e.id); tok.innerHTML = headD(C.id, 'ok'); tok.classList.add('walk'); tok.style.left = x + '%'; tok.style.top = y + '%'; if (!calm) for (let q = 0; q < 5; q++) setTimeout(sfx.step, q * 190); setTimeout(() => show(e), wait); } else show(e); };
   const show = e => {
     tok.classList.remove('walk'); tok.innerHTML = headD(C.id, e.bad ? 'sad' : 'joy'); if (e.h) know(e.h); keep(); e.bad ? sfx.hit() : sfx.ok(); mood = e.bad ? 'sad' : 'ok';
     $('#map').insertAdjacentHTML('beforeend', e.bad ? `<div class="wx"><svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><path d="${rain}"/></svg></div>` : '<div class="wx p"></div>'); if (e.bad) { $('#map').classList.add('shake'); setTimeout(() => $('#map')?.classList.remove('shake'), 400); }
-    N.innerHTML = `<h2>${e.slip ? 'แอบไม่ทำตามแผน' : e.bad ? 'สะดุด: ' + C.haz[e.h].n : C.haz[e.h].n}</h2>${e.k ? `<p class="hint row">${ic(C.items[e.k].ic)}ใช้ ${C.items[e.k].n}</p>` : ''}<div class="say nar" id="say"><p></p></div><div class="row push"><button class="go" id="nx">ไปต่อ</button></div>`;
-    type($('#say p'), e.t); on('#say', () => typing?.()); on('#nx', () => typing ? typing() : next());
+    N.innerHTML = `<h2>${e.slip ? 'แอบไม่ทำตามแผน' : e.bad ? 'สะดุด: ' + C.haz[e.h].n : C.haz[e.h].n}</h2>${e.k ? `<p class="hint row">${ic(C.items[e.k].ic)}<b>ผ่านไปได้ เพราะมี${C.items[e.k].n}</b></p>` : ''}<div class="say nar" id="say"><p></p></div><div class="row push"><button class="go" id="nx">ต่อไป</button></div>`;
+    type($('#say p'), e.t); on('#nx', next);
   };
   next();
 }
 function finish(r) {
-  const k = C.id + r.end, first = !save.ends[k], clean = r.end !== 4 && !r.hit; save.ends[k] = Math.max(save.ends[k] || 0, clean ? 2 : 1); if (r.end === 4) { S.tr = Math.min(5, S.tr + 1); S.tea = Math.min(6, S.tea + 3); S.rope = Math.max(S.rope, 2); } keep();
+  const k = C.id + r.end, first = !save.ends[k], clean = r.end !== 4 && !r.hit; save.ends[k] = Math.max(save.ends[k] || 0, clean ? 2 : 1); if (r.end === 4) { S.tr = Math.min(5, S.tr + 1); S.tea = Math.min(6, S.tea + 3); } keep();
   r.end === 4 ? sfx.sad() : sfx.win(); ending(k, { r, first, clean });
 }
 const endOf = k => k === 'fin' ? FINAL : CASES.find(c => k.startsWith(c.id)).ends[+k.slice(-1)];
@@ -942,10 +948,10 @@ function ending(k, o, nf) {
   shell('end'); const e = endOf(k), fail = k.endsWith('4'); mood = fail ? 'sad' : 'joy'; A.innerHTML = sceneSVG(k) + hud(false); bindHud(o ? home : album);
   const why = o?.r.ev.filter(x => x.bad).map(x => x.slip ? 'แผนฝืนนิสัยเกินไป' : C.haz[x.h].n).join(' และ ');
   N.innerHTML = `${((o && !fail) || nf) ? `<span class="tag">${ic('star')}${[o?.first || nf ? 'ฉากจบใหม่' : '', o?.clean ? 'แผนไร้รอยสะดุด' : o ? 'สะดุดหนึ่งครั้ง: ' + why : ''].filter(Boolean).join(' · ')}</span>` : ''}<h2>${e.t}</h2><p id="es">${e.s}</p>${e.l && !e.s2 ? `<p class="les">${e.l}</p>` : ''}${(k === 'jam1' || k === 'jam4') ? '<p class="hint">เจอแบบนี้ในชีวิตจริง โทร AOC 1441 ได้ 24 ชั่วโมง</p>' : ''}
-  ${o ? (fail ? `<p class="hint">แผนล้มเพราะ${why} ตอนนี้คุณรู้แล้วว่ามันรออยู่ตรงไหน ${C.name}ชงชาใหม่ให้อีกสามถ้วย</p>` : '') : ''}
-  <div class="row push">${o ? (fail ? '<button class="gh" id="tk">คุยต่อ</button><button class="go" id="re">แก้แผน</button>' : '<button class="gh" id="re">ลองทางอื่น</button><button class="go" id="hm">ไปต่อ</button>') : k === 'fin' ? '<button class="gh" id="hm">หน้าแรก</button><button class="go" id="cd">ดูว่าคุณสายไหน</button>' : '<button class="go" id="al">กลับอัลบั้ม</button>'}</div>`;
+  ${o ? (fail ? `<p class="hint"><b>แผนล้มเพราะ: ${why}</b><br>ลองเปลี่ยนของหรือเปลี่ยนทาง แล้วไปใหม่ได้เลย ถามเพิ่มได้อีก 3 ครั้งด้วย</p>` : '') : ''}
+  <div class="row push">${o ? (fail ? '<button class="gh" id="tk">ถามเพิ่ม</button><button class="go" id="re">แก้แผน</button>' : '<button class="gh" id="re">ลองทางอื่น</button><button class="go" id="hm">ไปต่อ</button>') : k === 'fin' ? '<button class="gh" id="hm">หน้าแรก</button><button class="go" id="cd">ดูว่าคุณสายไหน</button>' : '<button class="go" id="al">กลับอัลบั้ม</button>'}</div>`;
   if (e.s2) { const r = $('.row.push'), h = r.innerHTML; r.innerHTML = '<button class="go" id="mo">แล้ว…</button>'; $('#mo').onclick = () => { sfx.clue(); $('#es').textContent = e.s2; $('#es').insertAdjacentHTML('afterend', `<p class="les">${e.l}</p>`); r.innerHTML = h; bindEnd(); }; }
-  const bindEnd = () => { on('#re', plan); on('#tk', () => room()); on('#hm', () => { const i = CASES.indexOf(C); if (o && !save.seen?.[C.id]) { (save.seen ||= {})[C.id] = 1; keep(); return card(true); } home(); }); on('#al', () => album()); on('#cd', () => card()); }; bindEnd(); if (o && fail) coach('fail');
+  const bindEnd = () => { on('#re', () => plan()); on('#tk', () => room()); on('#hm', () => { const i = CASES.indexOf(C); if (o && !save.seen?.[C.id]) { (save.seen ||= {})[C.id] = 1; keep(); return card(true); } home(); }); on('#al', () => album()); on('#cd', () => card()); }; bindEnd(); if (o && fail) coach('fail');
 }
 function finale() { C = S = null; look(); const f = !save.fin; save.fin = 1; keep(); sfx.win(); ending('fin', null, f); }
 
@@ -981,25 +987,24 @@ const icS = (n, x, y, s, c, w = 2.2) => `<path d="${IC[n]}" transform="translate
 const finger = (x, y) => `<g class="fing">${G(x, y, 1, P('M10 2q8 -5 12 4l5 20 16 5q9 4 7 14l-5 20q-2 7 -10 7H20q-6 0 -9 -5L-3 47q-3 -7 4 -9 5 -1 9 5l4 4z', '#fff', `stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"`))}</g>`;
 const slip = (x, y, i, t1, t2, r) => `<g transform="rotate(${r} ${x + 70} ${y + 36})">${R(x + 3, y + 5, 146, 74, '#000', 5, 'opacity=".2"')}${R(x, y, 146, 74, '#fff', 5)}${icS(i, x + 10, y + 21, 1.35, '#2447d6')}<g font-family="Mali,Loma" font-weight="700" font-size="14" fill="${INK}"><text x="${x + 48}" y="${y + 33}">${t1}</text><text x="${x + 48}" y="${y + 54}">${t2}</text></g></g>`;
 const HOW = [
-  { t: 'ถามและสังเกต', s: 'แตะของในห้อง หรือเลือกคำถาม ทำได้ 6 ครั้งตามน้ำชา 6 ถ้วย', a: () => ROOM.beam.back() + ['photo', 'shoes', 'fridge'].map(k => ROOM.beam.o[k][4]()).join('') + G(74, 158, 1.06, person('beam', 'shy')) + R(-10, 356, 380, 80, '#e02f5c') + [0, 1, 2, 3, 4, 5].map(i => cup(46 + i * 46, 376, i < 5 ? '#fff' : '#f2708f', .9, i < 5)).join('') + `<circle cx="312" cy="222" r="34" fill="none" stroke="#fff" stroke-width="6" class="disco"/>` + finger(306, 226) },
-  { t: 'จับคู่เบาะแส', s: 'แตะเบาะแส 2 ใบที่เกี่ยวกัน ความจริงจะค่อยๆ โผล่ แล้วบอกเขาว่าต้นเหตุคืออะไร', a: () => R(0, 0, 360, 420, '#ff8b45') + R(0, 300, 360, 120, '#ff9d5e') + slip(22, 178, 'gift', 'รองเท้าใหม่', 'ไม่ใช่เบอร์เขา', -4) + slip(192, 190, 'bill', 'บิล 8 ที่', 'จ่ายคนเดียว', 4) + L('M96 176q84 -60 168 14', '#c8102e', 5) + E(96, 178, 8, 8, '#c8102e') + E(264, 190, 8, 8, '#c8102e') + P('M46 312h268q14 0 14 14v52q0 14 -14 14H46q-14 0 -14 -14v-52q0 -14 14 -14zM168 314l12 -18 12 18z', '#fff') + icS('heart', 48, 337, 1.3, '#e2445c', 2.6) + `<text x="90" y="359" font-family="Anuphan,Loma" font-weight="700" font-size="19" fill="${INK}">เขาจ่ายเงินให้คนอื่น!</text>` + finger(236, 246) },
-  { t: 'เลือกทางและของ', s: 'เลือกทาง 3 จุด หยิบของ 3 ชิ้น ให้ของช่วยแก้ปัญหาที่รออยู่บนทาง', a: () => { const n = (x, y, i, on) => E(x, y, 25, 25, on ? '#2447d6' : '#fff') + icS(i, x - 14, y - 14, 1.17, on ? '#fff' : '#8c7f95'), cl = (x, y, ok) => R(x, y, 40, 26, ok ? '#1d9a62' : '#2f6fd0', 13, 'stroke="#fff" stroke-width="3"') + icS(ok ? 'check' : 'rain', x + 11, y + 4, .75, '#fff', 2.8); return R(0, 0, 360, 420, '#bfeee6') + P('M0 240q90 -40 180 0t180 -10v190H0z', '#8fd6a0') + P('M0 320q90 -30 180 0t180 -10v110H0z', '#6cc48a') + L('M180 370L270 314L90 258L90 190', '#fff', 4, 'stroke-dasharray="2 11"') + L('M180 366Q100 350 92 314Q110 280 180 252Q250 226 268 184', '#2447d6', 7) + n(92, 314, 'split', 1) + n(270, 314, 'bag') + n(180, 252, 'pot', 1) + n(84, 240, 'mail') + n(268, 184, 'sun', 1) + n(110, 176, 'tower') + cl(104, 280, 1) + cl(194, 216, 1) + cl(282, 146) + G(155, 330, .24, person('beam', 'joy')) + R(-10, 368, 380, 60, '#fff') + ['chat', 'user', 'shield'].map((k, i) => R(76 + i * 74, 372, 60, 42, i < 2 ? '#2447d6' : '#fff', 12, 'stroke="#2447d6" stroke-width="3"') + icS(k, 93 + i * 74, 380, 1.1, i < 2 ? '#fff' : '#2447d6')).join('') + finger(254, 372); } },
-  { t: 'แล้วลุ้นผล', s: 'สะดุดได้ 1 ครั้ง ถ้าแผนล้มก็แก้แล้วลองใหม่ได้เสมอ ไม่จับเวลา ไม่ต้องคำนวณ', a: () => R(0, 0, 180, 420, '#75638a') + R(180, 0, 180, 420, '#7fd6f2') + L(rain.replace(/M(\d+) (\d+)/g, (m, x, y) => `M${x / 2 - 6} ${y}`), '#b7a3cc', 3) + E(300, 180, 30, 30, '#fff3b0') + ppl(-8, 190, .94, 'beam', 'sad') + ppl(178, 190, .94, 'beam', 'joy') + R(-10, 372, 190, 60, '#574869') + R(180, 372, 190, 60, '#8fd6a0') + E(180, 280, 31, 31, '#fff') + L('M166 280h26M183 269l11 11 -11 11', '#2447d6', 6) + `<g font-family="Anuphan,Loma" font-weight="700" font-size="19" text-anchor="middle"><text x="88" y="402" fill="#fff">สะดุด</text><text x="272" y="402" fill="${INK}">แก้แผน ถึงฝัน</text></g>` }];
+  { t: 'ถามและสังเกต', s: 'ลูกค้ามีเรื่องที่ไม่ยอมเล่า แตะคำถามหรือของในห้องเพื่อหาคำตอบ', a: () => ROOM.beam.back() + ['photo', 'shoes', 'fridge'].map(k => ROOM.beam.o[k][4]()).join('') + G(74, 158, 1.06, person('beam', 'shy')) + R(-10, 356, 380, 80, '#e02f5c') + [0, 1, 2, 3, 4, 5].map(i => cup(46 + i * 46, 376, i < 5 ? '#fff' : '#f2708f', .9, i < 5)).join('') + `<circle cx="312" cy="222" r="34" fill="none" stroke="#fff" stroke-width="6" class="disco"/>` + finger(306, 226) },
+  { t: 'จับคู่เบาะแส', s: 'แตะ 2 ใบที่เกี่ยวกัน แล้วคุณจะรู้ปัญหาจริงของเขา', a: () => R(0, 0, 360, 420, '#ff8b45') + R(0, 300, 360, 120, '#ff9d5e') + slip(22, 178, 'gift', 'รองเท้าใหม่', 'ไม่ใช่เบอร์เขา', -4) + slip(192, 190, 'bill', 'บิล 8 ที่', 'จ่ายคนเดียว', 4) + L('M96 176q84 -60 168 14', '#c8102e', 5) + E(96, 178, 8, 8, '#c8102e') + E(264, 190, 8, 8, '#c8102e') + P('M46 312h268q14 0 14 14v52q0 14 -14 14H46q-14 0 -14 -14v-52q0 -14 14 -14zM168 314l12 -18 12 18z', '#fff') + icS('heart', 48, 337, 1.3, '#e2445c', 2.6) + `<text x="90" y="359" font-family="Anuphan,Loma" font-weight="700" font-size="19" fill="${INK}">เขาจ่ายเงินให้คนอื่น!</text>` + finger(236, 246) },
+  { t: 'วางแผนให้เขา', s: 'ตอบ 3 ข้อว่าจะให้เขาทำอะไร แล้วเลือกของ 3 ชิ้นไปช่วยเขา', a: () => { const st = (y, i, t, ok) => P(`M78 ${y}h204q12 0 12 12v20q0 12 -12 12H78q-12 0 -12 -12v-20q0 -12 12 -12z`, '#fff') + E(88, y + 22, 15, 15, '#2447d6') + `<text x="88" y="${y + 28}" fill="#fff" text-anchor="middle">${i}</text><text x="112" y="${y + 28}">${t}</text>` + (ok ? E(274, y + 22, 13, 13, '#1d9a62') + icS('check', 266, y + 14, .67, '#fff', 3) : ''); return R(0, 0, 360, 420, '#ff8b45') + `<g font-family="Anuphan,Loma" font-weight="700" font-size="18" fill="${INK}">` + st(168, 1, 'แยกเงินฝันก่อน', 1) + st(218, 2, 'ทำกับข้าวกินเอง', 1) + st(268, 3, 'ย้ายเข้าห้องเล็ก', 0) + '</g>' + R(-10, 324, 380, 110, '#fff') + ['chat', 'user', 'shield'].map((k, i) => R(62 + i * 82, 334, 70, 60, i < 2 ? '#2447d6' : '#fff', 14, 'stroke="#2447d6" stroke-width="3"') + icS(k, 80 + i * 82, 347, 1.4, i < 2 ? '#fff' : '#2447d6')).join('') + finger(262, 366); } },
+  { t: 'แล้วลุ้นผล', s: 'ดูว่าเขาไปถึงฝันไหม ถ้าไม่ถึงก็แก้แผนใหม่ได้ ไม่จับเวลา', a: () => R(0, 0, 180, 420, '#75638a') + R(180, 0, 180, 420, '#7fd6f2') + L(rain.replace(/M(\d+) (\d+)/g, (m, x, y) => `M${x / 2 - 6} ${y}`), '#b7a3cc', 3) + E(300, 180, 30, 30, '#fff3b0') + ppl(-8, 190, .94, 'beam', 'sad') + ppl(178, 190, .94, 'beam', 'joy') + R(-10, 372, 190, 60, '#574869') + R(180, 372, 190, 60, '#8fd6a0') + E(180, 280, 31, 31, '#fff') + L('M166 280h26M183 269l11 11 -11 11', '#2447d6', 6) + `<g font-family="Anuphan,Loma" font-weight="700" font-size="19" text-anchor="middle"><text x="88" y="402" fill="#fff">สะดุด</text><text x="272" y="402" fill="${INK}">แก้แผน ถึงฝัน</text></g>` }];
 let cur = home; // หน้าที่จะกลับไปหลังปิดวิธีเล่น
 const coachOn = () => save.coach ?? !Object.keys(save.ends).length;
 function howto(back = cur, i = 0, first = 0) {
-  clearTimeout(typer); typing = null; $('#coach')?.remove(); N.onclick = null; look(C); shell('how'); const h = HOW[i], last = i === HOW.length - 1, done = () => { save.coach = coachOn(); save.how = 1; keep(); back(); };
+  $('#coach')?.remove(); N.onclick = null; look(C); shell('how'); const h = HOW[i], last = i === HOW.length - 1, done = () => { save.coach = coachOn(); save.how = 1; keep(); back(); };
   A.innerHTML = `<svg class="art" viewBox="0 0 360 420" preserveAspectRatio="xMidYMax slice">${h.a()}</svg>` + hud(false); $('#hp')?.remove(); bindHud(i ? () => howto(back, i - 1, first) : done);
-  N.innerHTML = `<h2>${i + 1}. ${h.t}</h2><p style="font-size:18px;line-height:1.5">${h.s}</p>${last ? `<button class="op" id="cg" role="switch" aria-checked="${coachOn()}">${ic(coachOn() ? 'check' : 'stop')}<span>คอยแนะนำทีละขั้นตอนตอนเล่น: ${coachOn() ? 'เปิด' : 'ปิด'}</span></button>` : ''}<div class="row push"><button class="gh" id="skip">${last ? 'ดูอีกรอบ' : 'ข้าม'}</button><span class="dots" aria-label="หน้า ${i + 1} จาก 4">${HOW.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span><button class="go" id="nx">${last ? (first ? 'เริ่มเล่น' : 'เข้าใจแล้ว') : 'ต่อไป'}</button></div>`;
+  N.innerHTML = `<h2>${i + 1}. ${h.t}</h2><p style="font-size:20px;line-height:1.5">${h.s}</p>${last ? `<button class="op" id="cg" role="switch" aria-checked="${coachOn()}">${ic(coachOn() ? 'check' : 'stop')}<span>คอยแนะนำทีละขั้นตอนตอนเล่น: ${coachOn() ? 'เปิด' : 'ปิด'}</span></button>` : ''}<div class="row push"><button class="gh" id="skip">${last ? 'ดูอีกรอบ' : 'ข้าม'}</button><span class="dots" aria-label="หน้า ${i + 1} จาก 4">${HOW.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span><button class="go" id="nx">${last ? (first ? 'เริ่มเล่น' : 'เข้าใจแล้ว') : 'ต่อไป'}</button></div>`;
   on('#nx', () => last ? done() : howto(back, i + 1, first)); on('#skip', () => last ? howto(back, 0, first) : done());
   on('#cg', () => { save.coach = !coachOn(); if (save.coach) for (const k in COACH) delete save.tip['c' + k]; keep(); howto(back, i, first); });
 }
 const COACH = {
-  room: [['.hot', 'จุดที่กะพริบคือของที่แตะดูได้ อาจมีความลับซ่อนอยู่'], ['.tp', 'หรือเลือกเรื่องที่จะคุย พูดดีๆ เขาจะไว้ใจ แล้วยอมเล่ามากขึ้น'], ['.tea', 'ถามหรือดูของ 1 ครั้ง ใช้ชา 1 ถ้วย ได้เบาะแส 2 ใบขึ้นไปแล้ว กด “ต่อเบาะแส” ได้เลย']],
-  board: [['.clue', 'แตะเบาะแส 2 ใบที่เกี่ยวกัน ถ้าคู่ไหนไม่เข้ากัน จะเสียด้ายแดง 1 เส้น'], ['#nx', 'พอเดาเรื่องออกแล้ว กดบอกเขา']],
-  cause: [['.op', 'เลือกข้อที่ตรงกับเบาะแสที่เจอ ถ้าเขาทำหน้าแปลกๆ แปลว่ายังไม่ใช่ กลับมาคิดใหม่ได้']],
-  plan: [['.nd[data-n=a1]', 'แตะเลือกทาง 3 จุดจากล่างขึ้นบน เมฆคือปัญหาที่รออยู่ ถ้าเป็น ? คือยังสืบไม่เจอ'], ['.bag', 'แตะของเพื่ออ่านและหยิบ เลือก 3 ชิ้นที่แก้ปัญหาบนทาง ถ้าถูก เมฆจะเป็นสีเขียว'], ['.md', 'ดูหน้าเขาด้วย ถ้าฝืนมากไป เขาจะแอบไม่ทำตามแผน']],
-  fail: [['#re', 'ล้มไม่เป็นไร ตอนนี้รู้แล้วว่าปัญหาคืออะไร กดแก้แผนได้เลย']] };
+  room: [['.tp', 'แตะเรื่องที่อยากถาม 1 เรื่อง'], ['.hot', 'หรือแตะของที่มีจุดกะพริบ เพื่อดูใกล้ๆ']],
+  board: [['.clue', 'แตะ 2 ใบที่คิดว่าเกี่ยวกัน ผิดได้ ไม่เสียอะไร']],
+  bag: [['.td', 'นี่คือแผนของคุณ ใต้แต่ละข้อคือปัญหาที่เขาอาจเจอ'], ['.bag', 'แตะของที่น่าจะช่วยแก้ปัญหาได้ ถ้าช่วยได้ ข้างบนจะเป็นสีเขียว']],
+  fail: [['#re', 'ไม่เป็นไร ลองใหม่ได้ กดตรงนี้']] };
 function coach(k, i = 0) { // ส่องไฟทีละจุด แตะที่ไหนก็ไปต่อ
   $('#coach')?.remove(); if (!coachOn() || (!i && save.tip['c' + k])) return; const st = COACH[k][i]; if (!st) { save.tip['c' + k] = 1; keep(); return; }
   const el = $(st[0]); if (!el) return coach(k, i + 1);
