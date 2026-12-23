@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บ้านมันนี่: เดี๋ยวก่อนนะ!</title>
+<meta name="description" content="เกมสั้นๆ เล่นในเบราว์เซอร์ได้เลย บ้านคุณสายไหน?">
+<meta property="og:title" content="บ้านมันนี่: เดี๋ยวก่อนนะ!">
+<meta property="og:description" content="เกมสั้นๆ เล่นในเบราว์เซอร์ได้เลย บ้านคุณสายไหน?">
+<meta property="og:image" content="https://vasuudomsub-stack.github.io/sangwian-dueat/baan/og.png"><meta property="og:url" content="https://vasuudomsub-stack.github.io/sangwian-dueat/baan/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="บ้านมันนี่">
+<meta name="theme-color" content="#ECE1CC">
+<style>
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(mali-thai-600-normal.woff2);unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(mali-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(mali-thai-700-normal.woff2);unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(mali-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Kanit;font-weight:500;font-display:swap;src:url(kanit-thai-500-normal.woff2);unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-weight:500;font-display:swap;src:url(kanit-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Kanit;font-weight:700 900;font-display:swap;src:url(kanit-thai-700-normal.woff2);unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-weight:700 900;font-display:swap;src:url(kanit-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ol:#16161c;--paper:#ECE1CC;--cream:#FAF5EA;--orange:#C8552D;--purple:#A98BD6;--gold:#F5C842;--b:.19rem solid var(--ol)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;left:0;top:0;width:100%;height:100%;overscroll-behavior:none}
+html{overflow:hidden;background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow:hidden;color:var(--ol);font-family:Mali,sans-serif;font-weight:600;line-height:1.45;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:.2rem solid #2f6fd0;outline-offset:.15rem}
+svg{display:block;overflow:visible}
+#app{position:fixed;left:0;top:0;width:100%;height:var(--vh,100dvh);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:var(--st) var(--sr) var(--sb) var(--sl);--st:env(safe-area-inset-top);--sr:env(safe-area-inset-right);--sb:env(safe-area-inset-bottom);--sl:env(safe-area-inset-left);
+  background:radial-gradient(rgba(22,22,28,.09) .07rem,transparent .08rem) 0 0/.7rem .7rem var(--paper)}
+.land #app{grid-template:auto minmax(0,1fr)/minmax(0,1.12fr) minmax(0,1fr)}.land #hud{grid-column:1/3}
+/* แถบบน */
+#hud{display:flex;align-items:center;gap:.55rem;padding:.45rem .7rem;min-height:3.4rem;font-family:Kanit,sans-serif}
+.land #hud{min-height:2.7rem;padding:.25rem .7rem}
+.mo{font-weight:700;font-size:1rem;background:var(--ol);color:#fff;border-radius:.6rem;padding:.1rem .6rem;white-space:nowrap}
+.ga{flex:1;display:flex;align-items:center;gap:.35rem;position:relative;min-width:0}.ga>svg{width:1.8rem;height:1.8rem;flex:none}
+.ga .t{flex:1;min-width:0}.ga small{display:block;font-size:.8rem;line-height:1.1;font-weight:500}
+.ga .br{height:.8rem;border:.16rem solid var(--ol);border-radius:1rem;background:#fff;overflow:hidden}.ga .br i{display:block;height:100%;background:var(--gold);transition:width .7s cubic-bezier(.3,1.4,.5,1)}.ga.j .br i{background:#EE7C8E}
+.ga .up{position:absolute;right:0;top:-.1rem;font-weight:700;font-size:1.15rem;animation:flo 1.5s forwards;pointer-events:none;color:#1c7a45}.ga .up.d{color:#b3261e;animation-name:flo2}
+@keyframes flo{0%{opacity:0;transform:translateY(.8rem)}25%{opacity:1}100%{opacity:0;transform:translateY(-.8rem)}}@keyframes flo2{0%{opacity:0;transform:translateY(-.8rem)}25%{opacity:1}100%{opacity:0;transform:translateY(.8rem)}}
+.ib{width:2.75rem;height:2.75rem;display:grid;place-items:center;flex:none;position:relative}.land .ib{height:2.4rem}.ib svg{width:2.1rem;height:2.1rem}.ib b{position:absolute;right:-.05rem;bottom:-.05rem;background:var(--ol);color:#fff;border-radius:1rem;font-size:.75rem;line-height:1.15rem;min-width:1.15rem;text-align:center;font-weight:700;padding:0 .2rem}
+/* เวที */
+#stage{position:relative;overflow:hidden;border-block:var(--b);background:#F6E9CF;cursor:pointer}.land #stage{border:var(--b);border-radius:1rem;margin:0 0 .6rem .7rem}
+#st{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#cam{transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
+.ac{transition:transform .5s cubic-bezier(.4,1.3,.5,1)}
+.bob{transform-origin:0 320px;animation:bob 2.6s ease-in-out infinite}.ac:nth-child(2n) .bob{animation-delay:-1.1s}
+@keyframes bob{50%{transform:scale(1.012,.985)}}
+.act{transform-origin:0 320px}
+.talk{animation:talk .32s ease-in-out 3}@keyframes talk{50%{transform:scale(.97,1.035)}}
+.jump{animation:jump .55s cubic-bezier(.3,0,.5,1)}@keyframes jump{0%,100%{transform:none}15%{transform:scale(1.12,.82)}50%{transform:translateY(-120px) scale(.94,1.08)}85%{transform:scale(1.12,.84)}}
+.shake{animation:shake .09s linear 7}@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.squash{animation:squash .8s cubic-bezier(.3,1.4,.5,1)}@keyframes squash{20%,45%{transform:scale(1.45,.3)}70%{transform:scale(.9,1.12)}}
+.spin{animation:spin .7s ease-in-out}@keyframes spin{50%{transform:translateY(-110px) rotate(180deg)}100%{transform:rotate(360deg)}}
+.fall{transform:rotate(90deg) translate(0,-20px);transition:transform .35s cubic-bezier(.5,0,1,.6)}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sfx{position:absolute;font-family:Kanit;font-weight:700;font-size:2.7rem;line-height:1.1;color:#fff;-webkit-text-stroke:.5rem var(--ol);paint-order:stroke fill;white-space:nowrap;animation:sfx .95s forwards}
+@keyframes sfx{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg)}22%{transform:translate(-50%,-50%) scale(1.2) rotate(-7deg)}75%{transform:translate(-50%,-50%) scale(1) rotate(-7deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1.05) rotate(-7deg);opacity:0}}
+.quake{animation:quake .08s linear 5}@keyframes quake{25%{transform:translate(-.35rem,.2rem)}75%{transform:translate(.35rem,-.2rem)}}
+.lines{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg,rgba(22,22,28,.5) 0 .9deg,transparent .9deg 7deg);-webkit-mask:radial-gradient(circle,transparent 34%,#000 62%);mask:radial-gradient(circle,transparent 34%,#000 62%);animation:ln .7s forwards}@keyframes ln{0%{transform:scale(1.4)}70%{opacity:1}100%{opacity:0}}
+/* แผงล่าง: สูงคงที่ เวทีจะได้ไม่ขยับไปมา */
+#panel{height:15.6rem;padding:.9rem .8rem .7rem;display:flex;flex-direction:column;gap:.6rem;position:relative}.land #panel{height:auto;min-height:0;padding:0 .7rem .6rem}
+.bub{background:#fff;border:var(--b);border-radius:1.3rem;padding:.75rem 1rem .6rem;position:relative;font-size:1.5rem;line-height:1.45;flex:1;min-height:0;display:flex;flex-direction:column;width:100%;animation:pop .22s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.95)}}
+.bub.tail::before{content:"";position:absolute;left:var(--tx,50%);top:-1rem;width:1.5rem;height:1rem;margin-left:-.75rem;background:var(--ol);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bub.tail::after{content:"";position:absolute;left:var(--tx,50%);top:-.6rem;width:1.1rem;height:.8rem;margin-left:-.55rem;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.land .bub.tail::before,.land .bub.tail::after{display:none}
+.bub .who{align-self:flex-start;font-family:Kanit;font-weight:700;font-size:1rem;line-height:1.5rem;color:#fff;background:var(--c);border-radius:.5rem;padding:0 .6rem;margin-bottom:.3rem}
+.bub p{text-wrap:pretty}.bub.nar{background:#FFF6DC}
+.go{margin-top:auto;align-self:flex-end;font-family:Kanit;font-weight:500;font-size:1rem;color:#6a5a3c}.go::after{content:" ▸";display:inline-block;animation:nud .8s ease-in-out infinite}@keyframes nud{50%{transform:translateX(.25rem)}}
+.ask{font-family:Kanit;font-weight:700;font-size:1.15rem;line-height:1.35;text-align:center;text-wrap:balance}
+.chs{display:flex;flex-direction:column;gap:.5rem;flex:1;justify-content:center;min-height:0}
+.ch{display:flex;align-items:center;gap:.6rem;flex:1;max-height:4.6rem;min-height:3.2rem;border:var(--b);border-radius:1.1rem;padding:.2rem .8rem .2rem .4rem;background:var(--c,#fff);box-shadow:0 .25rem 0 var(--ol);width:100%}
+.ch:active{transform:translateY(.2rem);box-shadow:0 .05rem 0 var(--ol)}.ch .fa{width:3rem;height:2.9rem;flex:none}.ch .tx{flex:1;min-width:0;line-height:1.25}.ch b{display:block;font-size:1.25rem;font-weight:700}.ch small{font-size:1rem}.ch .n{font-family:Kanit;font-weight:700;font-size:.95rem;background:#fff;border:.14rem solid var(--ol);border-radius:1rem;padding:0 .5rem;white-space:nowrap}
+.ch.out{filter:grayscale(.75);opacity:.75}
+.big{font-family:Kanit;font-weight:700;font-size:1.35rem;text-align:center;justify-content:center;border:var(--b);border-radius:1.2rem;background:var(--c,var(--orange));color:var(--k,#fff);padding:.55rem 1.2rem;box-shadow:0 .28rem 0 var(--ol);width:100%}.big:active{transform:translateY(.22rem);box-shadow:0 .06rem 0 var(--ol)}.big.s{font-size:1.1rem;--c:#fff;--k:var(--ol)}
+/* หน้าซ้อน */
+#over{position:fixed;left:0;top:0;width:100%;height:var(--vh,100dvh);z-index:5;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:rgba(22,22,28,.62);padding:calc(.7rem + env(safe-area-inset-top)) .7rem calc(.7rem + env(safe-area-inset-bottom));animation:fd .2s}#over[hidden]{display:none}@keyframes fd{from{opacity:0}}
+.nb{width:min(23rem,calc(100% - .5rem));max-height:100%;background:repeating-linear-gradient(transparent 0 1.95rem,rgba(47,111,208,.2) 1.95rem 2.05rem) 0 .4rem #FFFDF5;border:var(--b);border-radius:.5rem 1.2rem 1.2rem .5rem;padding:1rem 1rem 1rem 2.3rem;position:relative;box-shadow:.4rem .4rem 0 var(--purple),.4rem .4rem 0 .19rem var(--ol);animation:open .35s cubic-bezier(.3,1.3,.5,1);transform-origin:left}.land .nb{width:min(38rem,100%)}@keyframes open{from{transform:perspective(60rem) rotateY(-80deg)}}
+.nb::before{content:"";position:absolute;left:.75rem;top:1rem;bottom:1rem;width:.7rem;background:radial-gradient(circle,var(--ol) .28rem,transparent .3rem) 0 0/100% 2.1rem}
+.nb h2{font-family:Kanit;font-weight:700;font-size:1.6rem;line-height:1.3}.nb .em{font-size:1.05rem;color:#6a5a3c}
+.sl{display:grid;gap:.35rem;margin:.5rem 0 .9rem}.land .sl{grid-template-columns:1fr 1fr;margin:.2rem 0 .5rem}
+.sl div{display:flex;align-items:center;gap:.6rem;font-size:1.15rem;min-height:2.6rem;border:.14rem dashed #b9a987;border-radius:.8rem;padding:.1rem .6rem;color:#75684c;background:rgba(255,255,255,.6)}.land .sl div{min-height:2.1rem;font-size:1.05rem}.sl .y{border:.16rem solid var(--ol);background:#E3F3DC;color:var(--ol)}.sl svg{width:1.7rem;height:1.7rem;flex:none}.sl .new{animation:stamp .5s .35s both cubic-bezier(.3,1.7,.5,1)}@keyframes stamp{from{transform:scale(1.7) rotate(-6deg);opacity:0}}
+/* คุณอั้ม */
+.aum{position:relative;width:min(24rem,100%);height:min(37rem,100%);border:var(--b);border-radius:1.4rem;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 70%,#F9E3A3 0 9deg,#F5D67C 9deg 18deg);display:flex;flex-direction:column;animation:pop .3s cubic-bezier(.3,1.7,.5,1)}
+.aum img{position:absolute;bottom:0;animation:rise .5s cubic-bezier(.3,1.4,.5,1)}
+.aum .bub{margin:.9rem .9rem 0;width:auto;flex:none;font-size:1.2rem}.aum .bub small{display:block;font-size:.95rem;line-height:1.4;margin-top:.4rem;color:#5b5040}
+.aum .tag{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;z-index:1;display:flex;flex-direction:column;gap:.5rem}.aum .nm{background:var(--ol);color:#fff;border-radius:.8rem;padding:.3rem .9rem;font-family:Kanit;font-weight:500;font-size:.95rem;line-height:1.35;text-align:center}.aum .nm b{font-weight:700;font-size:1.1rem;display:block}
+.land .aum{width:min(44rem,100%)}.land .aum .bub,.land .aum .tag{margin-left:43%}.land .aum .tag{left:0;right:.9rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+.rb{position:absolute;top:15%;transform:translate(-50%,-50%);background:#FFD9C2;border:var(--b);border-radius:1.6rem;padding:.35rem 1rem;font-weight:700;font-size:1.25rem;white-space:nowrap;z-index:2}.rb.pu{background:#DCCBF5;transition:top .2s cubic-bezier(.5,0,1,.6)}.rb.off{transition:transform .6s,opacity .6s;transform:translate(-160%,-260%) rotate(-70deg);opacity:0}
+.goal{position:absolute;right:2.5%;top:15%;transform:translateY(-50%);width:4rem;height:4rem;background:#fff;border:var(--b);border-radius:1rem;display:grid;place-items:center;z-index:1}.goal svg{width:3.2rem;height:3.2rem}
+.mn{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.mn .big:first-child{grid-column:1/3;--c:var(--orange);--k:#fff}.land .mn{grid-template-columns:repeat(3,1fr)}.land .mn .big:first-child{grid-column:auto}
+.aum img{left:0;transform:none;height:auto;width:84%;max-height:60%;object-fit:contain;object-position:0 100%}@keyframes rise{from{transform:translateY(100%)}}
+.land .aum img{height:auto;width:43%;left:0;max-height:96%}
+.land .aum{height:min(20rem,100%)}
+/* ฉากแอคชั่น: แผงล่างย่อเหลือแถบบอกวิธีเล่น */
+#ac{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.action #panel{height:4.9rem;padding:.55rem .8rem .6rem;justify-content:center;touch-action:none}
+.action.land #app{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.action.land #hud{grid-column:1}.action.land #hud{display:none}.action.land #stage{margin:.4rem .6rem 0}.action.land #panel{height:3.2rem;padding:.3rem .8rem}
+.hb{display:flex;align-items:center;gap:.7rem;font-family:Kanit;font-weight:700;font-size:1.12rem;line-height:1.25}.hb .pg{width:6.5rem;height:.9rem;border:.16rem solid var(--ol);border-radius:1rem;background:#fff;overflow:hidden;flex:none}.hb .pg i{display:block;height:100%;width:0;background:#5DAA6A}.hb p{flex:1}.hb .pg:has(~.ls:not(:empty)){width:3.6rem}.hb:has(.ls:not(:empty)) p{font-size:1rem}.hb .ls{display:flex;gap:.3rem}.hb .ls svg{width:2.5rem;height:2.6rem;opacity:.28}.hb .ls .y svg{opacity:1}.land .hb .ls svg{width:2rem;height:2.1rem}
+.how{position:absolute;inset:0;display:grid;place-items:center;background:rgba(250,245,234,.72);padding:.8rem;z-index:3}
+.how>div{background:#fff;border:var(--b);border-radius:1.4rem;padding:.9rem 1rem 1rem;width:min(21rem,100%);display:flex;flex-direction:column;gap:.6rem;text-align:center;box-shadow:0 .4rem 0 var(--ol);animation:pop .3s cubic-bezier(.3,1.7,.5,1)}.land .how>div{width:min(36rem,100%)}
+.how h3{font-family:Kanit;font-weight:700;font-size:1.65rem;line-height:1.25}.how p{font-size:1.2rem;line-height:1.4;text-wrap:balance}.how .kk{display:flex;justify-content:center;gap:1.4rem}.how .kk div{font-family:Kanit;font-weight:500;font-size:1rem}.how .kk svg{width:3.6rem;height:3.7rem;margin:auto}.how .kk span{display:flex;gap:.2rem}
+.demo{height:3.6rem;position:relative}.demo svg{width:3.2rem;height:3.4rem;position:absolute;left:50%;margin-left:-1.6rem;animation:dm 1.6s ease-in-out infinite}.demo.tap svg{animation:dt .8s ease-in-out infinite}.demo.cut svg{animation:dc 1.1s ease-in-out infinite}@keyframes dm{0%,100%{transform:translateX(-4.5rem)}50%{transform:translateX(4.5rem)}}@keyframes dt{50%{transform:translateY(.7rem) scale(.88)}}@keyframes dc{0%{transform:translate(-4rem,1rem)}60%,100%{transform:translate(4rem,-.6rem)}}.land .demo{display:none}.land .how>div{gap:.35rem;padding:.6rem 1rem .8rem}.land .how .kk svg{width:2.5rem;height:2.6rem}.land .how h3{font-size:1.4rem}.land .how p{font-size:1.1rem}.land .how .big{padding:.35rem}
+.land .bub{font-size:1.35rem}.aum .bub{font-size:1.2rem!important}
+.aum.two img{bottom:6rem;width:78%;left:11%}.land .aum.two img{bottom:0;left:0;width:43%}.aum.two small{font-family:Kanit;font-size:1.25rem;color:var(--orange)}
+.land .aum{width:min(50rem,100%)}.land .aum .bub{font-size:1.1rem!important;line-height:1.4;padding:.5rem .9rem;margin-top:.6rem}.land .aum .bub small{font-size:.85rem;margin-top:.2rem}.land .aum .nm{display:none}.land .aum .big{padding:.4rem}
+.land .aum::after{content:"อั้ม วสุ อุดมทรัพย์ · ที่ปรึกษาการเงิน AFPT, FChFP, IP";position:absolute;left:0;bottom:0;width:43%;background:var(--ol);color:#fff;font:500 .82rem/1.35 Kanit;padding:.3rem .6rem;text-align:center}
+.land .jar .em{display:none}.land .js{margin:.3rem 0 .6rem}.land .jar{padding-block:.7rem}.land .js button{min-height:2.9rem;padding-block:.15rem}.land .js{gap:.35rem}.land .jar h2{font-size:1.35rem}
+.flash{position:absolute;inset:0;background:#fff;animation:fl .6s forwards}@keyframes fl{to{opacity:0}}
+.ph{width:min(23rem,100%);display:grid;gap:.7rem;text-align:center;font-size:1.25rem;color:#fff;animation:pop .3s}.ph svg{width:100%;transform:rotate(-2deg)}.land .ph{width:min(20rem,100%);gap:.4rem;font-size:1.05rem}
+.jar h2{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}.jar h2 span{font-size:1.15rem;color:var(--orange)}.js{display:grid;gap:.45rem;margin:.5rem 0 .8rem}.land .js{grid-template-columns:1fr 1fr}
+.js button{display:flex;align-items:center;gap:.55rem;background:#fff;border:var(--b);border-radius:1rem;padding:.35rem .6rem;min-height:3.7rem;box-shadow:0 .2rem 0 var(--ol)}.js button:active{transform:translateY(.15rem);box-shadow:none}.jc svg{width:2.4rem;height:2.5rem}.js .tx{flex:1;min-width:0;line-height:1.25}.js b{display:block;font-size:1.12rem}.js small{font-size:.92rem;color:#6a5a3c}.dt{display:flex;gap:.25rem;align-items:center}.dt i{width:1.15rem;height:1.15rem;border:.16rem solid var(--ol);border-radius:50%}.dt i.y{background:var(--gold)}.dt em{font:700 1rem Kanit}
+.mn2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.big:disabled{opacity:.4}
+.res{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;gap:.35rem;align-content:start}.res canvas{width:min(100%,10.8rem);height:auto;aspect-ratio:4/5;border:var(--b);border-radius:.6rem;margin:auto}.res h2{color:var(--orange)}.res p{font-size:1.1rem;line-height:1.4}.res .em{font-size:.98rem}.res .mn2{margin:.3rem 0}
+.fo{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;font-family:Kanit;font-size:.95rem;background:#FFF1B8;border:.16rem solid var(--ol);border-radius:.9rem;padding:.5rem .6rem .6rem}.fo b,.fo span{grid-column:1/4;line-height:1.3;font-weight:500}.fo b{font-weight:700;font-size:1.08rem}.fo a{background:var(--ol);color:#fff;text-decoration:none;border-radius:.6rem;min-height:2.75rem;display:grid;place-items:center;text-align:center;font-weight:500;line-height:1.15;padding:.15rem .2rem}
+.tl{font-family:Kanit;font-weight:500;font-size:1rem;text-decoration:underline;min-height:2.6rem;text-align:center}
+.alb{display:grid;gap:.35rem}.land .alb{grid-template-columns:1fr 1fr}.alb div{display:flex;align-items:center;gap:.6rem;border:.14rem dashed #b9a987;border-radius:.8rem;padding:.3rem .6rem;background:rgba(255,255,255,.75)}.alb .y{border:.16rem solid var(--ol);background:#E3F3DC}.alb.hw .y{background:#fff}.alb svg{width:2.2rem;height:2.3rem;flex:none}.alb div:not(.y) svg{filter:brightness(0);opacity:.28}.alb b{display:block;font-size:1.08rem;line-height:1.3}.alb small{display:block;font-size:.95rem;line-height:1.3}.hw svg{width:3rem!important;height:3rem!important}
+.ti{flex:1;font-weight:700;font-size:1.45rem;line-height:1.1;color:var(--orange)}.ti span{color:#7d5bb5;margin-left:.4rem}
+.hm{display:grid;grid-template-columns:1fr 1fr;align-content:center}.hm .big:first-child{grid-column:1/3}.hm.four{grid-template-columns:repeat(3,1fr)}.hm.four .big:first-child{grid-column:1/4}.hm.four .big{padding-inline:.3rem}
+#stage,.ch{touch-action:none}.res{overscroll-behavior:contain}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud"></header>
+  <main id="stage"><svg id="st" aria-hidden="true"></svg><div id="fx"></div></main>
+  <section id="panel" aria-live="polite"></section>
+</div>
+<div id="over" hidden></div>
+<script>
+const { character, CAST, headBase, face, OL, Sk } = (() => {
+// Character drawing library for บ้านมันนี่ (SVG strings). Head centre at (0,0).
+const OL = '#16161c', SKIN = '#F5CFAE', SKIN_SH = '#E7B48F';
+const S = (w = 6) => `stroke="${OL}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+
+function eyes(expr, iris) {
+  let s = '';
+  for (const sx of [-1, 1]) {
+    const x = sx * 34, y = 12;
+    if (expr === 'happy') {
+      s += `<path d="M${x - 15} ${y + 4} Q${x} ${y - 14} ${x + 15} ${y + 4}" fill="none" ${S(7)}/>`;
+    } else if (expr === 'shocked') {
+      s += `<ellipse cx="${x}" cy="${y}" rx="18" ry="23" fill="#fff" ${S(5)}/><circle cx="${x}" cy="${y}" r="4.5" fill="${OL}"/>`;
+    } else {
+      const off = { normal: [0, 2], worried: [0, 5], sweat: [sx * -2, 3], think: [6, -6] }[expr] || [0, 0];
+      const r = expr === 'sweat' ? 9 : 11.5;
+      s += `<ellipse cx="${x}" cy="${y}" rx="15" ry="19" fill="#fff" ${S(5)}/>`
+        + `<circle cx="${x + off[0]}" cy="${y + off[1]}" r="${r}" fill="${iris}"/>`
+        + `<circle cx="${x + off[0]}" cy="${y + off[1]}" r="${r * 0.45}" fill="${OL}"/>`
+        + `<circle cx="${x + off[0] - 4}" cy="${y + off[1] - 5}" r="3.6" fill="#fff"/>`;
+    }
+  }
+  return s;
+}
+function brows(expr) {
+  const b = {
+    normal: [[-48, -14, -22, -18], [22, -18, 48, -14]],
+    happy: [[-48, -16, -22, -22], [22, -22, 48, -16]],
+    shocked: [[-50, -26, -22, -30], [22, -30, 50, -26]],
+    worried: [[-48, -14, -22, -26], [22, -26, 48, -14]],
+    sweat: [[-48, -14, -22, -24], [22, -24, 48, -14]],
+    think: [[-48, -18, -22, -18], [22, -24, 48, -16]],
+  }[expr];
+  return b.map(([a, c, d, e]) => `<path d="M${a} ${c} L${d} ${e}" ${S(6)}/>`).join('');
+}
+function mouth(expr) {
+  switch (expr) {
+    case 'happy': return `<path d="M-22 40 Q0 72 22 40 Z" fill="#B23A3A" ${S(5)}/><path d="M-10 56 Q0 64 10 56" fill="#F08A8A"/>`;
+    case 'shocked': return `<ellipse cx="0" cy="52" rx="13" ry="17" fill="#6B2424" ${S(5)}/>`;
+    case 'worried': return `<path d="M-18 52 q6 -7 12 0 t12 0 t12 0" fill="none" ${S(5)}/>`;
+    case 'sweat': return `<path d="M-22 44 Q0 60 22 44 Z" fill="#fff" ${S(5)}/><path d="M-20 49 L20 49" ${S(3)}/>`;
+    case 'think': return `<path d="M-4 50 L16 46" ${S(5)}/>`;
+    default: return `<path d="M-14 44 Q0 56 14 44" fill="none" ${S(5)}/>`;
+  }
+}
+function extras(expr) {
+  let s = '';
+  if (expr === 'happy' || expr === 'normal') s += `<ellipse cx="-56" cy="38" rx="13" ry="7" fill="#F49A9A" opacity=".6"/><ellipse cx="56" cy="38" rx="13" ry="7" fill="#F49A9A" opacity=".6"/>`;
+  if (expr === 'sweat') s += `<path d="M78 -30 q14 22 0 30 q-14 -8 0 -30Z" fill="#9FD3FF" ${S(4)}/><path d="M-84 -10 q10 16 0 22 q-10 -6 0 -22Z" fill="#9FD3FF" ${S(4)}/>`;
+  if (expr === 'worried') s += `<path d="M-62 -6 L-62 26 M-50 -2 L-50 22 M50 -2 L50 22 M62 -6 L62 26" stroke="#7a86c8" stroke-width="4" opacity=".55"/>`;
+  if (expr === 'shocked') s += `<g ${S(6)}><path d="M-106 -54 l-16 -10"/><path d="M-112 -18 l-18 -2"/><path d="M106 -54 l16 -10"/><path d="M112 -18 l18 -2"/></g>`;
+  if (expr === 'think') s += `<g transform="translate(96 -104)"><circle r="30" fill="#fff" ${S(5)}/><text y="15" text-anchor="middle" font-family="Kanit" font-weight="800" font-size="44" fill="${OL}">?</text></g><circle cx="80" cy="-58" r="8" fill="#fff" ${S(4)}/>`;
+  if (expr === 'happy') s += `<g fill="#F5C842" ${S(3)}><path d="M-112 -70 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6z"/><path d="M108 -40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/></g>`;
+  return s;
+}
+function headBase(hairBack, hairFront, opts = {}) {
+  const rx = opts.rx || 90, ry = opts.ry || 84;
+  return `${hairBack || ''}
+  <circle cx="${-rx + 2}" cy="14" r="16" fill="${SKIN}" ${S(5)}/><circle cx="${rx - 2}" cy="14" r="16" fill="${SKIN}" ${S(5)}/>
+  <ellipse cx="0" cy="4" rx="${rx}" ry="${ry}" fill="${SKIN}" ${S(6)}/>
+  <path d="M-40 70 Q0 ${ry + 12} 40 70" fill="none" stroke="${SKIN_SH}" stroke-width="6" opacity=".6"/>
+  ${hairFront || ''}`;
+}
+function face(expr, iris, glasses) {
+  let s = brows(expr) + eyes(expr, iris) + mouth(expr) + extras(expr);
+  if (glasses) s += `<g fill="none" stroke="#5a3d6e" stroke-width="5"><circle cx="-34" cy="12" r="26"/><circle cx="34" cy="12" r="26"/><path d="M-8 10 Q0 4 8 10"/><path d="M-60 8 L-86 2"/><path d="M60 8 L86 2"/></g>`;
+  if (glasses === 'old') s = s.replace('#5a3d6e', '#6b5a3a');
+  return s;
+}
+// hair styles
+const HAIR = {
+  money: `<path d="M-96 18 L-104 -36 L-126 -52 L-92 -74 L-98 -112 L-56 -98 L-42 -140 L-8 -104 L18 -144 L42 -102 L80 -126 L82 -84 L122 -80 L98 -38 L98 18 L84 -16 L66 -36 L46 -14 L30 -42 L6 -20 L-16 -44 L-36 -18 L-56 -42 L-74 -14 Z" fill="#20202a" ${S(6)}/>
+          <path d="M-30 -110 L-10 -80 M30 -112 L40 -84" stroke="#4a4a5c" stroke-width="5" stroke-linecap="round"/>`,
+  planningBack: `<path d="M70 -60 Q150 -70 150 20 Q150 110 100 140 Q120 60 70 20 Z" fill="#4a2c22" ${S(6)}/><circle cx="84" cy="-58" r="14" fill="#A98BD6" ${S(5)}/>`,
+  planning: `<path d="M-96 30 Q-104 -96 0 -98 Q104 -96 96 30 Q88 -20 60 -38 Q40 -6 8 -28 Q-18 -2 -46 -30 Q-74 -12 -96 30 Z" fill="#4a2c22" ${S(6)}/>
+             <path d="M-40 -80 Q0 -92 40 -80" stroke="#7a4e3c" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+  coin: `<path d="M-90 12 Q-98 -88 0 -90 Q98 -88 90 12 Q78 -30 50 -36 L40 -18 L22 -38 L4 -16 L-14 -38 L-34 -16 L-52 -36 Q-80 -30 -90 12 Z" fill="#2b2420" ${S(6)}/>
+         <path d="M6 -88 Q18 -126 42 -118 Q22 -112 22 -88" fill="#2b2420" ${S(5)}/>`,
+  grandpa: `<path d="M-92 30 Q-100 -30 -72 -52 Q-66 -10 -84 30 Z" fill="#cfcfd6" ${S(5)}/><path d="M92 30 Q100 -30 72 -52 Q66 -10 84 30 Z" fill="#cfcfd6" ${S(5)}/>
+            <path d="M-30 -78 Q0 -88 30 -78" stroke="${SKIN_SH}" stroke-width="5" fill="none"/>`,
+  grandmaBack: `<circle cx="0" cy="-96" r="36" fill="#b9b9c4" ${S(6)}/><path d="M-10 -96 l20 0" stroke="#8a8a96" stroke-width="4"/>`,
+  grandma: `<path d="M-94 30 Q-104 -92 0 -92 Q104 -92 94 30 Q86 -24 50 -40 Q10 -20 -20 -46 Q-60 -26 -94 30 Z" fill="#b9b9c4" ${S(6)}/>
+            <path d="M-50 -70 Q0 -84 50 -70" stroke="#8a8a96" stroke-width="5" fill="none"/>`,
+  chill: `<path d="M-96 20 Q-112 -60 -60 -92 Q-20 -112 30 -100 Q90 -92 100 -40 Q104 0 96 22 Q84 -10 70 -26 L60 0 L44 -30 L24 -6 L10 -34 L-12 -8 L-28 -36 L-50 -6 L-62 -30 Q-80 -10 -96 20 Z" fill="#C9965A" ${S(6)}/>
+          <path d="M-70 -86 Q0 -130 72 -86 L90 -60 L-92 -60 Z" fill="#3D4A5C" ${S(6)}/><path d="M-92 -60 L-140 -54 Q-120 -74 -86 -70" fill="#3D4A5C" ${S(5)}/>`,
+};
+
+// body: shirt colour, options
+function body(o) {
+  const sh = o.shirt, pants = o.pants || '#3b3d4a', shoe = o.shoe || '#2a2420';
+  let s = '';
+  // legs
+  s += `<rect x="-46" y="232" width="38" height="70" rx="12" fill="${pants}" ${S(6)}/><rect x="8" y="232" width="38" height="70" rx="12" fill="${pants}" ${S(6)}/>`;
+  s += `<ellipse cx="-30" cy="306" rx="30" ry="14" fill="${shoe}" ${S(6)}/><ellipse cx="30" cy="306" rx="30" ry="14" fill="${shoe}" ${S(6)}/>`;
+  if (o.skirt) s += `<path d="M-62 196 L62 196 L76 262 L-76 262 Z" fill="${o.skirt}" ${S(6)}/>`;
+  // arms (behind torso edges)
+  const la = o.leftArm || 'down', ra = o.rightArm || 'down';
+  const arm = (side, pose) => {
+    const x = side * 66;
+    if (pose === 'up') return `<g transform="translate(${x} 104) rotate(${side * -140})"><rect x="-17" y="0" width="34" height="86" rx="16" fill="${sh}" ${S(6)}/><circle cx="0" cy="98" r="18" fill="${SKIN}" ${S(5)}/></g>`;
+    if (pose === 'chin') return `<g transform="translate(${x} 104) rotate(${side * -150})"><rect x="-17" y="0" width="34" height="70" rx="16" fill="${sh}" ${S(6)}/><circle cx="0" cy="80" r="18" fill="${SKIN}" ${S(5)}/></g>`;
+    if (pose === 'hold') return `<g transform="translate(${x} 104) rotate(${side * 30})"><rect x="-17" y="0" width="34" height="78" rx="16" fill="${sh}" ${S(6)}/><circle cx="0" cy="90" r="18" fill="${SKIN}" ${S(5)}/></g>`;
+    return `<g transform="translate(${x} 104) rotate(${side * -12})"><rect x="-17" y="0" width="34" height="96" rx="16" fill="${sh}" ${S(6)}/>${o.rolled ? `<rect x="-19" y="58" width="38" height="16" rx="6" fill="${o.rolled}" ${S(4)}/><rect x="-13" y="74" width="26" height="22" fill="${SKIN}" stroke="none"/>` : ''}<circle cx="0" cy="106" r="18" fill="${SKIN}" ${S(5)}/></g>`;
+  };
+  s += arm(-1, la) + arm(1, ra);
+  // torso
+  s += `<path d="M-60 96 Q0 80 60 96 L66 214 Q0 226 -66 214 Z" fill="${sh}" ${S(6)}/>`;
+  if (o.collar) s += `<path d="M-26 90 L0 120 L-6 92 Z M26 90 L0 120 L6 92 Z" fill="${o.collar}" ${S(4)}/>`;
+  if (o.tie) s += `<path d="M-6 112 L6 112 L14 140 L2 182 L-12 150 Z" fill="${o.tie}" ${S(4)}/>`;
+  if (o.buttons) s += `<circle cx="0" cy="150" r="4" fill="${OL}"/><circle cx="0" cy="180" r="4" fill="${OL}"/>`;
+  if (o.zip) s += `<path d="M0 98 L0 214" stroke="#cfcfd6" stroke-width="5"/><path d="M-60 150 L60 150" stroke="${o.zip}" stroke-width="12"/>`;
+  if (o.star) s += `<path d="M0 132 l9 18 l20 3 l-15 14 l4 20 l-18 -10 l-18 10 l4 -20 l-15 -14 l20 -3z" fill="#F08A4B" ${S(4)}/>`;
+  if (o.notebook === 'check') s += `<g transform="translate(72 168) rotate(-12)"><rect x="-32" y="-42" width="64" height="80" rx="6" fill="#F3E6C8" ${S(5)}/><g fill="none" stroke="#2f9a5a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -26 l5 6 l9 -11"/><path d="M-22 -6 l5 6 l9 -11"/><path d="M-22 14 l5 6 l9 -11"/></g><path d="M0 -24 L22 -24 M0 -4 L22 -4 M0 16 L18 16" stroke="#8a7a5a" stroke-width="4"/><path d="M30 30 L52 -18" stroke="#E07B3C" stroke-width="8" stroke-linecap="round"/><path d="M30 30 L27 38 L34 33 Z" fill="#16161c"/></g>`;
+  else if (o.notebook) s += `<g transform="translate(70 170) rotate(-12)"><rect x="-26" y="-34" width="52" height="66" rx="6" fill="#F3E6C8" ${S(5)}/><path d="M-14 -16 L14 -16 M-14 -2 L14 -2 M-14 12 L8 12" stroke="#8a7a5a" stroke-width="4"/></g>`;
+  if (o.bags) for (const [sx, col] of [[-1, '#F49AC1'], [1, '#F6B26B']]) {
+    const x = sx * 92;
+    s += `<g transform="translate(${x} 214)"><path d="M-14 6 Q-14 -18 0 -18 Q14 -18 14 6" fill="none" ${S(5)}/><rect x="-34" y="4" width="68" height="74" rx="6" fill="${col}" ${S(5)}/>`
+      + (sx === 1 ? `<rect x="-14" y="-6" width="30" height="22" rx="4" fill="#7fb3e6" ${S(4)} transform="rotate(-10)"/><circle cx="-6" cy="18" r="5" fill="#16161c"/><circle cx="10" cy="15" r="5" fill="#16161c"/>` : `<path d="M-14 30 h28 M-14 46 h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`) + `</g>`;
+  }
+  if (o.cane) s += `<path d="M-96 206 L-96 300 M-96 206 Q-96 186 -76 190" fill="none" stroke="#7a5230" stroke-width="10" stroke-linecap="round"/>`;
+  if (o.phone) s += `<g transform="translate(70 196) rotate(-14)"><rect x="-16" y="-28" width="32" height="54" rx="6" fill="#222" ${S(4)}/><path d="M-10 10 L-2 0 L4 6 L12 -14" stroke="#ff6a5a" stroke-width="4" fill="none"/></g>`;
+  return s;
+}
+
+const CAST = {
+  money: { name: 'มันนี่', sub: 'ตัวหลัก · 35', iris: '#4a2e1e', hairF: HAIR.money,
+    body: { shirt: '#C8552D', rolled: '#B0461F', collar: '#fff', tie: '#3a3a46', pants: '#3b3d4a' } },
+  planning: { name: 'แพลนนิ่ง', sub: 'ภรรยา · 33', iris: '#5a3a7a', hairB: HAIR.planningBack, hairF: HAIR.planning, glasses: true,
+    body: { shirt: '#A98BD6', collar: '#fff', pants: '#E8DCC4', notebook: true, rightArm: 'hold' } },
+  coin: { name: 'เหรียญ', sub: 'ลูกชาย · 6', iris: '#4a2e1e', hairF: HAIR.coin, scale: 0.72,
+    body: { shirt: '#ffffff', star: true, pants: '#E07B3C' } },
+  grandpa: { name: 'ปู่', sub: 'พ่อมันนี่ · 65', iris: '#4a3a2e', hairF: HAIR.grandpa, glasses: 'old', scale: 0.95,
+    body: { shirt: '#D9C7A3', collar: '#D9C7A3', buttons: true, pants: '#5b5a66', cane: true } },
+  grandma: { name: 'ย่า', sub: 'แม่มันนี่ · 63', iris: '#4a3a2e', hairB: HAIR.grandmaBack, hairF: HAIR.grandma, scale: 0.92,
+    body: { shirt: '#E9A7B8', buttons: true, skirt: '#7a6a8a', pants: '#7a6a8a' } },
+  chill: { name: 'ชิล', sub: 'เพื่อนซี้สายเสี่ยง', iris: '#3a2a1a', hairF: HAIR.chill,
+    body: { shirt: '#2f3440', zip: '#E07B3C', pants: '#4a5a78', phone: true, rightArm: 'hold' } },
+};
+
+function character(key, expr = 'normal', opts = {}) {
+  const c = CAST[key];
+  const pose = { shocked: { leftArm: 'up', rightArm: 'up' }, happy: { leftArm: 'up' } }[expr] || {};
+  const b = Object.assign({}, c.body, opts.sheet ? pose : {}, opts.body || {});
+  if (opts.sheet && expr === 'shocked') { b.notebook = false; b.phone = false; }
+  const head = headBase(c.hairB, c.hairF) + face(expr, c.iris, c.glasses);
+  return `<g>${body(b)}<g transform="translate(0 0)">${head}</g></g>`;
+}
+function bust(key, expr) {
+  const c = CAST[key];
+  const b = Object.assign({}, c.body, { notebook: false, phone: false, cane: false });
+  return `<g><g transform="translate(0 0)">${body(b)}</g>${headBase(c.hairB, c.hairF) + face(expr, c.iris, c.glasses)}</g>`;
+}
+
+return { character, CAST, headBase, face, OL, Sk: S };
+})();
+// ของในเกม: วาดรอบจุด (0,0) ขนาดราว ±60 ยกเว้นของชิ้นใหญ่
+const W5 = Sk(5), W4 = Sk(4), r = (x, y, w, h, rx, f, s = W5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${s}/>`, c = (x, y, R, f, s = W5) => `<circle cx="${x}" cy="${y}" r="${R}" fill="${f}" ${s}/>`, p = (d, f = 'none', s = W5) => `<path d="${d}" fill="${f}" ${s}/>`,
+  T = (x, y, t, z, f = OL, e = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Kanit,sans-serif" font-weight="700" font-size="${z}" fill="${f}" ${e}>${t}</text>`;
+const P = {
+  egg: r(-54, 4, 108, 42, 10, '#C9B48E') + [-34, 0, 34].map(x => `<ellipse cx="${x}" cy="0" rx="17" ry="24" fill="#FFF3DF" ${W4}/>`).join('') + p('M-54 14 H54 V38 Q54 46 44 46 H-44 Q-54 46 -54 38 Z', '#B89C6E'),
+  med: r(-34, -24, 68, 76, 12, '#fff') + r(-28, -50, 56, 26, 8, '#5B8DD6') + r(-34, 0, 68, 34, 0, '#E3F0FF', W4) + p('M0 5 V29 M-12 17 H12', 'none', `stroke="#C8402D" stroke-width="9"`),
+  uni: p('M-24 -48 L-58 -26 L-46 4 L-32 -4 V50 H32 V-4 L46 4 L58 -26 L24 -48 L0 -26 Z', '#fff') + p('M-24 -48 L0 -18 L24 -48', '#DCE6F5', W4) + r(8, 2, 16, 16, 3, '#DCE6F5', W4),
+  piggy: r(-34, 26, 16, 24, 5, '#E98BA0') + r(16, 26, 16, 24, 5, '#E98BA0') + `<ellipse cx="0" cy="4" rx="54" ry="38" fill="#F5A3B5" ${W5}/>` + p('M-34 -26 L-40 -48 L-16 -34 Z', '#F5A3B5') + `<ellipse cx="-46" cy="8" rx="13" ry="15" fill="#F7BCC9" ${W4}/>` + c(-26, -6, 4.5, OL, '') + r(-10, -36, 30, 7, 3, OL, '') + p('M53 0 q16 -4 10 -18', 'none'),
+  robot: p('M0 -52 V-66') + c(0, -70, 7, '#F5C842', W4) + r(-32, -52, 64, 44, 10, '#8FC1D9') + c(-14, -30, 8, '#fff', W4) + c(14, -30, 8, '#fff', W4) + r(-26, -4, 52, 44, 8, '#E07B3C') + p('M-26 8 L-48 26 M26 8 L48 26 M-12 40 V56 M12 40 V56', 'none', Sk(8)) + c(0, 16, 10, '#F5C842', W4),
+  doll: c(-34, -40, 16, '#D9A066') + c(34, -40, 16, '#D9A066') + `<ellipse cx="0" cy="26" rx="46" ry="34" fill="#D9A066" ${W5}/>` + c(0, -18, 40, '#E5B27C') + c(-14, -24, 5, OL, '') + c(14, -24, 5, OL, '') + `<ellipse cx="0" cy="-8" rx="14" ry="10" fill="#FBE3C2" ${W4}/>`,
+  gym: p('M-30 44 L-10 -8 L30 44 M-10 -8 L-20 -44 H-40 M10 18 L20 -22', 'none', Sk(8)) + r(2, -32, 38, 12, 6, '#4a4a5c') + c(-30, 34, 22, '#C8552D') + c(-30, 34, 7, '#fff', W4) + p('M-52 56 H48', 'none', Sk(8)),
+  clothes: p('M-52 -52 H52', 'none', Sk(6)) + p('M-46 -52 H-14 V-14 H-46 Z', '#fff', W4) + p('M-4 -52 H20 L18 -18 H10 L8 -36 L6 -18 H-2 Z', '#5B8DD6', W4) + p('M30 -52 H46 V-26 Q46 -16 56 -16 L54 -8 H40 Q30 -8 30 -20 Z', '#EE7C8E', W4),
+  box: p('M-46 -16 L0 -34 L46 -16 V36 L0 54 L-46 36 Z', '#D3A567') + p('M-46 -16 L0 2 L46 -16 M0 2 V54') + T(-22, 30, '?', 34),
+  cart: p('M-56 -40 H-40 L-24 18 H38 L50 -24 H-34', '#DDE3EA') + c(-16, 38, 9, '#444') + c(30, 38, 9, '#444'),
+  hole: `<ellipse cx="0" cy="4" rx="58" ry="24" fill="#3b3430" ${W5}/><ellipse cx="4" cy="10" rx="38" ry="12" fill="#1b1816"/>`,
+  dog: p('M44 6 q20 -8 14 -26', 'none', Sk(8)) + r(-30, -6, 74, 36, 16, '#C98F55') + r(-22, 22, 13, 28, 5, '#C98F55', W4) + r(24, 22, 13, 28, 5, '#C98F55', W4) + c(-34, -16, 26, '#D9A066') + p('M-54 -32 L-60 -6 L-44 -14 Z', '#8a5a30', W4) + c(-40, -20, 4, OL, '') + c(-28, -20, 4, OL, '') + p('M-34 -8 q0 10 8 8', '#EE7C8E', W4),
+  melon: c(0, 0, 46, '#4E9A4A') + p('M-30 -34 Q-12 0 -30 34 M0 -46 Q14 0 0 46 M30 -34 Q34 0 26 38', 'none', 'stroke="#2c6630" stroke-width="8" fill="none"') + c(0, 0, 46, 'none'),
+  splat: p('M-60 20 Q-40 -20 -10 -4 Q10 -50 34 -8 Q66 -10 60 26 Q0 48 -60 20 Z', '#E2504A') + [-20, 6, 30].map(x => c(x, 12, 4, OL, '')).join(''),
+  card: r(-56, -36, 112, 72, 12, '#E07B3C') + r(-56, -18, 112, 15, 0, OL, '') + r(-42, 8, 26, 16, 4, '#F5C842', W4) + c(14, 14, 5, OL, '') + c(36, 14, 5, OL, '') + p('M18 24 q8 7 14 0', 'none', W4) + p('M-24 36 V56 h-10 M24 36 V56 h10'),
+  ice: p('M-62 -50 L54 -58 L66 46 L-54 58 Z', 'rgba(170,220,250,.62)') + p('M-44 -34 L-20 -36 M-46 -20 L-38 -20', 'none', 'stroke="#fff" stroke-width="8" stroke-linecap="round"'),
+  cat: p('M40 30 q34 -6 18 -44', 'none', Sk(10)) + `<ellipse cx="6" cy="26" rx="40" ry="28" fill="#8a8a96" ${W5}/>` + p('M-46 -30 L-42 -58 L-22 -42 M4 -42 L20 -58 L26 -30', '#8a8a96') + c(-10, -18, 34, '#9d9da8') + c(-22, -20, 5.5, '#F5C842', W4) + c(4, -20, 5.5, '#F5C842', W4) + p('M-16 -6 q6 6 12 0', 'none', W4),
+  note: r(-44, -54, 88, 108, 8, '#F3E6C8') + r(-44, -54, 18, 108, 6, '#A98BD6') + p('M-14 -28 H30 M-14 -8 H30 M-14 12 H20', 'none', 'stroke="#8a7a5a" stroke-width="6" stroke-linecap="round"'),
+  bill: p('M-42 -52 H42 V50 L28 40 L14 50 L0 40 L-14 50 L-28 40 L-42 50 Z', '#fff') + r(-42, -52, 84, 22, 0, '#C8402D', W4) + p('M-26 -12 H26 M-26 6 H26 M-26 22 H8', 'none', 'stroke="#b9a987" stroke-width="6"'),
+  tea: p('M-30 -28 L-22 52 H22 L30 -28 Z', '#D3A06A') + r(-36, -40, 72, 14, 6, '#fff') + p('M8 -40 L18 -68', 'none', Sk(8)) + [[-10, 38], [6, 42], [12, 28], [-6, 24]].map(q => c(q[0], q[1], 6, OL, '')).join(''),
+  gacha: r(-40, 6, 80, 48, 8, '#C8402D') + c(0, -18, 38, '#DDF0FA') + [[-14, -8, '#F5C842'], [12, -14, '#EE7C8E'], [0, -32, '#5B8DD6']].map(q => c(q[0], q[1], 11, q[2], W4)).join('') + r(-14, 22, 28, 18, 4, '#fff', W4),
+  tv: r(-54, -38, 108, 70, 10, '#2d2d3a') + p('M-14 -22 L20 -3 L-14 16 Z', '#fff', W4) + p('M-20 46 H20 M0 32 V46'),
+  shoe: p('M-52 -20 L-24 -20 Q-10 4 26 8 Q54 12 54 32 H-52 Z', '#5B8DD6') + r(-54, 30, 110, 14, 6, '#fff') + p('M-22 -4 l14 -8 M-8 6 l12 -10', 'none', W4),
+  book: r(-42, -50, 84, 100, 6, '#5DAA6A') + r(-42, -50, 14, 100, 4, '#3c7a48', W4) + T(8, 8, 'กข', 34, '#fff'),
+  phone: r(-34, -58, 68, 116, 12, '#2d2d3a') + r(-26, -46, 52, 86, 4, '#CFE6F2', W4),
+  bag: p('M-20 -34 Q-60 0 -44 40 Q0 58 44 40 Q60 0 20 -34 Z', '#D9B45B') + p('M-24 -50 Q0 -38 24 -50 L18 -34 H-18 Z', '#D9B45B') + T(0, 26, '฿', 48),
+  sale: p('M-58 0 L-30 -44 H56 V44 H-30 Z', '#E2504A') + c(-32, 0, 7, '#fff', W4) + T(18, 14, 'ลด!', 40, '#fff'),
+  heart: p('M0 46 C-80 -6 -40 -62 0 -24 C40 -62 80 -6 0 46 Z', '#EE7C8E'),
+  coin: c(0, 0, 44, '#F5C842') + c(0, 0, 31, '#FBE08A', W4) + T(0, 17, '฿', 46),
+  helmet: p('M-72 14 Q-78 -70 0 -72 Q78 -70 72 14 Z', '#5B8DD6') + r(-80, 6, 160, 18, 9, '#3f6cae') + p('M-8 -70 V4 M12 -70 V4', 'none', 'stroke="#fff" stroke-width="7"'),
+  moto: p('M-100 -16 L-52 -34 H52 L100 -16', 'none', Sk(14)) + c(-104, -18, 11, '#3a3a46') + c(104, -18, 11, '#3a3a46') + p('M-44 -40 H44 L34 34 H-34 Z', '#C8552D') + c(0, -8, 22, '#FFF1B0') + r(-17, 30, 34, 72, 14, '#2d2d3a') + r(-30, 28, 60, 14, 6, '#C8552D', W4),
+  leaf: c(-50, -20, 44, '#5DAA6A') + c(50, -20, 44, '#5DAA6A') + c(0, -56, 56, '#6BBF78') + c(-74, 26, 30, '#6BBF78') + c(74, 26, 30, '#6BBF78'),
+  chair: p('M-86 -124 Q-86 -160 -50 -160 H50 Q86 -160 86 -124 V40 H-86 Z', '#7A4B3A') + r(-62, -138, 124, 90, 24, '#94604B') + [-34, 0, 34].map(x => c(x, -92, 11, '#C98F6E', W4)).join('') + r(-116, -30, 42, 120, 18, '#5f3a2d') + r(74, -30, 42, 120, 18, '#5f3a2d') + r(-76, 14, 152, 62, 18, '#94604B') + r(-52, 70, 104, 56, 14, '#7A4B3A'),
+  wash: r(-76, -92, 152, 184, 14, '#F4F4F6') + r(-76, -92, 152, 34, 10, '#C9D6E3') + c(-50, -75, 7, '#C8402D', W4) + c(0, 18, 50, '#5a6b7e') + c(0, 18, 37, '#A9D5EA', W4) + p('M-26 20 q13 -14 26 0 t26 0', 'none', 'stroke="#fff" stroke-width="7"'),
+  tin: `<ellipse cx="0" cy="34" rx="78" ry="26" fill="#2f5fa8" ${W5}/>` + r(-78, -18, 156, 54, 0, '#3B74C4', '') + p('M-78 -18 V34 M78 -18 V34') + `<ellipse cx="0" cy="-18" rx="78" ry="26" fill="#5B8DD6" ${W5}/>` + T(0, 34, 'คุกกี้', 38, '#fff'),
+  guard: p('M-70 -44 Q-70 -92 0 -92 Q70 -92 70 -44 Z', '#3D4A5C') + r(-82, -50, 164, 18, 9, '#22303f') + c(0, -68, 12, '#F5C842', W4),
+  ear: r(-52, -46, 104, 92, 14, '#C8552D') + p('M-30 -20 H30 M-30 0 H30 M-30 20 H10', 'none', 'stroke="#fff" stroke-width="7" stroke-linecap="round"'),
+  shield: p('M0 -56 L48 -38 V4 Q42 40 0 58 Q-42 40 -48 4 V-38 Z', '#5DAA6A') + p('M-20 0 L-4 18 L24 -16', 'none', `stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"`),
+  star: p('M0 -52 L15 -17 L52 -14 L24 11 L33 48 L0 28 L-33 48 L-24 11 L-52 -14 L-15 -17 Z', '#F5C842'),
+  snow: c(0, 0, 58, '#EAF4FB') + p('M-34 -10 q14 -26 38 -28 M-10 30 q26 6 40 -18', 'none', 'stroke="#A9C9DE" stroke-width="8" stroke-linecap="round"') + c(0, 0, 58, 'none'),
+  hand: p('M-14 50 L-36 18 Q-44 4 -30 2 L-12 16 V-40 Q-12 -54 0 -54 Q12 -54 12 -40 V-6 Q26 -12 30 0 Q46 -4 46 14 V34 Q44 50 34 54 Z', '#fff'),
+  spk: p('M-44 -16 H-20 L10 -42 V42 L-20 16 H-44 Z', '#fff') + p('M26 -20 Q42 0 26 20 M40 -36 Q66 0 40 36', 'none'),
+  mute: p('M-44 -16 H-20 L10 -42 V42 L-20 16 H-44 Z', '#fff') + p('M26 -16 L54 16 M54 -16 L26 16')
+};
+const ic = (k, e = '') => `<svg viewBox="-66 -72 132 138" ${e}>${P[k]}</svg>`;
+const at = (k, x, y, s = 1, e = '') => `<g transform="translate(${x} ${y}) scale(${s})" ${e}>${P[k]}</g>`;
+const faceIc = (k, e = 'normal', cls = 'fa') => { const m = CAST[k]; return `<svg class="${cls}" viewBox="-130 -140 260 246">${headBase(m.hairB, m.hairF) + face(e, m.iris, m.glasses)}</svg>`; };
+// ฉากหลัง: W,H = ขนาดฉาก, G = ระดับเท้า
+const seaBits = (x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" style="overflow:hidden"><rect width="200" height="130" fill="#BFE6F2"/><circle cx="160" cy="26" r="15" fill="#F5C842"/><rect y="58" width="200" height="34" fill="#4FA9C9"/><path d="M0 68 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#fff" stroke-width="3" fill="none"/><rect y="90" width="200" height="40" fill="#F3DDA6"/></svg>`;
+function photoSVG(ex, sea) { // รูปครอบครัวที่ผู้เล่นกดถ่ายเอง
+  const o = ['grandpa', 'planning', 'coin', 'money', 'grandma'];
+  return `<rect width="520" height="330" fill="#fff" ${W5}/>` + (sea ? seaBits(14, 14, 492, 302) : `<rect x="14" y="14" width="492" height="302" fill="#F6E9CF"/><g>${seaBits(150, 26, 220, 120)}<rect x="150" y="26" width="220" height="120" fill="none" ${W4}/></g>`)
+    + `<svg x="14" y="14" width="492" height="302" viewBox="0 0 492 302" style="overflow:hidden">` + o.map((k, i) => { const s = .46 * (CAST[k].scale || 1); return `<g transform="translate(${62 + i * 92} ${302 - 300 * s + (i % 2 ? 6 : 16)}) scale(${s})">${character(k, ex[i], { sheet: true })}</g>`; }).join('') + `</svg><rect x="14" y="14" width="492" height="302" fill="none" ${W4}/>`;
+}
+const BG = {
+  home(W, H, G, S) {
+    const L = W / 2 - Math.min(W, 1000) / 2, R = W - L, f = G - 78, I = S.items || {}, hi = H > 700 ? 1 : .72, wy = Math.max(70, H * .13) * hi;
+    let s = `<rect width="${W}" height="${f}" fill="#F6E9CF"/><g fill="#EAD7B2">` + Array.from({ length: Math.ceil(W / 90) }, (_, i) => `<rect x="${i * 90}" width="34" height="${f}"/>`).join('') + `</g><rect y="${f}" width="${W}" height="${H - f}" fill="#D9B98A"/><path d="M0 ${f} H${W}" ${W5}/>`;
+    s += `<g transform="translate(${L + 40} ${wy - 40}) scale(${hi})"><rect width="190" height="170" rx="6" fill="${S.night ? '#2b3560' : '#BFE6F2'}" ${W5}/>${S.night ? c(135, 48, 20, '#FBE08A', W4) : c(140, 44, 20, '#F5C842', W4)}<path d="M95 0 V170 M0 85 H190" ${W5}/><path d="M-22 -6 H212" ${Sk(9)}/></g>`;
+    s += S.photo ? `<g transform="translate(${R - 270} ${wy - 40}) scale(${.44 * hi}) rotate(2)">${photoSVG(S.photo, S.sea)}</g>` : `<g transform="translate(${R - 220} ${wy - 34}) scale(${hi})"><rect width="140" height="104" fill="#fff" ${W5}/>${T(70, 66, '?', 44, '#cdb98f')}</g>`;
+    if (I.robot || I.piggy || I.doll) s += `<g transform="translate(${W / 2} ${wy + 100 * hi}) scale(${hi})"><path d="M-110 58 H110" ${Sk(10)}/>${I.robot ? at('robot', -66, 0, .9) : ''}${I.piggy ? at('piggy', 6, 12, .8) : ''}${I.doll ? at('doll', 76, 2, .9) : ''}</g>`;
+    if (I.chair) s += at('chair', R - 95, G - 150, 1.02, 'id="chairBg"'); else if (I.wash) s += at('wash', R - 80, G - 125, 1);
+    if (I.stall) s += `<g transform="translate(${R - 120} ${G - 372})"><rect x="-120" y="-32" width="230" height="58" rx="10" fill="#EE7C8E" ${W5}/>${T(-5, 11, 'ร้านนวดย่า', 36, '#fff')}</g>`;
+    if (I.gym) s += at('gym', L + 100, G - 118, 1.9) + (I.gym > 1 ? at('clothes', L + 92, G - 178, 1.7) : '');
+    if (I.icecard) s += `<g transform="translate(${L + 285} ${wy + 14}) scale(${.6 * hi})">${P.card}${P.ice}</g>`;
+    if (I.cat) s += at('cat', W / 2 + 30, G - 90, .95);
+    if (I.helmet) s += at('helmet', L + 250, G - 95, .5);
+    return s;
+  },
+  mall: (W, H, G) => `<rect width="${W}" height="${H}" fill="#E9E1F2"/>` + [0, 1, 2, 3, 4, 5].map(i => `<g transform="translate(${W / 2 - 540 + i * 210} ${G - 470})"><rect width="180" height="390" fill="#fff" ${W5}/><rect width="180" height="60" fill="${['#EE7C8E', '#F5C842', '#8FC1D9'][i % 3]}" ${W5}/>${T(90, 44, 'ลด!', 40)}</g>`).join('') + `<rect y="${G - 80}" width="${W}" height="${H}" fill="#CFC3DE"/><path d="M0 ${G - 80} H${W}" ${W5}/>`,
+  road: (W, H, G) => `<rect width="${W}" height="${H}" fill="#CDEBF5"/>` + c(W / 2 + 250, H * .15, 44, '#F5C842') + `<path d="M0 ${G - 170} Q${W * .25} ${G - 300} ${W * .5} ${G - 180} T${W} ${G - 210} V${H} H0 Z" fill="#9CCB86" ${W5}/><rect y="${G - 90}" width="${W}" height="${H}" fill="#8b8f99"/><path d="M0 ${G - 90} H${W}" ${W5}/><path d="M0 ${G + 24} H${W}" stroke="#fff" stroke-width="9" stroke-dasharray="70 50"/>`,
+  sea: (W, H, G) => `<rect width="${W}" height="${H}" fill="#BFE6F2"/>` + c(W / 2 + 250, H * .16, 50, '#F5C842') + `<rect y="${G - 250}" width="${W}" height="150" fill="#4FA9C9"/><path d="M0 ${G - 215} ${'q25 -16 50 0 t50 0 '.repeat(Math.ceil(W / 100))}" stroke="#fff" stroke-width="7" fill="none"/><path d="M0 ${G - 170} ${'q35 -18 70 0 t70 0 '.repeat(Math.ceil(W / 140))}" stroke="#fff" stroke-width="7" fill="none"/><rect y="${G - 110}" width="${W}" height="${H}" fill="#F3DDA6"/><path d="M0 ${G - 110} H${W}" ${W5}/>`,
+  show: (W, H, G) => `<rect width="${W}" height="${H}" fill="#7a2f3a"/>` + Array.from({ length: Math.ceil(W / 80) }, (_, i) => `<rect x="${i * 80}" width="38" height="${H}" fill="#96404c"/>`).join('') + `<ellipse cx="${W / 2}" cy="${G}" rx="330" ry="46" fill="#FBE9B0" opacity=".8"/><rect y="${G - 60}" width="${W}" height="${H}" fill="#B98350"/><path d="M0 ${G - 60} H${W}" ${W5}/><ellipse cx="${W / 2}" cy="${G + 4}" rx="280" ry="34" fill="#FBE9B0" opacity=".7"/>` + T(W / 2, H * .13, 'งานแสดงอนุบาล', 54, '#FBE9B0')
+};
+const $ = (q, e = document) => e.querySelector(q), doc = document.documentElement, app = $('#app'), hud = $('#hud'), stage = $('#stage'), st = $('#st'), fxl = $('#fx'), panel = $('#panel'), over = $('#over');
+const wait = t => new Promise(ok => setTimeout(ok, t * (window.SPEED || 1))), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.max(a, Math.min(b, v)), shuf = a => { for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = (() => { let d = {}; try { d = JSON.parse(localStorage.baanMoney || '{}'); } catch { } d.ends ||= []; d.sec ||= []; return { d, save() { try { localStorage.baanMoney = JSON.stringify(d); } catch { } } }; })();
+
+/* ---------- จอ: ทุกอย่างเป็น rem ย่อขยายตามพื้นที่ที่เห็นจริง ---------- */
+let V = { W: 820, H: 780 }, curBG = null;
+function layout() {
+  const w = innerWidth, h = innerHeight, land = w > h * 1.15; doc.style.setProperty('--vh', h + 'px'); document.body.classList.toggle('land', land);
+  const cs = getComputedStyle(app), iw = w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ih = h - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  doc.style.fontSize = clamp(16 * (land ? Math.min(iw / 700, ih / 322) : Math.min(iw / 375, ih / 590)), 9, 40) + 'px';
+  const b = stage.getBoundingClientRect(), a = b.width / Math.max(1, b.height), W = Math.max(820, 640 * a); V = { W, H: W / a, px: b.width / W };
+  st.setAttribute('viewBox', `0 0 ${V.W} ${V.H}`); if (curBG) redraw(); if (AC.on) AC.size();
+}
+let lt; addEventListener('resize', () => { clearTimeout(lt); lt = setTimeout(layout, 60); }); addEventListener('orientationchange', () => setTimeout(layout, 350)); window.visualViewport?.addEventListener('resize', () => { clearTimeout(lt); lt = setTimeout(layout, 60); });
+// ล็อกหน้าจอ: ไม่ให้นิ้วลากแล้วทั้งหน้าเลื่อน เด้ง หรือซูมค้าง (เลื่อนได้เฉพาะในหน้าผลที่ยาว)
+document.addEventListener('touchmove', e => { const q = e.touches.length < 2 && e.target.closest?.('.res'); if (!q || q.scrollHeight <= q.clientHeight + 1) { if (e.cancelable) e.preventDefault(); } }, { passive: false });
+const unshift = () => { if (scrollX || scrollY || doc.scrollTop || document.body.scrollTop) { scrollTo(0, 0); doc.scrollTop = document.body.scrollTop = 0; } }; for (const e of ['scroll', 'touchend', 'touchcancel']) addEventListener(e, unshift, { passive: true }); window.visualViewport?.addEventListener('scroll', unshift);
+document.addEventListener('gesturechange', e => e.preventDefault()); document.addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('dblclick', e => e.preventDefault());
+
+/* ---------- เสียง ---------- */
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
+let ac, mg, mute = !!store.d.mute, noiseB;
+function wake() { try { if (!ac || ac.state === 'closed') { ac = new (window.AudioContext || window.webkitAudioContext)(); mg = ac.createGain(); mg.gain.value = mute ? 0 : .8; mg.connect(ac.destination); noiseB = ac.createBuffer(1, ac.sampleRate / 2, ac.sampleRate); const d = noiseB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } if (ac.state !== 'running') ac.resume(); } catch { } }
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (ac?.state !== 'running') wake(); }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) ac?.suspend(); else ac?.resume(); });
+function tone(f, d = .15, v = .2, type = 'triangle', f2, at = 0) { if (ac?.state !== 'running') return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(mg); o.start(t); o.stop(t + d + .03); }
+function noise(d = .15, v = .25, f = 1200, at = 0) { if (ac?.state !== 'running') return; const t = ac.currentTime + at, s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseB; b.type = 'bandpass'; b.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(b).connect(g).connect(mg); s.start(t, 0, d + .02); }
+const VO = { money: 210, planning: 420, coin: 640, grandpa: 140, grandma: 330, chill: 250, robot: 480, thief: 110 };
+const SN = {
+  tap: () => tone(620, .06, .12), pop: () => tone(420, .1, .2, 'sine', 900), boing: () => { tone(180, .35, .28, 'sine', 520); tone(520, .25, .12, 'sine', 160, .16); }, bonk: () => { tone(240, .16, .35, 'square', 90); noise(.08, .35, 900); }, slap: () => { noise(.1, .6, 1800); tone(130, .1, .2, 'square', 60); },
+  up: () => [523, 659, 784].forEach((f, i) => tone(f, .16, .16, 'triangle', 0, i * .08)), down: () => [392, 330, 262].forEach((f, i) => tone(f, .2, .16, 'triangle', 0, i * .11)), coin: () => { tone(988, .07, .14, 'square'); tone(1319, .2, .12, 'square', 0, .07); }, crash: () => { noise(.45, .7, 500); noise(.3, .4, 2400, .05); tone(110, .4, .4, 'sawtooth', 40); }, shut: () => { noise(.05, .5, 3500); noise(.06, .4, 2500, .09); },
+  tada: () => [523, 659, 784, 1047].forEach((f, i) => { tone(f, i > 2 ? .6 : .16, .18, 'triangle', 0, i * .11); tone(f / 2, .2, .1, 'square', 0, i * .11); }), ice: () => [1568, 1976, 2637].forEach((f, i) => tone(f, .2, .08, 'sine', 0, i * .05)), whoosh: () => noise(.28, .3, 700), ring: () => [0, .1, .2, .3].forEach(t => tone(t * 10 % 2 ? 880 : 1040, .09, .15, 'square', 0, t)), sad: () => [330, 311, 294, 220].forEach((f, i) => tone(f, i > 2 ? .7 : .28, .16, 'sawtooth', i > 2 ? 190 : 0, i * .27)), purr: () => [0, .07, .14, .21, .28, .35].forEach(t => tone(70, .06, .25, 'sawtooth', 0, t)), meow: () => tone(520, .45, .2, 'sawtooth', 330), bill: () => { tone(1200, .08, .15, 'square'); noise(.12, .3, 3000, .06); }
+};
+const snd = k => { try { SN[k]?.(); } catch { } };
+function blip(who, n) { const f = VO[who]; if (!f) return; const k = Math.min(9, Math.ceil(n / 5)); for (let i = 0; i < k; i++) tone(f * rnd(.88, 1.16), .055, .09, who === 'robot' ? 'square' : 'triangle', 0, i * .075); }
+const Mus = { on: false, i: 0, next: 0, fast: false, tick() { if (!this.on || ac?.state !== 'running' || mute) { this.next = 0; return; } if (!this.next || this.next < ac.currentTime) this.next = ac.currentTime + .05; while (this.next < ac.currentTime + .35) { const at = this.next - ac.currentTime, i = this.i++ % 32, ch = [[261.6, 329.6, 392], [220, 277.2, 329.6], [293.7, 349.2, 440], [196, 246.9, 392]][i >> 3], k = i & 7; if (k === 0 || k === 3 || k === 6) tone(ch[k % 3] * (k === 3 ? 2 : 1), .22, .045, 'triangle', 0, at); if (k === 0) tone(ch[0] / 2, .3, .07, 'sine', 0, at); if (k === 4) noise(.03, .035, 5000, at); if (k === 5 && i > 15) tone(ch[2] * 2, .15, .035, 'sine', 0, at); this.next += this.fast ? .135 : .19; } } };
+setInterval(() => Mus.tick(), 120);
+
+/* ---------- แถบบน ---------- */
+let S = null;
+function drawHud() {
+  if (!S) { hud.innerHTML = ''; return; }
+  hud.innerHTML = `<span class="mo">${S.month}</span><div class="ga m">${ic('bag')}<div class="t"><small>เงินในบ้าน</small><div class="br"><i style="width:${S.m}%"></i></div></div></div><div class="ga j">${ic('heart')}<div class="t"><small>ความสุข</small><div class="br"><i style="width:${S.j}%"></i></div></div></div><button class="ib" id="nbB" aria-label="เปิดสมุดและเมนู">${ic('note')}<b>${Object.keys(S.sl).length}/6</b></button>`;
+  $('#nbB').onclick = e => { e.stopPropagation(); menuBook(); };
+}
+function gain(m, j) { // ยิ่งสูงยิ่งเพิ่มยาก
+  if (m > 0) m *= 1 - clamp(S.m - 55, 0, 45) / 60; if (j > 0) j *= 1 - clamp(S.j - 50, 0, 50) / 53;
+  S.m = clamp(S.m + m, 3, 100); S.j = clamp(S.j + j, 3, 100);
+  for (const [k, d, v] of [['m', m, S.m], ['j', j, S.j]]) { const g = $('.ga.' + k, hud); if (!g) continue; $('i', g).style.width = v + '%'; if (d) { const u = document.createElement('span'); u.className = 'up' + (d < 0 ? ' d' : ''); u.textContent = (d > 0 ? '▲' : '▼').repeat(Math.abs(d) > 9 ? 3 : Math.abs(d) > 4 ? 2 : 1); g.append(u); setTimeout(() => u.remove(), 1500); } }
+  snd(m + j >= 0 ? 'up' : 'down');
+}
+
+/* ---------- เวทีและนักแสดง ---------- */
+let actors = {};
+const groundY = () => V.H - (V.H > 700 ? 62 : 44), xOf = f => V.W / 2 + (f - .5) * Math.min(V.W, 1000);
+const exOf = (k, e, o) => character(k, e, { sheet: true, body: o?.body }) + (o?.over || '');
+function place(k) { const a = actors[k], s = (CAST[k].scale || 1) * (a.s || .92); a.el.style.transform = `translate(${xOf(a.x)}px,${groundY() - 320 * s - (a.y || 0)}px) scale(${s})`; }
+function redraw() { $('#bg').innerHTML = BG[curBG](V.W, V.H, groundY(), S || {}); for (const k in actors) { const e = actors[k].el; e.style.transition = 'none'; place(k); e.getBoundingClientRect(); e.style.transition = ''; } }
+function scene(bg, cast, o = {}) { curBG = bg; st.innerHTML = `<g id="cam"><g id="bg"></g><g id="mid"></g><g id="acts"></g><g id="top"></g></g>`; actors = {}; for (const k in cast) enter(k, ...cast[k]); redraw(); fxl.innerHTML = ''; if (!o.quiet) snd('whoosh'); }
+function enter(k, x, e = 'normal', o = {}) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'g'); el.setAttribute('class', 'ac'); el.innerHTML = '<g class="bob"><g class="act"></g></g>'; $('#acts').append(el); actors[k] = { el, x, ...o }; if (o.from !== undefined) { actors[k].x = o.from; el.style.transition = 'none'; place(k); el.getBoundingClientRect(); el.style.transition = ''; actors[k].x = x; } place(k); face$(k, e); }
+function face$(k, e) { const a = actors[k]; if (!a || a.e === e) return; a.e = e; $('.act', a.el).innerHTML = exOf(k, e, a); }
+function dress(k, o) { const a = actors[k]; if (!a) return; Object.assign(a, o); const e = a.e; a.e = 0; face$(k, e); }
+function move(k, x, y) { const a = actors[k]; if (!a) return; if (x !== undefined) a.x = x; if (y !== undefined) a.y = y; place(k); }
+function act(k, c) { const g = actors[k] && $('.act', actors[k].el); if (!g) return; g.setAttribute('class', 'act'); g.getBoundingClientRect(); g.setAttribute('class', 'act ' + c); }
+function leave(k) { actors[k]?.el.remove(); delete actors[k]; }
+const mid = h => { $('#mid').innerHTML = h; }, topL = h => { $('#top').innerHTML = h; };
+function sfx(t, x = .5, y = .35, col = '#fff', o = {}) { const d = document.createElement('div'); d.className = 'sfx'; d.textContent = t; d.style.cssText = `left:${x * 100}%;top:${y * 100}%;color:${col}`; fxl.append(d); setTimeout(() => d.remove(), 960); if (o.lines) { const l = document.createElement('div'); l.className = 'lines'; fxl.prepend(l); setTimeout(() => l.remove(), 720); } if (o.quake) { stage.classList.remove('quake'); stage.offsetWidth; stage.classList.add('quake'); } }
+
+/* ---------- พูดและเลือก ---------- */
+const WC = { money: ['มันนี่', '#C8552D'], planning: ['แพลนนิ่ง', '#7d5bb5'], coin: ['เหรียญ', '#a8571c'], grandpa: ['ปู่', '#75613a'], grandma: ['ย่า', '#b3475f'], chill: ['ชิล', '#2f3440'], robot: ['หุ่นยนต์', '#2c6f8c'], thief: ['เสียงปลายสาย', '#3a3a46'] };
+const tapAny = () => new Promise(ok => { const t0 = performance.now(), f = e => { if (performance.now() - t0 < 260 * (window.SPEED || 1) || e.target.closest('button')) return; off(); snd('tap'); ok(); }, k = e => { if (e.key === ' ' || e.key === 'Enter') f({ target: panel }); }, off = () => { stage.removeEventListener('click', f); panel.removeEventListener('click', f); removeEventListener('keydown', k); }; stage.addEventListener('click', f); panel.addEventListener('click', f); addEventListener('keydown', k); });
+async function say(who, e, text, o = {}) {
+  if (o.o) for (const k in o.o) face$(k, o.o[k]); if (actors[who]) { face$(who, e); act(who, o.act || 'talk'); } if (o.also) for (const k in o.also) act(k, o.also[k]); if (o.snd) snd(o.snd); if (o.fx) sfx(o.fx, o.at?.[0], o.at?.[1], o.col, { lines: o.lines, quake: o.quake });
+  const w = WC[who]; blip(who, text.length);
+  panel.innerHTML = `<div class="bub ${actors[who] ? 'tail' : ''} ${w ? '' : 'nar'}" style="--tx:${actors[who] ? clamp(xOf(actors[who].x) / V.W * 100, 9, 91) : 50}%">${w ? `<span class="who" style="--c:${w[1]}">${w[0]}</span>` : ''}<p>${text}</p><span class="go">แตะเพื่อไปต่อ</span></div>`;
+  await tapAny();
+}
+const nar = (t, o) => say(null, 0, t, o);
+// ตัวเลือก: a = ไม่เป็นไรน่า~  b = เดี๋ยวก่อนนะ!  c = ทำไมล่ะ?  race = มันนี่กำลังพูด ต้องขวางให้ทัน
+function choose(q, a, b, c, race) {
+  return new Promise(ok => {
+    panel.innerHTML = `<div class="ask">${race && !store.d.raced ? 'แตะปุ่มม่วงเพื่อห้าม หรือปล่อยให้พูดจบก็ได้' : q}</div><div class="chs"></div>`; const box = $('.chs', panel); let done = false, raf;
+    const end = k => { if (done) return; done = true; cancelAnimationFrame(raf); if (race) { store.d.raced = 1; store.save(); } $$('.ch', panel).forEach(x => x.disabled = true); if (k === 'b') S.wait--; if (k === 'c') S.why--; S.ch[k]++; ok(k); };
+    const add = (k, who, name, sub, col, n) => { const x = document.createElement('button'); x.className = 'ch' + (n === 0 ? ' out' : ''); x.dataset.k = k; x.style.setProperty('--c', col); x.innerHTML = `${faceIc(who, k === 'a' ? 'happy' : k === 'b' ? (n === 0 ? 'sweat' : 'shocked') : 'normal')}<span class="tx"><b>${name}</b><small>${n === 0 ? (k === 'b' ? 'แพลนนิ่งเสียงแหบแล้ว' : 'เหรียญหมดคำถามแล้ว') : sub}</small></span>${n > 0 ? `<span class="n">เหลือ ${n}</span>` : ''}`; box.append(x); return x; };
+    add('a', 'money', 'ไม่เป็นไรน่า~', a, '#FFD9C2').onclick = () => { snd('pop'); end('a'); };
+    const B = add('b', 'planning', 'เดี๋ยวก่อนนะ!', b, '#DCCBF5', S.wait);
+    const C = c === null ? {} : add('c', 'coin', 'ทำไมล่ะ?', c || 'ให้เหรียญถาม', '#FFF1B8', S.why); C.onclick = () => { if (!S.why) { snd('down'); sfx('…นึกไม่ออก', .5, .3); return; } snd('pop'); end('c'); };
+    const hit = () => { if (done) return; if (!S.wait) { snd('down'); sfx('แค่ก… แค่ก…', .5, .3, '#DCCBF5'); return; } if (race && bub) { done = true; cancelAnimationFrame(raf); const r2 = bub.getBoundingClientRect(), s = stage.getBoundingClientRect(), y = document.createElement('div'); y.className = 'rb pu'; y.textContent = 'เดี๋ยวก่อนนะ!'; y.style.left = (r2.left - s.left + r2.width / 2) + 'px'; y.style.top = s.height + 'px'; fxl.append(y); y.getBoundingClientRect(); y.style.top = (r2.top - s.top + r2.height / 2) + 'px'; setTimeout(() => { snd('bonk'); sfx('โป๊ก!', clamp((r2.left - s.left + r2.width / 2) / s.width, .25, .75), .35, '#F5C842', { lines: 1, quake: 1 }); bub.classList.add('off'); done = false; }, 200 * (window.SPEED || 1)); setTimeout(() => { y.remove(); bub?.remove(); end('b'); }, 900 * (window.SPEED || 1)); } else { snd('pop'); end('b'); } };
+    B.onclick = hit; let y0; B.addEventListener('pointerdown', e => { y0 = e.clientY; }); B.addEventListener('pointermove', e => { if (y0 !== undefined && y0 - e.clientY > 34) { y0 = undefined; hit(); } });
+    let bub; if (race) { const goal = document.createElement('div'); goal.className = 'goal'; goal.innerHTML = race[1]; bub = document.createElement('div'); bub.className = 'rb'; bub.textContent = race[0]; fxl.append(goal, bub); let t = 0, last = performance.now(); const D = store.d.raced ? 13 : 19; const f = n => { if (done) return; const dt = Math.min(.1, (n - last) / 1000); last = n; if (over.hidden) t += dt / (window.SPEED || 1); bub.style.left = 26 + 56 * Math.min(1, t / D) + '%'; if (t >= D) { snd('bill'); bub.remove(); goal.remove(); end('a'); return; } raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
+  }).then(k => { fxl.querySelectorAll('.goal,.rb').forEach(x => x.remove()); return k; });
+}
+const $$ = (q, e = document) => [...e.querySelectorAll(q)];
+const btns = (...l) => new Promise(ok => { const d = document.createElement('div'); d.className = 'chs'; l.forEach((t, i) => { const b = document.createElement('button'); b.className = 'big' + (i ? ' s' : ''); b.textContent = t; b.onclick = () => { snd('pop'); ok(i); }; d.append(b); }); panel.append(d); });
+
+/* ---------- สมุด ---------- */
+const SLOT = { debt: ['หนี้ไม่ค้าง', 'card'], reserve: ['เงินสำรองฉุกเฉิน', 'bag'], protect: ['ความคุ้มครอง', 'shield'], elder: ['ปู่ย่าอุ่นใจ', 'tin'], coin: ['เหรียญรู้จักเก็บเงิน', 'piggy'], dream: ['ความฝันของบ้าน', 'star'] };
+const bookHTML = (sl, neu) => `<h2>แผนอนาคต</h2><p class="em">${Object.keys(sl).length ? `เติมแล้ว ${Object.keys(sl).length} จาก 6 ช่อง` : 'หน้านี้ว่างมาตั้งแต่ซื้อสมุด'}</p><div class="sl">${Object.entries(SLOT).map(([k, v]) => `<div class="${sl[k] ? 'y' : ''} ${neu === k ? 'new' : ''}">${sl[k] ? ic(v[1]) : ''}<span>${sl[k] ? v[0] : '…'}</span></div>`).join('')}</div>`;
+const popup = (html, cls = 'nb') => { over.innerHTML = `<div class="${cls}">${html}</div>`; over.hidden = false; }, unpop = () => { over.hidden = true; over.innerHTML = ''; };
+const press = q => new Promise(ok => { $$(q, over).forEach((b, i) => b.onclick = () => { snd('pop'); ok(+(b.dataset.i ?? i)); }); });
+async function book(neu) { popup(bookHTML(S.sl, neu) + `<button class="big">${neu ? 'ได้มาอีกช่อง!' : 'ว่างจริงด้วย'}</button>`); snd(neu ? 'tada' : 'slap'); await press('.big'); unpop(); }
+async function fill(k) { if (S.sl[k]) return; S.sl[k] = 1; drawHud(); await book(k); }
+async function secret(k, text) { if (S.sec[k]) return; S.sec[k] = 1; if (!store.d.sec.includes(k)) store.d.sec.push(k); store.save(); sfx('ความลับหลุด!', .5, .3, '#F5C842', { lines: 1 }); snd('tada'); await nar(`<b>ความลับของ${WC[k][0]}:</b> ${text}`); }
+async function menuBook() { popup(bookHTML(S.sl) + `<div class="mn"><button class="big s" data-i="0">เล่นต่อ</button><button class="big s" data-i="1">เสียง: ${mute ? 'ปิด' : 'เปิด'}</button><button class="big s" data-i="2">หน้าแรก</button></div>`); const i = await press('.big'); if (i === 1) { setMute(); unpop(); return menuBook(); } if (i === 2) return location.reload(); unpop(); }
+function setMute() { mute = !mute; store.d.mute = mute; store.save(); if (mg) mg.gain.value = mute ? 0 : .8; }
+async function aum(text, note, btn = 'เข้าใจแล้ว', n = 1) { snd('tada'); popup(`<div class="bub"><p>${text}</p>${note ? `<small>${note}</small>` : ''}</div><img src="aum-${n}.webp" alt="คุณอั้ม วสุ อุดมทรัพย์"><div class="tag"><div class="nm"><b>อั้ม วสุ อุดมทรัพย์</b>ที่ปรึกษาการเงิน AFPT, FChFP, IP</div><button class="big">${btn}</button></div>`, 'aum' + (n > 1 ? ' two' : '')); await press('.big'); unpop(); }
+/* ---------- เครื่องฉากแอคชั่น (canvas ทับเวที) ---------- */
+const spC = {};
+function spr(id, inner, box, scale = 1) { // แปลง SVG เป็นภาพครั้งเดียว แล้ววาดซ้ำได้ลื่น
+  const key = id + '|' + Math.round(AC.res * scale * 20); if (spC[key]) return spC[key];
+  return spC[key] = new Promise(ok => { const w = Math.ceil(box[2] * scale * AC.res), h = Math.ceil(box[3] * scale * AC.res), im = new Image(); im.onload = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); ok({ cv, b: box }); }; im.onerror = () => ok({ cv: null, b: box }); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${box.join(' ')}">${inner}</svg>`); });
+}
+const PB = { moto: [-125, -60, 250, 180], helmet: [-90, -82, 180, 116], wash: [-90, -100, 180, 200], leaf: [-115, -122, 230, 190] };
+const AC = {
+  on: false, res: 1, cv: null, x: null, parts: [], pops: [],
+  size() { const b = stage.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); this.res = V.px * d; if (this.cv) { this.cv.width = b.width * d; this.cv.height = b.height * d; } this.cfg?.resize?.(); },
+  async img(ch, ob) { const o = {}; await Promise.all([...ch.map(async ([k, e, body]) => { o[k + '_' + e] = await spr('c' + k + e + (body ? JSON.stringify(body) : ''), character(k, e, { sheet: true, body }), [-165, -165, 330, 495], .7); }), ...ob.map(async k => { o[k] = await spr('p' + k, P[k], PB[k] || [-70, -80, 140, 146], 1.4); })]); return o; },
+  put(im, x, y, s = 1, rot = 0, sx = 1, sy = 1, a = 1) { if (!im?.cv) return; const c = this.x; c.save(); c.globalAlpha = a; c.translate(x, y); if (rot) c.rotate(rot); c.scale(s * sx, s * sy); c.drawImage(im.cv, im.b[0], im.b[1], im.b[2], im.b[3]); c.restore(); },
+  who(im, x, foot, s = 1, rot = 0, sq = 0) { if (!im?.cv) return; const c = this.x; c.save(); c.translate(x, foot); c.rotate(rot); c.scale(s * (1 + sq), s * (1 - sq)); c.drawImage(im.cv, im.b[0], im.b[1] - 322, im.b[2], im.b[3]); c.restore(); },
+  txt(t, x, y, z, f = '#fff', st = '#16161c', rot = 0) { const c = this.x; c.save(); c.translate(x, y); c.rotate(rot); c.font = `700 ${z}px Kanit,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; if (st) { c.strokeStyle = st; c.lineWidth = z * .3; c.strokeText(t, 0, 0); } c.fillStyle = f; c.fillText(t, 0, 0); c.restore(); },
+  pop(t, x, y, f = '#fff', z = 60) { this.pops.push({ t, x: clamp(x, 130, V.W - 130), y: Math.max(60, y), f, z, l: 0, r: rnd(-.14, .14) }); },
+  burst(x, y, n = 10, col = ['#F5C842', '#EE7C8E', '#fff']) { for (let i = 0; i < n; i++) this.parts.push({ x, y, vx: rnd(-420, 420), vy: rnd(-620, -120), l: 0, c: pick(col), s: rnd(8, 18), r: rnd(0, 6) }); },
+  shake: 0
+};
+async function action(cfg) {
+  document.body.classList.add('action'); panel.innerHTML = `<div class="hb"><div class="pg"><i></i></div><p>${cfg.tip}</p><div class="ls"></div></div>`; fxl.innerHTML = '';
+  const cv = document.createElement('canvas'); cv.id = 'ac'; stage.append(cv); AC.cv = cv; AC.x = cv.getContext('2d'); AC.on = true; AC.parts = []; AC.pops = []; AC.shake = 0; AC.cfg = cfg; layout();
+  const G = { t: 0, px: V.W / 2, py: V.H / 2, down: false, done: false, hint: t => { const e = $('.hb p', panel); if (e && e.textContent !== t) e.textContent = t; }, prog: p => { const e = $('.pg i', panel); if (e) e.style.width = clamp(p * 100, 0, 100) + '%'; }, list: h => { const e = $('.ls', panel); if (e) e.innerHTML = h; } };
+  window.GAME = G; G.kind = cfg.kind; G.im = await AC.img(cfg.ch || [], cfg.ob || []); cfg.init?.(G);
+  const draw = () => { const x = AC.x, k = AC.res; x.setTransform(k, 0, 0, k, 0, 0); if (AC.shake > 0) x.translate(rnd(-9, 9) * Math.min(1, AC.shake * 3), rnd(-9, 9) * Math.min(1, AC.shake * 3)); cfg.draw(G, x); for (const q of AC.parts) { x.save(); x.translate(q.x, q.y); x.rotate(q.r + q.l * 6); x.globalAlpha = 1 - q.l; x.fillStyle = q.c; x.strokeStyle = OL; x.lineWidth = 3; x.beginPath(); x.rect(-q.s / 2, -q.s / 2, q.s, q.s); x.fill(); x.stroke(); x.restore(); } for (const q of AC.pops) { const s = q.l < .15 ? q.l / .15 * 1.25 : q.l < .25 ? 1.25 - (q.l - .15) * 2.5 : 1; x.globalAlpha = q.l > .8 ? (1.1 - q.l) / .3 : 1; AC.txt(q.t, q.x, q.y - q.l * 34, Math.max(1, q.z * s), q.f, OL, q.r); x.globalAlpha = 1; } };
+  draw();
+  const how = document.createElement('div'); how.className = 'how'; how.innerHTML = `<div><h3>${cfg.title}</h3><div class="demo ${cfg.hand || ''}">${ic('hand')}</div>${cfg.key ? `<div class="kk">${cfg.key}</div>` : ''}<p>${cfg.how}</p><button class="big">เริ่ม!</button></div>`; stage.append(how);
+  await new Promise(ok => { $('button', how).onclick = e => { e.stopPropagation(); snd('up'); ok(); }; }); how.remove();
+  const pos = e => { const b = cv.getBoundingClientRect(); G.px = clamp((e.clientX - b.left) / V.px, 0, V.W); G.py = clamp((e.clientY - b.top) / V.px, 0, V.H); };
+  const dn = e => { if (e.target.closest?.('button')) return; e.preventDefault(); const inS = stage.contains(e.target); G.down = true; pos(e); if (inS || cfg.any) cfg.tap?.(G, G.px, G.py); }, mv = e => { const x = G.px, y = G.py; pos(e); if (G.down) cfg.drag?.(G, x, y, G.px, G.py); }, up = () => { G.down = false; }, kd = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { G.px = clamp(G.px + d * 180, 60, V.W - 60); G.down = true; cfg.drag?.(G, G.px, G.py, G.px, G.py); G.down = false; } if (e.key === ' ') cfg.tap?.(G, G.px, G.py); };
+  for (const z of [stage, panel]) { z.addEventListener('pointerdown', dn); } addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('keydown', kd); const tm = e => { if (!e.target.closest?.('button')) e.preventDefault(); }; stage.addEventListener('touchmove', tm, { passive: false });
+  Mus.fast = true;
+  await new Promise(ok => { let last = performance.now(); const f = n => { let dt = Math.min(.034, Math.max(0, (n - last) / 1000)); last = n; if (over.hidden) { const reps = window.FAST || 1; for (let i = 0; i < reps && !G.done; i++) { G.t += dt; window.BOT?.(G, cfg); cfg.update(G, dt); AC.shake = Math.max(0, AC.shake - dt); for (const q of AC.parts) { q.l += dt * 1.3; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 1500 * dt; } AC.parts = AC.parts.filter(q => q.l < 1); for (const q of AC.pops) q.l += dt; AC.pops = AC.pops.filter(q => q.l < 1.1); } draw(); } if (G.done) ok(); else requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  Mus.fast = false; await wait(350);
+  for (const z of [stage, panel]) z.removeEventListener('pointerdown', dn); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); stage.removeEventListener('touchmove', tm);
+  cv.remove(); AC.on = false; AC.cfg = null; document.body.classList.remove('action'); layout(); store.d.played = 1; return G;
+}
+const K = () => clamp(V.H / 1000, .66, 1.05), kk = (icons, t) => `<div><span>${icons.map(k => ic(k)).join('')}</span>${t}</div>`;
+const fillR = (x, col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
+const wob = (t, f = 9, a = .07) => Math.sin(t * f) * a;
+
+/* 1) วิ่งเลนส์ 3 ช่อง: ห้างลดราคา และซ้อนมอเตอร์ไซค์ */
+function runner(o) {
+  const lw = () => Math.min(V.W, 820) / 3, lx = l => V.W / 2 + (l - 1) * lw(), py = () => V.H * .74;
+  return {
+    kind: 'run', ...o,
+    init(g) { g.x = lx(1); g.lane = 1; g.items = []; g.row = 0; g.dist = 0; g.next = .5; g.end = 0; g.hurt = 0; g.got = []; g.hits = 0; o.setup?.(g); },
+    tap(g, x) { g.lane = clamp(Math.floor((x - (V.W / 2 - lw() * 1.5)) / lw()), 0, 2); }, drag(g, a, b, x) { g.lane = clamp(Math.floor((x - (V.W / 2 - lw() * 1.5)) / lw()), 0, 2); },
+    update(g, dt) {
+      const sp = V.H * (.3 + .16 * Math.min(1, g.row / o.rows.length)); g.sp = sp; g.dist += sp * dt; g.x += (lx(g.lane) - g.x) * Math.min(1, dt * 11); g.hurt = Math.max(0, g.hurt - dt); g.next -= dt * (sp / (V.H * .3));
+      if (g.next <= 0 && g.row < o.rows.length) { for (const [k, l] of o.rows[g.row]) g.items.push({ k, l, y: -90 }); g.row++; g.next = o.gap; }
+      for (const i of g.items) { i.y += sp * dt; if (!i.hit && Math.abs(i.y - py() + 60 * K()) < 85 * K() && Math.abs(lx(i.l) - g.x) < lw() * .52) { i.hit = 1; o.hit(g, i, lx(i.l), i.y); } if (i.hit) i.a = (i.a || 0) + dt; else if (i.y > V.H * .92 && !i.miss) { i.miss = 1; o.miss?.(g, i); } }
+      g.items = g.items.filter(i => i.y < V.H + 120 && !(i.a > .25)); g.prog((g.row - 1 + (g.items.length ? 0 : 1)) / o.rows.length); o.tick?.(g, dt);
+      if (g.row >= o.rows.length && !g.items.length) { g.end += dt; if (g.end > .5) g.done = true; }
+    },
+    draw(g, x) {
+      const l = V.W / 2 - lw() * 1.5; fillR(x, o.side, 0, 0, V.W, V.H); fillR(x, o.floor, l, 0, lw() * 3, V.H); x.lineWidth = 7; x.strokeStyle = OL; x.beginPath(); x.moveTo(l, 0); x.lineTo(l, V.H); x.moveTo(l + lw() * 3, 0); x.lineTo(l + lw() * 3, V.H); x.stroke();
+      const sc = g.dist || 0; x.strokeStyle = o.line; x.lineWidth = 9; x.setLineDash([70, 60]); x.lineDashOffset = -sc; x.beginPath(); for (const q of [1, 2]) { x.moveTo(l + lw() * q, -20); x.lineTo(l + lw() * q, V.H); } x.stroke(); x.setLineDash([]); o.deco?.(g, x, l, sc);
+      for (const i of g.items) { const s = K() * 1.6 * (i.a ? 1 + i.a * 3 : 1); o.item(g, x, i, lx(i.l), i.y, s, i.a ? 1 - i.a * 4 : 1); } o.hero(g, x, g.x, py() + 40 * K(), K());
+    }
+  };
+}
+/* 2) ไล่แตะของที่วิ่งหนี */
+const chase = o => ({
+  kind: 'chase', hand: 'tap', ...o, init(g) { g.x = V.W / 2; g.y = V.H * .4; g.n = 0; g.tx = g.x; g.ty = g.y; g.rest = .5; g.sq = 0; },
+  tap(g, x, y) { if (g.n >= o.need) return; if (Math.hypot(x - g.x, y - g.y) < 135) { g.n++; g.sq = 1; snd(o.snd || 'bonk'); AC.burst(g.x, g.y, 9, o.col); AC.pop(o.words[g.n - 1] || 'โป๊ก!', g.x, g.y - 110, '#F5C842', 74); AC.shake = .2; g.rest = 0; this.go(g); if (g.n >= o.need) g.endT = 0; } else { snd('whoosh'); AC.pop('วืด~', x, y, '#fff', 50); } },
+  go(g) { let i = 0; do { g.tx = rnd(Math.max(110, V.W / 2 - 420), Math.min(V.W - 110, V.W / 2 + 420)); g.ty = rnd(V.H * .22, V.H * .72); } while (Math.hypot(g.tx - g.x, g.ty - g.y) < 220 && i++ < 12); },
+  update(g, dt) { g.sq = Math.max(0, g.sq - dt * 3); g.prog(g.n / o.need); if (g.n >= o.need) { g.endT += dt; g.x += (V.W / 2 - g.x) * dt * 6; g.y += (V.H * .62 - g.y) * dt * 6; if (g.endT > .9) g.done = true; return; } const d = Math.hypot(g.tx - g.x, g.ty - g.y), sp = (o.sp + g.n * 45) * (g.t > 12 ? .45 : 1); if (g.rest > 0) { g.rest -= dt; if (g.rest <= 0) this.go(g); } else if (d < 14) g.rest = .55; else { g.x += (g.tx - g.x) / d * Math.min(d, sp * dt); g.y += (g.ty - g.y) / d * Math.min(d, sp * dt); } },
+  draw(g, x) { o.bg(g, x); const y = g.y - Math.abs(Math.sin(g.t * 11)) * (g.rest > 0 ? 6 : 26); x.fillStyle = 'rgba(22,22,28,.2)'; x.beginPath(); x.ellipse(g.x, g.y + 100, 70, 15, 0, 0, 7); x.fill(); o.body(g, x, g.x, y, 1.65 * (1 + g.sq * .25), 1.65 * (1 - g.sq * .4)); }
+});
+/* 3) กระโดดหนีก้อนหิมะดอกเบี้ย */
+const snowRun = () => ({
+  kind: 'jump', any: 1, hand: 'tap', title: 'หนีก้อนหิมะดอกเบี้ย!', how: 'แตะที่ไหนก็ได้ เพื่อกระโดดข้ามใบแจ้งหนี้', tip: 'แตะเพื่อกระโดด', ch: [['money', 'sweat'], ['money', 'shocked']], ob: ['bill'],
+  init(g) { g.y = 0; g.vy = 0; g.obs = []; g.nx = 1.3; g.left = 8; g.trip = 0; g.near = 0; g.hurt = 0; g.d = 0; g.gap = 0; },
+  tap(g) { if (g.y <= 6) { g.vy = 980; g.y = 7; snd('boing'); } },
+  update(g, dt) {
+    const sp = 300 + g.t * 9; g.d += sp * dt; g.hurt = Math.max(0, g.hurt - dt); if (g.y > 0) { g.vy -= (g.vy > 0 ? 1900 : 2300) * dt; g.y = Math.max(0, g.y + g.vy * dt); }
+    g.nx -= dt; if (g.nx <= 0 && g.left > 0) { g.obs.push({ x: Math.min(V.W, 1300) + 80 }); g.left--; g.nx = rnd(1.65, 2.1); } const mx = V.W * .46;
+    for (const b of g.obs) { b.x -= sp * dt; if (!b.h && Math.abs(b.x - mx) < 58 && g.y < 62) { b.h = 1; g.trip++; g.hurt = .8; g.near++; AC.pop(pick(['สะดุด!', 'โอ๊ย!', 'บิลอีกแล้ว!']), mx, V.H * .3, '#FF8E7A', 70); AC.burst(b.x, V.H * .8, 8, ['#fff', '#C8402D']); snd('crash'); AC.shake = .3; } if (!b.h && !b.ok && b.x < mx - 80) { b.ok = 1; snd('coin'); } } g.obs = g.obs.filter(b => b.x > -100);
+    g.gap += (g.near * 62 - g.gap) * dt * 3; g.prog((8 - g.left) / 8); if (!g.left && !g.obs.length) { g.e = (g.e || 0) + dt; if (g.e > .5) g.done = true; }
+  },
+  draw(g, x) { const gy = V.H * .84, R = Math.min(V.H * .21, 190) + g.t * 3, mx = V.W * .46; fillR(x, '#CFE3F2', 0, 0, V.W, V.H); x.fillStyle = '#B4D0E4'; x.strokeStyle = OL; x.lineWidth = 6; for (let i = 0; i < 5; i++) { const q = ((i * 420 - g.d * .3) % 2100 + 2100) % 2100 - 300; x.beginPath(); x.moveTo(q, gy); x.lineTo(q + 210, gy - V.H * .34); x.lineTo(q + 420, gy); x.fill(); x.stroke(); } fillR(x, '#F7FBFF', 0, gy, V.W, V.H); x.beginPath(); x.moveTo(0, gy); x.lineTo(V.W, gy); x.stroke(); x.strokeStyle = '#A9C9DE'; x.lineWidth = 8; for (let i = 0; i < 9; i++) { const q = ((i * 190 - g.d) % 1710 + 1710) % 1710 - 100; x.beginPath(); x.moveTo(q, gy + 48 + i % 3 * 26); x.lineTo(q + 70, gy + 48 + i % 3 * 26); x.stroke(); } for (const b of g.obs) AC.put(g.im.bill, b.x, gy - 46, 1.05, b.h ? .9 : 0); const bx = Math.min(mx - R - 105, R * .55) - 60 + g.gap; x.save(); x.translate(bx, gy - R + 8); x.rotate(g.d / R); x.fillStyle = '#EAF4FB'; x.strokeStyle = OL; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, R, 0, 7); x.fill(); x.stroke(); x.strokeStyle = '#A9C9DE'; x.lineWidth = 12; for (const q of [.3, 2.3, 4.4]) { x.beginPath(); x.arc(0, 0, R * .66, q, q + 1); x.stroke(); } x.restore(); AC.txt('ดอกเบี้ย', Math.max(bx, 105), gy - R, 46, '#fff'); AC.who(g.im[g.hurt > 0 ? 'money_shocked' : 'money_sweat'], mx, gy + 8 - g.y, .5 * Math.max(.85, K()), g.hurt > 0 ? wob(g.t, 40, .3) : wob(g.t, 16, .1), g.y > 0 ? -.06 : Math.abs(wob(g.t, 16, .05))); }
+});
+/* 4) ปาดหั่นรายจ่าย */
+const slicer = () => { const bad = ['tea', 'gacha', 'tv', 'shoe', 'sale'], good = ['egg', 'med', 'book']; return {
+  kind: 'slice', hand: 'cut', title: 'หั่นรายจ่าย!', how: 'ปาดนิ้วผ่านของฟุ่มเฟือย แต่อย่าหั่นของจำเป็น', key: kk(['tea', 'gacha'], 'หั่น!') + kk(['egg', 'med'], 'เก็บไว้'), tip: 'ปาดนิ้วหั่น', ch: [], ob: [...bad, ...good],
+  init(g) { g.q = ['tea', 'gacha', 'egg', 'tv', 'shoe', 'med', 'sale', 'tea', 'book', 'gacha', 'tv', 'egg', 'shoe', 'sale']; g.N = g.q.length; g.f = []; g.nx = .2; g.cut = 0; g.oops = 0; g.tr = []; },
+  slice(g, a, b, x, y) { for (const i of g.f) { if (i.c) continue; const L = Math.hypot(x - a, y - b) || 1, u = clamp(((i.x - a) * (x - a) + (i.y - b) * (y - b)) / (L * L), 0, 1); if (Math.hypot(a + (x - a) * u - i.x, b + (y - b) * u - i.y) < 100) { i.c = .001; i.an = Math.atan2(y - b, x - a); if (bad.includes(i.k)) { g.cut++; snd('slap'); AC.burst(i.x, i.y, 9); AC.pop(pick(['ฉับ!', 'ขาด!', 'ประหยัด!']), i.x, i.y - 80, '#F5C842', 66); } else { g.oops++; snd('crash'); AC.shake = .3; AC.pop({ egg: 'ไข่แตก!', med: 'ยาปู่!!', book: 'หนังสือลูก!!' }[i.k], i.x, i.y - 80, '#FF8E7A', 70); } } } },
+  tap(g, x, y) { this.slice(g, x, y, x, y); }, drag(g, a, b, x, y) { g.tr.push({ a, b, x, y, l: 0 }); this.slice(g, a, b, x, y); },
+  update(g, dt) { g.nx -= dt; const gr = V.H * .62; if (g.nx <= 0 && g.q.length) { const h = rnd(.62, .78) * V.H; g.f.push({ k: g.q.shift(), x: V.W / 2 + rnd(-230, 230), y: V.H + 70, vy: -Math.sqrt(2 * gr * (h + 70)), vx: rnd(-50, 50), r: rnd(-1, 1), vr: rnd(-1.2, 1.2) }); g.nx = 1; } for (const i of g.f) { i.vy += gr * dt; i.x += i.vx * dt; i.y += i.vy * dt; i.r += i.vr * dt; if (i.c) i.c += dt; } g.f = g.f.filter(i => i.y < V.H + 200); for (const q of g.tr) q.l += dt * 5; g.tr = g.tr.filter(q => q.l < 1); g.prog(1 - g.q.length / g.N); if (!g.q.length && !g.f.some(i => !i.c || i.y < V.H)) g.done = true; },
+  draw(g, x) { fillR(x, '#E3D3B3', 0, 0, V.W, V.H); x.strokeStyle = 'rgba(120,90,50,.3)'; x.lineWidth = 6; for (let i = 1; i < 7; i++) { x.beginPath(); x.moveTo(0, V.H / 7 * i); x.lineTo(V.W, V.H / 7 * i); x.stroke(); } for (const i of g.f) { if (!i.c) AC.put(g.im[i.k], i.x, i.y, 1.8, i.r); else for (const s of [-1, 1]) { x.save(); x.translate(i.x, i.y); x.rotate(i.an); x.translate(0, s * i.c * 170); x.beginPath(); x.rect(-150, s < 0 ? -150 : 0, 300, 150); x.clip(); x.rotate(-i.an + i.r); AC.put(g.im[i.k], 0, 0, 1.8); x.restore(); } } x.lineCap = 'round'; for (const q of g.tr) { x.strokeStyle = `rgba(255,255,255,${1 - q.l})`; x.lineWidth = 18 * (1 - q.l); x.beginPath(); x.moveTo(q.a, q.b); x.lineTo(q.x, q.y); x.stroke(); } x.lineCap = 'butt'; }
+}; };
+/* 5) ปัดรหัสไม่ให้ถึงมิจฉาชีพ */
+const blocker = (pre = 0) => ({
+  kind: 'block', title: 'ย่าเผลอบอกรหัส!', how: 'ลากแพลนนิ่งไปรับตัวเลข อย่าให้ตกถึงโทรศัพท์', tip: 'ลากซ้าย-ขวา รับตัวเลข', ch: [['planning', 'shocked'], ['planning', 'normal'], ['grandma', 'happy']], ob: ['phone', 'note'],
+  init(g) { g.x = V.W / 2; g.f = []; g.nx = .6; g.left = 11; g.leak = pre; g.ok = 0; g.gx = V.W / 2; g.hit = 0; },
+  tap(g, x) { g.tx = x; }, drag(g, a, b, x) { g.tx = x; },
+  update(g, dt) { const w = Math.min(V.W, 860); if (g.tx !== undefined) g.x += (clamp(g.tx, V.W / 2 - w / 2 + 90, V.W / 2 + w / 2 - 90) - g.x) * Math.min(1, dt * 14); g.gx = V.W / 2 + Math.sin(g.t * .95) * w * .32; g.hit = Math.max(0, g.hit - dt); g.nx -= dt; if (g.nx <= 0 && g.left > 0) { g.f.push({ n: Math.random() * 10 | 0, x: g.gx, y: V.H * .33 }); g.left--; g.nx = rnd(1.05, 1.35); } const by = V.H * .7; for (const i of g.f) { if (i.b) { i.vy += 1700 * dt; i.x += i.vx * dt; i.y += i.vy * dt; continue; } i.y += V.H * (.26 + g.ok * .008) * dt; if (Math.abs(i.y - by) < 60 && Math.abs(i.x - g.x) < 150) { i.b = 1; i.vy = -760; i.vx = (i.x - g.x) * 3 + rnd(-90, 90); g.ok++; g.hit = .3; snd('bonk'); AC.pop('โป๊ก!', i.x, by - 90, '#F5C842', 58); } else if (i.y > V.H * .9) { i.d = 1; g.leak++; snd('ring'); AC.shake = .3; AC.pop('หลุดไปตัวนึง!', i.x, V.H * .78, '#FF8E7A', 54); } } g.f = g.f.filter(i => !i.d && i.y < V.H + 80); g.prog(1 - g.left / 11); if (!g.left && !g.f.some(i => !i.b)) { g.e = (g.e || 0) + dt; if (g.e > .6) g.done = true; } },
+  draw(g, x) { fillR(x, '#F6E9CF', 0, 0, V.W, V.H); fillR(x, '#3a3a46', 0, V.H * .87, V.W, V.H); const sg = Math.min(.62, V.H * .3 / 480); AC.who(g.im.grandma_happy, g.gx, V.H * .32, sg, wob(g.t, 5, .06)); for (let i = 0; i < 6; i++) { const q = V.W / 2 + (i - 2.5) * 84; x.fillStyle = i < g.leak ? '#FF8E7A' : '#5a5a6a'; x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(q - 34, V.H * .905, 68, V.H * .07, 12) : x.rect(q - 34, V.H * .905, 68, V.H * .07); x.fill(); x.stroke(); if (i < g.leak) AC.txt('*', q, V.H * .955, 56); } AC.who(g.im[g.hit > 0 ? 'planning_shocked' : 'planning_normal'], g.x, V.H * .985, Math.min(.62, V.H * .34 / 480) * 1.15, g.hit > 0 ? wob(g.t, 40, .08) : 0); AC.put(g.im.note, g.x, V.H * .7, 1.35, Math.PI / 2, 1, 1.5); for (const i of g.f) { x.fillStyle = '#fff'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.arc(i.x, i.y, 44, 0, 7); x.fill(); x.stroke(); AC.txt(i.n, i.x, i.y + 4, 52, '#C8402D', null); } }
+});
+/* 6) รับโบนัส */
+const catcher = () => ({
+  kind: 'catch', title: 'โบนัสออกแล้ว!', how: 'ลากเหรียญไปรับถุงเงิน หลบป้ายลดราคา', key: kk(['bag'], 'รับ') + kk(['sale'], 'หลบ'), tip: 'ลากซ้าย-ขวา รับถุงเงิน', ch: [['coin', 'happy'], ['coin', 'shocked']], ob: ['bag', 'sale', 'piggy'],
+  init(g) { g.x = V.W / 2; g.f = []; g.nx = .3; g.q = ['bag', 'bag', 'sale', 'bag', 'bag', 'bag', 'sale', 'bag', 'bag', 'sale', 'bag', 'bag']; g.N = 12; g.n = 0; g.hurt = 0; g.sq = 0; }, tap(g, x) { g.tx = x; }, drag(g, a, b, x) { g.tx = x; },
+  update(g, dt) { const w = Math.min(V.W, 860); if (g.tx !== undefined) g.x += (clamp(g.tx, V.W / 2 - w / 2 + 90, V.W / 2 + w / 2 - 90) - g.x) * Math.min(1, dt * 14); g.hurt = Math.max(0, g.hurt - dt); g.sq = Math.max(0, g.sq - dt * 4); g.nx -= dt; if (g.nx <= 0 && g.q.length) { let q, i = 0; do q = V.W / 2 + rnd(-.38, .38) * w; while (Math.abs(q - (g.lx ?? -999)) > w * .5 && i++ < 9); g.lx = q; g.f.push({ k: g.q.shift(), x: q, y: -70, r: rnd(-1, 1) }); g.nx = 1.02; } const by = V.H * .62; for (const i of g.f) { i.y += V.H * (.3 + g.t * .006) * dt; i.r += dt; if (Math.abs(i.y - by) < 55 && Math.abs(i.x - g.x) < 135) { i.d = 1; if (i.k === 'bag') { g.n++; g.sq = 1; snd('coin'); AC.burst(i.x, i.y, 7, ['#F5C842']); AC.pop('+1', i.x, i.y - 60, '#F5C842', 64); } else { g.n = Math.max(0, g.n - 1); g.hurt = .7; snd('bill'); AC.shake = .25; AC.pop('โดนตก!', i.x, i.y - 60, '#FF8E7A', 64); } } } g.f = g.f.filter(i => !i.d && i.y < V.H + 90); g.prog(1 - g.q.length / g.N); if (!g.q.length && !g.f.length) g.done = true; },
+  draw(g, x) { fillR(x, '#FBE9B0', 0, 0, V.W, V.H); x.save(); x.translate(V.W / 2, V.H * .7); x.fillStyle = '#F7DD8E'; for (let i = 0; i < 12; i++) { x.rotate(Math.PI / 6); x.beginPath(); x.moveTo(0, 0); x.lineTo(-150, -2000); x.lineTo(150, -2000); x.fill(); } x.restore(); fillR(x, '#D9B98A', 0, V.H * .93, V.W, V.H); const s = Math.min(.52, V.H * .33 / 480) * 1.1; AC.who(g.im[g.hurt > 0 ? 'coin_shocked' : 'coin_happy'], g.x, V.H * .98, s, g.hurt > 0 ? wob(g.t, 40, .12) : wob(g.t, 7, .04)); AC.put(g.im.piggy, g.x, V.H * .635, 1.55, 0, 1 + g.sq * .2, 1 - g.sq * .25); for (const i of g.f) AC.put(g.im[i.k], i.x, i.y, 1.2, wob(i.r, 3, .25)); AC.txt('ได้ ' + g.n + ' ถุง', V.W / 2, 62, 58); }
+});
+/* 7) ปิดข้อความเร่งให้รีบซื้อ */
+const whack = () => ({
+  kind: 'whack', hand: 'tap', title: 'ปิดคำยุให้ทัน!', how: 'แตะปิดข้อความเร่งให้รีบ ก่อนนิ้วมันนี่จะกดซื้อ', tip: 'แตะปิดข้อความ', ch: [['money', 'sweat'], ['chill', 'happy']], ob: ['hand', 'phone'],
+  init(g) { g.q = shuf(['ด่วน!!', 'รีบเลย!', 'ใครๆ ก็ซื้อ', 'ตกรถแน่!', 'เส้นสวยมาก', 'โอกาสสุดท้าย', 'เพื่อนบอกมา', 'เดี๋ยวไม่ทัน!', 'กระซิบมา', 'กดเลยพี่!']); g.f = []; g.nx = .3; g.miss = 0; g.ok = 0; g.fin = 0; },
+  tap(g, x, y) { const i = g.f.find(i => !i.d && Math.abs(x - i.x) < i.w / 2 + 28 && Math.abs(y - i.y) < 74); if (i) { i.d = 1; g.ok++; snd('pop'); AC.burst(i.x, i.y, 8); AC.pop('ปิด!', i.x, i.y, '#F5C842', 60); } else snd('whoosh'); },
+  update(g, dt) { g.nx -= dt; if (g.nx <= 0 && g.q.length) { const t = g.q.shift(), w = 90 + [...t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '')].length * 27, half = Math.min(V.W, 900) / 2 - w / 2 - 20; let x, y, i = 0; do { x = V.W / 2 + rnd(-half, half); y = rnd(V.H * .14, V.H * .55); } while (i++ < 25 && g.f.some(q => Math.abs(q.y - y) < 125 && Math.abs(q.x - x) < 340)); g.f.push({ t, x, y, w, l: 0 }); g.nx = 1.15; } for (const i of g.f) { i.l += dt; if (i.l > 3.1 && !i.d) { i.d = 1; g.miss++; snd('bill'); AC.shake = .25; AC.pop('เคลิ้มแล้ว…', V.W / 2, V.H * .62, '#FF8E7A', 64); } } g.f = g.f.filter(i => !i.d); g.fin += (g.miss - g.fin) * dt * 4; g.prog(1 - g.q.length / 10); if (!g.q.length && !g.f.length) { g.e = (g.e || 0) + dt; if (g.e > .6) g.done = true; } },
+  draw(g, x) { fillR(x, '#DCE9E4', 0, 0, V.W, V.H); fillR(x, '#B9CEC6', 0, V.H * .93, V.W, V.H); const s = Math.min(.6, V.H * .36 / 480); AC.who(g.im.chill_happy, V.W / 2 + 230, V.H * .97, s, wob(g.t, 8, .06)); AC.who(g.im.money_sweat, V.W / 2 - 230, V.H * .97, s, wob(g.t, 14, .03)); x.fillStyle = '#C8402D'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.arc(V.W / 2 + 20, V.H * .86, 58, 0, 7); x.fill(); x.stroke(); AC.txt('ซื้อ', V.W / 2 + 20, V.H * .86, 46, '#fff', null); AC.put(g.im.hand, V.W / 2 - 145 + Math.min(1, g.fin / 5) * 120, V.H * .86, .95, 1.4); for (const i of g.f) { const z = Math.min(1, i.l * 7) * (1 + wob(i.l, 9, .03)); x.save(); x.translate(i.x, i.y); x.scale(z, z); x.fillStyle = i.l > 2.1 ? '#FFB3A3' : '#fff'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.roundRect ? x.roundRect(-i.w / 2, -48, i.w, 96, 30) : x.rect(-i.w / 2, -48, i.w, 96); x.fill(); x.stroke(); x.restore(); AC.txt(i.t, i.x, i.y + 2, 46 * z, OL, null); } }
+});
+/* 8) แตะรัวๆ ช่วยกันดึง */
+const mash = o => ({
+  kind: 'mash', hand: 'tap', any: 1, ...o, init(g) { g.p = .12; g.k = 0; g.n = 0; g.e = 0; },
+  tap(g) { if (g.p >= 1) return; g.p = Math.min(1, g.p + 1 / o.need); g.k = 1; g.n++; snd(o.snd || 'boing'); AC.burst(V.W / 2 + rnd(-90, 90), V.H * .55, 3); if (g.n % 4 === 1) AC.pop(o.words[(g.n / 4 | 0) % o.words.length], V.W / 2 + rnd(-180, 180), V.H * .24, '#F5C842', 62); if (g.p >= 1) { AC.shake = .5; snd('tada'); AC.burst(V.W / 2, V.H * .5, 22); AC.pop(o.win, V.W / 2, V.H * .3, '#F5C842', 88); } },
+  update(g, dt) { g.k = Math.max(0, g.k - dt * 5); if (g.p < 1) g.p = Math.max(.05, g.p - dt * .035); else { g.e += dt; if (g.e > 1) g.done = true; } g.prog(g.p); }, draw(g, x) { o.paint(g, x); }
+});
+/* ---------- เรื่อง: 1 ปีของบ้านมันนี่ ---------- */
+const SEA_EX = ['normal', 'happy', 'shocked', 'worried', 'sweat'];
+const fresh = () => ({ v: 1, step: 0, month: 'ม.ค.', m: 50, j: 50, wait: 2, why: 2, sl: {}, sec: {}, items: {}, ch: { a: 0, b: 0, c: 0 }, plan: ['chair', 'sea', 'dash', pick(['ride', 'invest']), 'school', pick(['elder', 'note']), 'knee', 'scam', 'bonus'] });
+const back = async t => { sfx('ย้อนกลับมาแล้ว!', .5, .3, '#F5C842', { lines: 1 }); snd('boing'); await nar(t); };
+const TITLES = { chair: 'ม.ค.', sea: 'ก.พ.', dash: 'มี.ค.', ride: 'เม.ย.', invest: 'เม.ย.', school: 'พ.ค.', elder: 'ก.ค.', note: 'ก.ค.', knee: 'ก.ย.', scam: 'ต.ค.', bonus: 'ธ.ค.' };
+
+const EV = {
+  async intro() {
+    S.night = 1; scene('home', { planning: [.66, 'normal'], coin: [.3, 'normal'] });
+    await say('planning', 'happy', 'สมุดเล่มนี้ แม่จดไว้ทุกบาทเลย');
+    await say('coin', 'think', 'แล้วหน้านี้ทำไมว่างล่ะ?', { o: { planning: 'normal' } });
+    await book(); act('planning', 'jump'); sfx('โป๊ะแตก!', .62, .32, '#F5C842', { lines: 1 }); snd('bonk'); enter('money', .5, 'happy', { from: -.4 }); move('coin', .16); move('planning', .84);
+    await say('money', 'happy', 'ไม่เป็นไรน่า~ ยังมีเวลาอีกทั้งปี', { o: { planning: 'shocked' } });
+    S.night = 0;
+    await nar('คุณคือเสียงในหัวของบ้านนี้ ช่วยเลือก ช่วยวิ่ง แล้วเติมหน้าว่างให้ได้มากที่สุด');
+  },
+  async chair() {
+    S.items.chair = 1; scene('home', { money: [.28, 'happy', { body: { bags: true } }], grandma: [.6, 'normal'] }); act('money', 'jump');
+    await say('money', 'happy', 'แต่นแต๊น! เก้าอี้นวด ของขวัญให้แม่!');
+    move('grandma', .78, 40); await say('grandma', 'happy', 'ออออื้อหืออออ สั่นถึงฟันปลอมเลยยย', { act: 'shake', snd: 'purr', fx: 'ครืดดดด' });
+    face$('money', 'sweat');
+    const k = await choose('มันนี่จะรูดบัตร แล้วจ่ายขั้นต่ำ เอาไงดี?', 'รูดเลย จ่ายขั้นต่ำไปก่อน', 'จับบัตรไปแช่แข็ง', null, ['ไม่เป็นไรน่า~ รูดเลย!', ic('card')]);
+    if (k === 'a') {
+      S.debt = 1; await gain(-6, 13); enter('grandpa', .5, 'happy', { from: 1.4 }); move('grandma', .5); move('grandpa', .8, 40);
+      await say('money', 'happy', 'รูดปรื๊ด! ความสุขของแม่ รอไม่ได้หรอก', { snd: 'bill', fx: 'ติ๊ด!' });
+      await say('grandpa', 'shocked', 'ช่วยด้วย! เก้าอี้มันกอดปู่ไม่ยอมปล่อย!', { act: 'shake', snd: 'purr', o: { money: 'shocked', grandma: 'happy' } });
+      await action(mash({ title: 'ช่วยดึงปู่ออกมา!', how: 'แตะรัวๆ ที่ไหนก็ได้', tip: 'แตะรัวๆ!', need: 15, words: ['ฮึบ!', 'ดึง!', 'อีกนิด!', 'พุงติด!'], win: 'ป๊อก!!!', ch: [['grandpa', 'shocked'], ['money', 'sweat'], ['grandma', 'happy']], ob: ['chair'], paint(g, x) { fillR(x, '#F6E9CF', 0, 0, V.W, V.H); fillR(x, '#D9B98A', 0, V.H * .8, V.W, V.H); const s = Math.min(V.W / 780, V.H / 760), q = V.W / 2, f = V.H * .92, z = g.p >= 1 ? g.e : 0; AC.put(g.im.chair, q + 110 * s, f - 130 * s, 1.5 * s, wob(g.t, 34, .02)); AC.who(g.im.grandpa_shocked, q + (95 - g.p * 90 - z * 260) * s, f - (55 + Math.sin(Math.min(1, z) * Math.PI) * 300) * s, .72 * s, -z * 6.28 + wob(g.t, 30, .05), g.k * .12); AC.who(g.im.money_sweat, q - (215 + g.k * 34) * s - z * 60, f + 6, .72 * s, -.12 - g.k * .14 - Math.min(1.4, z * 3)); AC.who(g.im.grandma_happy, q + 305 * s, f + 10, .62 * s, wob(g.t, 8, .08)); } }));
+      scene('home', { money: [.2, 'sweat'], grandpa: [.5, 'happy'], grandma: [.82, 'happy', { y: 40 }] }, { quiet: 1 }); await say('grandpa', 'happy', 'สบายจัง… ขออีกรอบ', { act: 'jump', o: { money: 'shocked' } });
+    } else if (k === 'b') {
+      enter('planning', .5, 'shocked', { from: -.4 }); S.items.chair = 0; S.items.wash = 1; move('grandma', .8, 0);
+      await action(chase({ title: 'จับบัตรแช่แข็ง!', how: 'บัตรวิ่งหนีแล้ว แตะที่บัตรให้โดน 4 ครั้ง', tip: 'แตะที่บัตร!', need: 4, sp: 330, snd: 'ice', col: ['#AADCFA', '#fff'], words: ['โป๊ก!', 'หนาว!', 'แข็งครึ่งตัว!', 'แช่แข็งสำเร็จ!'], ob: ['card', 'ice'], bg(g, x) { fillR(x, '#DDEEF7', 0, 0, V.W, V.H); fillR(x, '#B9D6E6', 0, V.H * .86, V.W, V.H); x.strokeStyle = OL; x.lineWidth = 8; const w = 330, h = V.H * .5; x.fillStyle = '#F7FBFF'; x.fillRect(V.W / 2 - w / 2, V.H * .36, w, h); x.strokeRect(V.W / 2 - w / 2, V.H * .36, w, h); x.fillStyle = '#9FD3EC'; x.fillRect(V.W / 2 - w / 2 + 24, V.H * .36 + 24, w - 48, h * .42); x.strokeRect(V.W / 2 - w / 2 + 24, V.H * .36 + 24, w - 48, h * .42); AC.txt('ช่องแช่แข็ง', V.W / 2, V.H * .36 + h * .68, 42, OL, null); }, body(g, x, X, Y, a, b) { AC.put(g.im.card, X, Y, 1, 0, a, b); if (g.n) AC.put(g.im.ice, X, Y, 1, 0, a * 1.05, b * 1.05, Math.min(1, .3 + g.n * .2)); } }));
+      S.items.icecard = 1; redraw(); await gain(5, -1);
+      await say('planning', 'happy', 'บัตรอยู่ในช่องฟรีซ ข้างๆ ปลาทูนะคะ');
+      move('grandma', .82, 150); await say('grandma', 'happy', 'งั้นแม่นั่งเครื่องซักผ้าแทน ปั่นหมาดนี่สบายยย', { act: 'shake', snd: 'purr', fx: 'กึกๆๆๆ', o: { money: 'shocked', planning: 'sweat' } });
+      await fill('debt');
+    }
+  },
+  async sea() {
+    scene('home', { grandpa: [.27, 'normal'], planning: [.74, 'normal'] });
+    await say('grandpa', 'normal', 'พ่ออยากไปทะเลสักที ก่อนเข่าจะไม่ไหว', { fx: 'กร๊อบ!', at: [.25, .7] });
+    await say('planning', 'worried', 'แต่เดือนนี้รายจ่ายเยอะมากเลยค่ะพ่อ');
+    await say('grandpa', 'happy', 'ไม่เป็นไร… พ่อดูทะเลในปฏิทินก็ได้');
+    const k = await choose('ปู่ยิ้ม แต่ตาแอบมองปฏิทิน', 'ไปทะเลกันเลย!', 'เก็บเงินก่อน ไว้ปีหน้า', 'ให้เหรียญถามเรื่องเข่าปู่');
+    if (k === 'c') { enter('coin', .5, 'normal', { from: 1.4 }); await say('coin', 'think', 'ทำไมต้องรอให้เข่าพังก่อนล่ะ?', { o: { grandpa: 'shocked', planning: 'shocked' }, snd: 'boing' }); await say('planning', 'happy', '…เก็บกระเป๋า! เดี๋ยวห่อข้าวไปกินเอง ถูกกว่าเยอะ', { act: 'jump' }); }
+    S.sea = k !== 'b'; await photo(); if (k === 'b') { await gain(5, -12); await say('grandpa', 'worried', 'ปีหน้าก็ปีหน้า… ถ้าเข่ายังไหวนะ'); } else { await gain(k === 'a' ? -9 : -4, 15); await fill('dream'); }
+  },
+  async dash() {
+    scene('mall', { money: [.3, 'happy'], planning: [.72, 'normal'] });
+    await say('money', 'happy', 'วันลดราคา! ไปซื้อของเข้าบ้านกัน!', { act: 'jump', fx: 'ลดดด!', at: [.5, .2], col: '#FF8E7A' });
+    await say('planning', 'shocked', 'ตามลิสต์นะ! ตามลิสต์! …วิ่งไปโน่นแล้ว!', { act: 'shake' });
+    const need = ['egg', 'med', 'uni', 'piggy'], tmp = ['gym', 'robot', 'doll'], L = () => Math.random() * 3 | 0, rows = [[['egg', 1]], [['doll', 1]], [['med', L()]]]; const ot = l => (l + 1 + (Math.random() * 2 | 0)) % 3, pr = (a, b) => { const l = L(); return [[a, l], [b, ot(l)]]; };
+    rows.push(pr('robot', 'uni'), pr('cart', 'piggy'), pr('gym', 'sale'), pr('box', 'cart'), pr('med', 'robot'), pr('egg', 'doll'), pr('uni', 'gym'), pr('piggy', 'sale'), pr('cart', 'sale'));
+    const paint = g => g.list(need.map(k => `<span class="${g.got.includes(k) ? 'y' : ''}">${ic(k)}</span>`).join(''));
+    const g = await action(runner({
+      title: 'ลุยห้างลดราคา!', how: 'แตะหรือลากซ้าย-ขวา ให้มันนี่เปลี่ยนช่อง', key: kk(['egg', 'med'], 'ในลิสต์ เก็บ!') + kk(['doll', 'sale'], 'ของล่อใจ หลบ!'), tip: 'ซื้อให้ครบลิสต์', ch: [['money', 'happy'], ['money', 'shocked'], ['planning', 'shocked']], ob: [...need, ...tmp, 'cart', 'box', 'sale'], rows, gap: 1.62, side: '#D8CBE8', floor: '#F3ECFA', line: '#D3C4E6',
+      setup(g) { g.stack = []; g.near = 0; g.pn = 0; g.bonk = 0; paint(g); },
+      hit(g, i, X, Y) {
+        if (need.includes(i.k)) { if (!g.got.includes(i.k)) g.got.push(i.k); snd('coin'); AC.burst(X, Y, 7, ['#8BD48B', '#fff']); AC.pop({ egg: 'ไข่!', med: 'ยาปู่!', uni: 'ชุดนักเรียน!', piggy: 'กระปุก!' }[i.k], X, Y - 90, '#B9F0B0', 62); paint(g); }
+        else if (i.k === 'cart' || i.k === 'sale') { g.hits++; g.hurt = .7; snd('crash'); AC.shake = .3; const t = g.stack.pop(); AC.pop(i.k === 'cart' ? (t ? 'ของหล่น!' : 'โครม!') : 'ป้ายฟาดหน้า!', X, Y - 90, '#FF8E7A', 62); g.near += .6; }
+        else { g.stack = g.stack.filter(k => k !== i.k); g.stack.push(i.k); g.near += 1; snd('bill'); AC.pop({ gym: 'รอบนี้ผอมแน่!', robot: 'ปิ๊บๆ! ข้าคือตำรวจอวกาศ', doll: 'กอดดด', box: 'กล่องของใครเนี่ย?' }[i.k], X, Y - 90, '#FFD27A', i.k === 'robot' ? 44 : 58); }
+        if (g.near >= 2.5 && !g.bonk) { g.near = 0; g.bonk = 1; g.hurt = 1; snd('bonk'); AC.shake = .4; const t = g.stack.pop(); setTimeout(() => AC.pop(t ? 'เดี๋ยวก่อนนะ! คืน!' : 'เดี๋ยวก่อนนะ!', g.x, V.H * .45, '#DCCBF5', 64), 250); }
+      },
+      tick(g, dt) { g.near = Math.max(0, g.near - dt * .05); if (g.bonk) g.bonk = Math.max(0, g.bonk - dt); g.pn += ((g.bonk ? 3 : g.near) - g.pn) * Math.min(1, dt * 6); g.hint(g.near > 1.4 ? 'แพลนนิ่งมาแล้ว!' : g.got.length === 4 ? 'ครบลิสต์แล้ว!' : 'ซื้อให้ครบลิสต์'); },
+      item(g, x, i, X, Y, s, a) { const ok = need.includes(i.k); if (ok || i.k !== 'cart') { x.globalAlpha = Math.max(0, a) * .55; x.fillStyle = ok ? '#8BD48B' : i.k === 'box' ? '#F5C842' : '#FF9E8E'; x.beginPath(); x.arc(X, Y, 92 * K() * 1.1, 0, 7); x.fill(); x.globalAlpha = 1; } AC.put(g.im[i.k], X, Y, s, wob(g.t + X, 5, .06), 1, 1, Math.max(0, a)); },
+      hero(g, x, X, Y, k) { const s = .66 * k, f = Y + 70 * k; AC.who(g.im.planning_shocked, V.W / 2 + (X - V.W / 2) * .8 + 60 * k, V.H + 330 * k - g.pn * 95 * k, s, wob(g.t, 15, .09)); AC.who(g.im[g.hurt > 0 ? 'money_shocked' : 'money_happy'], X, f, s, g.hurt > 0 ? wob(g.t, 38, .2) : wob(g.t, 13, .08), Math.abs(wob(g.t, 13, .06))); g.stack.forEach((q, i) => AC.put(g.im[q], X + wob(g.t + i, 9, 9 * (i + 1)), f - 305 * k - i * 84 * k, .8 * k, wob(g.t + i, 9, .12))); }
+    }));
+    const got = g.got.length, st2 = g.stack; for (const k of st2) if (k !== 'box') S.items[k] = 1; if (g.got.includes('piggy')) S.items.piggy = 1; S.list = got;
+    scene('home', { money: [.24, 'happy'], planning: [.74, got > 2 ? 'happy' : 'worried'], coin: [.52, 'normal'] }); await gain(-3 - st2.filter(k => k !== 'box').length * 4 + (got === 4 ? 3 : 0), 3 + st2.length * 3);
+    if (st2.includes('box')) { await say('coin', 'think', 'กล่องนี้จ่าหน้าถึงแม่นะครับ'); await secret('planning', 'คนจดทุกบาทก็แอบช้อปตอนเที่ยงคืนเหมือนกัน แล้วจดในสมุดว่า "ค่าเบ็ดเตล็ด"'); await say('planning', 'sweat', 'อ…อันนั้น… ของตัวอย่างค่ะ', { act: 'shake', o: { money: 'happy' } }); }
+    else if (st2.length) await say('planning', 'worried', { gym: 'เครื่องออกกำลังกาย? แน่ใจนะว่าจะใช้?', robot: 'หุ่นยนต์ตัวนี้… ปิดเสียงตรงไหนคะ', doll: 'หมีตัวนี้ใหญ่กว่าลูกเราอีกนะ' }[st2.at(-1)], { o: { money: 'sweat' } });
+    else await say('money', 'happy', 'ดูสิ! ไม่ได้ซื้ออะไรเกินเลย ผมร้องไห้ไปสองรอบ', { act: 'jump' });
+    if (S.items.piggy) await fill('coin'); else if (got < 3) await say('coin', 'worried', 'พ่อครับ ของในลิสต์ไม่ครบอะ');
+  },
+  async ride() {
+    scene('road', { money: [.24, 'normal'], chill: [.62, 'happy'] }); mid(at('moto', xOf(.62), groundY() - 95, 1.05));
+    await say('chill', 'happy', 'มันนี่! ซ้อนมอไซค์ไปเล่นน้ำกัน! ใกล้แค่นี้เอง', { act: 'jump' });
+    await say('money', 'think', 'แล้วหมวกล่ะ? ประกันล่ะ?'); await say('chill', 'normal', 'มีหมวกแก๊ปกับดวงดีๆ ก็พอแล้ว');
+    const k = await choose('ใกล้แค่นี้… จะซ้อนไปเลยไหม?', 'ซ้อนไปเลย!', 'หมวกกับประกันก่อน', 'ให้เหรียญถามน้าชิล', ['ไม่เป็นไรน่า~ ใกล้แค่นี้!', ic('helmet')]);
+    if (k === 'c') { enter('coin', .43, 'normal', { from: -.4 }); await say('coin', 'think', 'ทำไมน้าชิลรีบไปโรงพยาบาลล่ะ?', { snd: 'boing' }); await say('chill', 'normal', 'น้าไปเล่นน้ำ ไม่ได้ไปโรงพยาบาล'); await say('coin', 'happy', 'อ๋อ… เล่นน้ำก่อน แล้วค่อยไป', { o: { chill: 'shocked', money: 'shocked' }, snd: 'bonk' }); }
+    const hel = k !== 'a', rows = [[['hole', 1]], [['dog', 0]], [['heart', 2]], [['hole', 0], ['hole', 1]], [['dog', 1], ['heart', 0]], [['hole', 2], ['dog', 1]], [['heart', 1], ['hole', 0]], [['dog', 0], ['hole', 2]], [['hole', 1], ['heart', 2]]];
+    const g = await action(runner({
+      title: hel ? 'ใส่หมวกแล้ว ไปกัน!' : 'ซิ่งไปเล่นน้ำ!', how: 'แตะหรือลากซ้าย-ขวา ให้รถเปลี่ยนช่อง', key: kk(['hole', 'dog'], 'หลบ!') + kk(['heart'], 'เก็บความสุข'), tip: hel ? 'มีหมวกช่วยกันกระแทก' : 'ไม่มีหมวก ระวังให้ดี', ch: [['chill', 'happy', { phone: false, rightArm: 'down' }], ['chill', 'shocked'], ['money', 'happy'], ['money', 'shocked']], ob: ['hole', 'dog', 'heart', 'moto', 'helmet', 'melon'], rows: [...rows, [['melon', 0], ['melon', 1], ['melon', 2]]], gap: 1.5, side: '#9CCB86', floor: '#8b8f99', line: '#fff',
+      setup(g) { g.love = 0; },
+      hit(g, i, X, Y) { if (i.k === 'heart') { g.love++; snd('coin'); AC.pop('ฟินน~', X, Y - 90, '#FFB9C6', 60); return; } g.hits++; g.hurt = .8; AC.shake = .35; snd(hel ? 'bonk' : 'crash'); AC.burst(X, Y, 10, i.k === 'melon' ? ['#E2504A', '#4E9A4A'] : undefined); AC.pop(i.k === 'melon' ? 'รถแตงโม!!!' : i.k === 'dog' ? 'โฮ่ง!!' : hel ? 'โป๊ก! หมวกช่วยไว้' : 'โอ๊ยยย!', X, Y - 100, '#FFD27A', 62); },
+      item(g, x, i, X, Y, s, a) { AC.put(g.im[i.k], X, Y, s * (i.k === 'melon' ? 1.2 : 1), i.k === 'melon' ? g.t * 5 : 0, 1, 1, Math.max(0, a)); },
+      hero(g, x, X, Y, k) { const s = .56 * k, r = g.hurt > 0 ? wob(g.t, 36, .16) : wob(g.t, 6, .04), e = g.hurt > 0 ? '_shocked' : '_happy'; const ck = Object.keys(g.im).find(q => q === 'chill' + e); AC.who(g.im['money' + e], X + 40 * k, Y - 60 * k, s, r); if (hel) AC.put(g.im.helmet, X + 40 * k, Y - 60 * k - 366 * s, s * 1.25, r); AC.who(g.im[ck], X, Y + 40 * k, s, r); if (hel) AC.put(g.im.helmet, X, Y + 40 * k - 366 * s, s * 1.25, r); AC.put(g.im.moto, X, Y - 4 * k, 1.36 * k, r); }
+    }));
+    scene('road', { money: [.27, 'shocked'], chill: [.72, 'shocked'] }, { quiet: 1 }); mid(at('splat', xOf(.5), groundY() + 6, 1.5) + at('moto', xOf(.5), groundY() - 60, .95, 'transform-origin="0 0"').replace('scale(0.95)', 'scale(0.95) rotate(74)')); snd('crash'); sfx('โครม!', .5, .3, '#FF8E7A', { lines: 1, quake: 1 }); await wait(700);
+    if (hel) { topL(at('melon', xOf(.72), groundY() - 460, .8)); act('chill', 'jump'); await gain(-3, 4 + g.love); await say('chill', 'happy', 'แตงโมตาย… แต่ผมรอด! ขอบคุณนะหมวก', { o: { money: 'happy' } }); if (!S.items.helmet) S.items.helmet = 1; await fill('protect'); }
+    else { act('money', 'fall'); await gain(-9 - Math.min(3, g.hits) * 2, g.love - 6); await say('money', 'sweat', 'ไม่… เป็น… ไร… น่า… โอ๊ย', { act: 'fall' }); act('money', 'fall'); await say('chill', 'worried', 'ค่าหมอก็มา แถมต้องหยุดงานอีก… ผมขอโทษนะพี่'); }
+    await aum('พ.ร.บ. รถ ช่วยค่ารักษาเบื้องต้นตามที่จ่ายจริง ไม่เกิน 30,000 บาทต่อคน โดยไม่ต้องรอพิสูจน์ว่าใครผิดครับ ส่วนที่เกินจากนั้น ควรมีแผนของเราเองรองรับไว้', 'ที่มา: เงื่อนไขกรมธรรม์ประกันภัยคุ้มครองผู้ประสบภัยจากรถ');
+  },
+  async invest() {
+    scene('home', { money: [.27, 'normal'], chill: [.68, 'happy'] });
+    await say('chill', 'happy', 'มันนี่! กราฟกำลังพุ่ง! รีบซื้อตามผมเลย!', { act: 'jump' }); await say('money', 'think', 'แล้ว… มันคืออะไรอะ?'); await say('chill', 'normal', 'ไม่รู้ แต่เส้นมันสวย');
+    const k = await choose('มันนี่เอื้อมมือไปกดซื้อแล้ว!', 'ซื้อตามชิลเลย', 'ปิดคำยุ แล้วถามให้รู้เรื่อง', 'ให้เหรียญขอดูกราฟ', ['ไม่เป็นไรน่า~ ซื้อด้วย!', ic('phone')]);
+    if (k === 'a') { S.trend = 1; await gain(-8, 5); await say('chill', 'happy', 'ต้องอย่างนี้สิเพื่อน! เดี๋ยวก็รู้เรื่องเอง', { act: 'jump', o: { money: 'happy' } }); }
+    else if (k === 'b') { const g = await action(whack()); await gain(g.ok >= 7 ? 5 : -g.miss, g.ok >= 7 ? 4 : 1); await say('chill', 'sweat', 'คือ… มันขึ้น… เพราะว่า… มันขึ้น', { act: 'shake' }); await say('money', g.ok >= 7 ? 'happy' : 'sweat', g.ok >= 7 ? 'งั้นรอให้อธิบายได้ก่อนนะเพื่อน' : 'เกือบกดไปแล้ว นิ้วมันไปเอง!'); }
+    else { enter('coin', .47, 'normal', { from: -.4 }); await say('coin', 'think', 'ทำไมมันขึ้นล่ะ?', { o: { chill: 'normal' } }); await say('coin', 'think', 'ทำไมน้าไม่รู้ล่ะ?', { o: { chill: 'sweat' }, also: { chill: 'shake' } }); await say('coin', 'normal', 'ทำไมมันเขียนว่า "แบตเตอรี่" ล่ะ?', { o: { chill: 'shocked', money: 'shocked' }, snd: 'bonk', fx: 'กริบ…', also: { chill: 'fall' } }); await gain(4, 10); await secret('chill', 'กราฟที่อวดมาทั้งปี คือกราฟแบตเตอรี่มือถือ'); S.batt = 1; }
+    await aum('ก่อนลงทุน ลองอธิบายให้คนในบ้านฟังดูครับ ถ้ายังอธิบายไม่ได้ แปลว่ายังไม่ต้องรีบ', 'การลงทุนมีความเสี่ยง และผลลัพธ์ไม่แน่นอน ควรศึกษาข้อมูลก่อนตัดสินใจ');
+  },
+  async school() {
+    if (S.items.gym) S.items.gym = 2;
+    if (S.debt) {
+      scene('home', { money: [.28, 'normal'], planning: [.7, 'normal'] }); await back('เก้าอี้นวดที่จ่ายขั้นต่ำไว้ ม.ค. ยังผ่อนไม่หมด แล้วค่าเทอมก็มาพร้อมกัน');
+      await say('money', 'shocked', 'ก้อนอะไรกลิ้งมา! ดอกเบี้ย!? วิ่งงง!', { act: 'shake', o: { planning: 'shocked' }, fx: 'ครืนนน', snd: 'crash', quake: 1 });
+      const g = await action(snowRun()); await gain(-3 - Math.min(4, g.trip) * 2, g.trip < 2 ? 4 : -2);
+      await aum('จ่ายขั้นต่ำทำให้เดือนนี้เบาลง แต่ดอกเบี้ยยังเดินต่อครับ ถ้าไหว จ่ายเต็มจะไม่มีดอกเบี้ยเลย', 'สมมติ: ยอด 30,000 บาท ดอกเบี้ย 16% ต่อปี จ่ายขั้นต่ำ 8% (อย่างน้อย 500 บาท) ไม่รูดเพิ่ม จ่ายตรงทุกเดือน ใช้เวลาราว 37 เดือน ดอกเบี้ยราว 5,300 บาท');
+      scene('home', { money: [.2, 'worried'], grandma: [.5, 'normal'], grandpa: [.8, 'happy', { y: 40 }] }, { quiet: 1 });
+      const k = await choose('เก้าอี้นวดตัวนี้ เอาไงต่อดี?', 'จ่ายขั้นต่ำต่อไป', 'ขายเก้าอี้ มาปิดหนี้', 'ให้เหรียญถามเรื่องเก้าอี้');
+      if (k === 'a') { await gain(-4, 4); await say('grandpa', 'happy', 'ดีเลย ปู่ยังลุกไม่ขึ้นพอดี', { act: 'shake', snd: 'purr' }); }
+      else if (k === 'b') { S.debt = 0; S.items.chair = 0; S.sold = 1; await gain(-1, -3); await say('money', 'happy', 'ขายได้แล้ว! คนซื้อมายกไปเมื่อกี้เลย', { fx: 'ฟิ้ววว', snd: 'whoosh', o: { grandpa: 'shocked' } }); move('grandpa', 2.2); redraw(); await say('grandma', 'shocked', 'ปู่ยังนั่งอยู่บนนั้น!!!', { act: 'shake', snd: 'bonk', lines: 1, fx: 'ปู่!!!', o: { money: 'shocked' } }); await fill('debt'); }
+      else { enter('coin', .36, 'normal', { from: -.4 }); move('money', .12); await say('coin', 'think', 'ทำไมไม่ให้เก้าอี้ช่วยจ่ายค่าเทอมล่ะ?', { o: { money: 'think', grandma: 'shocked' }, snd: 'boing' }); S.debt = 0; S.items.stall = 1; redraw(); await secret('grandma', 'ย่าแอบเปิดร้านนวดในบ้านมาตั้งแต่ ก.พ. ลูกค้าประจำคือคนทั้งซอย'); await gain(9, 9); await say('grandma', 'happy', 'คิวต่อไปเชิญจ้า! ปู่ ลุก! ลูกค้ามา!', { act: 'jump', o: { grandpa: 'sweat' } }); await fill('debt'); }
+    } else {
+      scene('home', { planning: [.68, 'normal'], money: [.28, 'normal'] }); await say('planning', 'shocked', 'ค่าเทอม!!! ฉันลืมกันเงินค่าเทอม!', { act: 'jump', lines: 1, snd: 'bonk' }); await say('money', 'happy', 'เย้! รอบนี้ไม่ใช่ผม!', { act: 'jump' });
+      const k = await choose('ค่าเทอมต้องจ่ายสัปดาห์หน้า ทำไงดี?', 'ละลายบัตรออกมารูด', 'หั่นรายจ่ายอื่นก่อน', 'ให้เหรียญถามแม่');
+      if (k === 'a') { S.debt = 1; S.items.icecard = 0; redraw(); await gain(2, 2); delete S.sl.debt; drawHud(); await say('money', 'happy', 'ไดร์เป่าผมมา! ละลายแล้ว… ได้กลิ่นปลาทูด้วย', { fx: 'ฟู่~', snd: 'whoosh', o: { planning: 'sweat' } }); await nar('ช่อง "หนี้ไม่ค้าง" หลุดออกจากสมุดแล้ว'); }
+      else { if (k === 'c') { enter('coin', .48, 'normal', { from: -.4 }); await say('coin', 'think', 'ทำไมต้องตกใจล่ะ? มันก็มาทุกปีนะ', { o: { planning: 'shocked', money: 'shocked' }, snd: 'bonk', fx: 'จริงด้วย!!!', lines: 1, at: [.5, .25] }); gain(0, 6); await say('planning', 'happy', '…งั้นมาหั่นรายจ่าย ตั้งซองไว้ทุกเดือนเลย!', { act: 'jump' }); } const g = await action(slicer()); const ok = g.cut >= 6; await gain(ok ? 6 : 2, g.oops ? -3 : 2); await say('planning', ok ? 'happy' : 'normal', g.oops ? 'หั่นได้เยอะ… แต่ไข่เจียวเย็นนี้มีเปลือกนะ' : 'ครบพอดี! ปีหน้าตั้งซองไว้ตั้งแต่ต้นปีเลย'); await fill('reserve'); }
+      await aum('โชคดีที่ไม่ได้รูดเก้าอี้ตัวนั้นครับ จ่ายแค่ขั้นต่ำ มักใช้เวลานานกว่าที่คิดไว้มาก', 'สมมติ: ยอด 30,000 บาท ดอกเบี้ย 16% ต่อปี จ่ายขั้นต่ำ 8% (อย่างน้อย 500 บาท) ไม่รูดเพิ่ม จ่ายตรงทุกเดือน ใช้เวลาราว 37 เดือน ดอกเบี้ยราว 5,300 บาท ถ้าจ่ายเต็ม ดอกเบี้ย 0 บาท');
+    }
+  },
+  async elder() {
+    if (S.trend) await trend();
+    scene('home', { grandpa: [.25, 'normal'], grandma: [.53, 'normal'], money: [.8, 'normal'] });
+    await say('grandpa', 'happy', S.sold ? 'พ่อกลับมาแล้ว! และจะไปสมัครเป็น รปภ.' : 'พ่อจะไปสมัครเป็น รปภ.!', { act: 'jump' }); await say('grandma', 'normal', 'คนอะไร หลับตั้งแต่สองทุ่ม จะไปเฝ้าอะไรเขา'); await say('money', 'worried', 'พ่อ… เงินเกษียณไม่พอใช้เหรอ?', { o: { grandpa: 'sweat' } });
+    const k = await choose('ปู่ไม่ตอบ แต่หลบตา', 'ให้ปู่ลองดู!', 'กางรายรับรายจ่ายคุยกัน', 'ให้เหรียญถามปู่');
+    if (k === 'a') {
+      const g = await action(chase({ title: 'ปู่ รปภ. เข้ากะ!', how: 'มีตัวอะไรบุกมา! แตะให้โดน 4 ครั้ง', tip: 'แตะจับผู้บุกรุก!', need: 4, sp: 350, snd: 'meow', col: ['#fff', '#8a8a96'], words: ['หยุดนะ!', 'เมี้ยว!', 'อย่าหนี!', 'จับได้แล้ว!'], ch: [['grandpa', 'happy']], ob: ['cat', 'guard'], bg(g, x) { fillR(x, '#2b3560', 0, 0, V.W, V.H); fillR(x, '#4a5578', 0, V.H * .8, V.W, V.H); x.fillStyle = '#FBE08A'; x.beginPath(); x.arc(V.W / 2 + 270, V.H * .13, 52, 0, 7); x.fill(); const s = Math.min(.55, V.H * .32 / 480), q = V.W / 2 - 300 + (g.x - V.W / 2 + 300) * .35; AC.who(g.im.grandpa_happy, q, V.H * .97, s, wob(g.t, 9, .06)); AC.put(g.im.guard, q, V.H * .97 - 345 * s, s * 1.25, wob(g.t, 9, .06)); }, body(g, x, X, Y, a, b) { AC.put(g.im.cat, X, Y, 1, 0, a, b); } }));
+      S.items.cat = 1; scene('home', { grandpa: [.25, 'happy'], grandma: [.75, 'shocked'] }); await gain(3, 11); await say('grandpa', 'happy', 'จับขโมยไม่ได้ แต่ได้แมวมาตัวนึง!', { act: 'jump', snd: 'meow' });
+    } else if (k === 'b') { enter('planning', .8, 'happy', { from: 1.4 }); move('money', .02); leave('money'); await gain(4, 1); await say('planning', 'happy', 'เงินเข้าเท่านี้ ออกเท่านี้… เห็นตัวเลขแล้วค่อยคิดกันค่ะ'); await say('grandma', 'happy', 'รายจ่ายก้อนใหญ่สุดคือ… ขนมเหรียญ!', { o: { grandpa: 'happy' } }); await fill('elder'); }
+    else { enter('coin', .4, 'normal', { from: -.4 }); await say('coin', 'think', 'ทำไมปู่ไม่บอกพวกเราล่ะ?'); await say('grandpa', 'worried', 'ปู่… กลัวเป็นภาระ', { o: { money: 'worried', grandma: 'worried' } }); await say('coin', 'happy', 'ปู่ไม่ใช่ภาระ ปู่คือปู่!', { act: 'jump', o: { grandpa: 'shocked' } }); mid(at('tin', xOf(.25), groundY() - 40, 1.1)); await say('grandpa', 'happy', 'งั้น… ลองเปิดกล่องคุกกี้ใบนั้นซิ', { snd: 'pop' }); await say('money', 'normal', 'กล่องนี้มีแต่เข็มกับด้ายไม่ใช่เหรอ?'); await action(mash({ title: 'แงะกล่องคุกกี้!', how: 'ฝาแน่นมาก แตะรัวๆ ที่ไหนก็ได้', tip: 'แตะรัวๆ!', need: 13, words: ['แงะ!', 'แน่นจัง!', 'อีกที!', 'ฮึบ!'], win: 'เปิดแล้ว!', ch: [['coin', 'happy'], ['grandpa', 'happy']], ob: ['bag'], paint(g, x) { fillR(x, '#F6E9CF', 0, 0, V.W, V.H); fillR(x, '#D9B98A', 0, V.H * .8, V.W, V.H); const s = Math.min(1, V.H / 850), q = V.W / 2, y = V.H * .7, z = g.p >= 1 ? g.e : 0; AC.who(g.im.coin_happy, q - 270 * s, V.H * .93, .55 * s, wob(g.t, 9, .05) + g.k * .1); AC.who(g.im.grandpa_happy, q + 280 * s, V.H * .93, .62 * s, wob(g.t, 7, .04)); x.save(); x.translate(q, y); x.scale(2 * s, 2 * s); x.rotate(wob(g.t, 40, g.k * .06)); x.strokeStyle = OL; x.lineWidth = 5; x.fillStyle = '#3B74C4'; x.beginPath(); x.moveTo(-78, -10); x.lineTo(-78, 44); x.ellipse(0, 44, 78, 24, 0, Math.PI, 0, true); x.lineTo(78, -10); x.closePath(); x.fill(); x.stroke(); if (z) { x.fillStyle = '#22407a'; x.beginPath(); x.ellipse(0, -10, 78, 24, 0, 0, 7); x.fill(); x.stroke(); AC.put(g.im.bag, 0, -20 - Math.min(1, z * 2) * 50, .8); } AC.txt('คุกกี้', 0, 30, 34, '#fff', null); x.save(); x.translate(0, -12 - g.p * 14 - z * 330); x.rotate(z * 5 + g.k * .08); x.fillStyle = '#5B8DD6'; x.beginPath(); x.ellipse(0, 0, 82, 25, 0, 0, 7); x.fill(); x.stroke(); x.restore(); x.restore(); } }));
+      scene('home', { grandpa: [.25, 'happy'], grandma: [.53, 'shocked'], money: [.8, 'shocked'], coin: [.4, 'happy'] }, { quiet: 1 }); await secret('grandpa', 'ใต้ชั้นเข็มกับด้าย มีเงินที่ปู่เก็บทีละนิดมาตลอดชีวิต'); await gain(11, 12); await fill('elder'); }
+  },
+  async note() {
+    if (S.trend) await trend();
+    S.night = 1; scene('home', { planning: [.68, 'worried'], coin: [.3, 'happy'] });
+    await say('planning', 'worried', 'บาทเดียว… อีกบาทเดียวหายไปไหน…', { act: 'shake' }); await say('coin', 'happy', 'แม่! วันนี้ผมแสดงเป็นต้นไม้นะ!', { act: 'jump' }); if (S.items.robot) await say('robot', 0, 'ปิ๊บๆ! ข้าคือตำรวจอวกาศ!', { also: { planning: 'jump' }, o: { planning: 'shocked' } });
+    const k = await choose('งานแสดงใกล้เริ่มแล้ว แต่บัญชียังไม่ลงตัว', 'ตบสมุดปิด ไปดูลูก!', 'หาบาทนั้นให้เจอก่อน', 'ให้เหรียญถามแม่'); S.night = 0;
+    if (k === 'a') {
+      await action(chase({ title: 'สมุดไม่ยอมให้ปิด!', how: 'สมุดกางหนีไปทั่ว แตะตบปิดให้ได้ 5 ครั้ง', tip: 'ตบสมุดปิด!', need: 5, sp: 360, snd: 'slap', col: ['#fff', '#F3E6C8'], words: ['แปะ!', 'เพียะ!', 'ปิดสิ!', 'อีกที!', 'ปิดแล้ว!'], ob: ['note'], bg(g, x) { fillR(x, '#C9BCE0', 0, 0, V.W, V.H); fillR(x, '#B98350', 0, V.H * .74, V.W, V.H); x.strokeStyle = OL; x.lineWidth = 7; x.beginPath(); x.moveTo(0, V.H * .74); x.lineTo(V.W, V.H * .74); x.stroke(); }, body(g, x, X, Y, a, b) { const w = g.n >= 5 ? 0 : .35 + Math.abs(Math.sin(g.t * 9)) * .65; if (w) AC.put(g.im.note, X - 62 * a * w, Y, 1, 0, -a * w, b); AC.put(g.im.note, X + 62 * a * w, Y, 1, 0, g.n >= 5 ? a : a * w, b); } }));
+      showTime(); await gain(-1, 16); await say('coin', 'normal', '…', { fx: 'นิ่งสนิท', at: [.5, .2] }); await say('planning', 'happy', 'ลูกฉันเป็นต้นไม้ที่นิ่งที่สุดในโลกเลย!', { act: 'jump', snd: 'tada' }); await fill('dream');
+    } else if (k === 'b') { await wait(200); scene('home', { planning: [.68, 'happy'], coin: [.22, 'worried'], money: [.45, 'normal'] }); await gain(3, -13); await say('planning', 'happy', 'เจอแล้ว! พ่อนั่งทับอยู่!', { snd: 'coin', act: 'jump' }); await say('coin', 'worried', 'งานเลิกแล้วครับแม่… ไม่เป็นไรครับ', { o: { planning: 'shocked', money: 'worried' }, snd: 'sad' }); }
+    else { await say('coin', 'think', 'แม่จดทุกอย่างเลย… ทำไมไม่มีเรื่องผมล่ะ?', { o: { planning: 'shocked' }, snd: 'sad' }); await say('planning', 'worried', '…'); await gain(0, 15); await say('planning', 'happy', 'มา… เขียนเรื่องลูกลงหน้านี้ด้วยกันนะ'); if (!S.sl.coin) await fill('coin'); await fill('dream'); showTime(); await say('coin', 'happy', 'แม่มาแล้ว!!! อุ๊ย… ต้นไม้ต้องนิ่ง', { act: 'jump' }); }
+  },
+  async knee() {
+    if (S.items.gym) { S.items.gym = 1; }
+    scene('home', { grandpa: [.3, S.sea ? 'happy' : 'worried'], grandma: [.7, 'normal'] });
+    if (S.sea) { if (S.items.gym) { await back('เครื่องออกกำลังกายที่กลายเป็นราวตากผ้า มีคนใช้จริงแล้ว!'); await say('grandpa', 'happy', 'ปู่ปั่นทุกวัน! ปีหน้าจะไปทะเลอีก!', { act: 'jump' }); await gain(1, 8); } else { await back('รูปทะเลใบนั้น ทำให้ปู่ลุกมาบริหารเข่าทุกเช้า'); await say('grandpa', 'shocked', 'ปีหน้าไปอีก! ฮึบ!', { act: 'jump', fx: 'กร๊อบ!', at: [.3, .65], snd: 'bonk' }); await gain(0, 5); } }
+    else { await back('ที่บอกว่า "ไว้ปีหน้า" ตอน ก.พ. … เข่าปู่ไม่ได้รอ'); await say('grandpa', 'worried', 'ปีนี้เดินไกลไม่ไหวแล้วลูก… ดูในปฏิทินก็สวยดี', { o: { grandma: 'worried' }, snd: 'sad' }); await gain(0, -7); }
+  },
+  async scam() {
+    scene('home', { grandma: [.3, 'normal'], coin: [.72, 'normal'] }, { quiet: 1 }); snd('ring'); sfx('กริ๊งงง!', .3, .3, '#F5C842');
+    await say('thief', 0, 'นี่ตำรวจ! บัญชียายผิดกฎหมาย! โอนเงินมาตรวจสอบเดี๋ยวนี้!', { snd: 'ring', o: { grandma: 'shocked' } }); await say('grandma', 'worried', 'ตายแล้ว! …แล้วหนูกินข้าวหรือยังลูก?');
+    const k = await choose('ย่าใจดี คุยกับทุกคนเหมือนหลาน', 'ปล่อยให้ย่าคุยไป', 'เข้าไปขวาง แล้ววางสาย', 'ให้เหรียญคุยกับปลายสาย');
+    if (k === 'c') { await say('coin', 'think', 'ลุงครับ ทำไมตำรวจต้องโทรมาขอเงินล่ะ?', { snd: 'boing' }); await say('thief', 0, 'เอ่อ… คือ… แบบว่า…'); await say('coin', 'normal', 'แล้วแม่ลุงรู้ไหมครับ?', { snd: 'bonk' }); await say('thief', 0, '…แม่ครับ ผมขอโทษ ฮืออออ', { fx: 'ตู๊ด… ตู๊ด…', o: { grandma: 'happy' } }); await gain(1, 12); await fill('elder'); }
+    else if (k === 'b') {
+      const g = await action(blocker()); scene('home', { grandma: [.3, 'normal'], planning: [.7, 'happy'] }, { quiet: 1 });
+      if (g.leak < 5) { await gain(2, 5); await say('planning', 'happy', g.leak ? 'หลุดไปนิดเดียว เปลี่ยนรหัสแล้ว วางสายค่ะ!' : 'ไม่หลุดสักตัว! วางสายค่ะ!', { act: 'jump', fx: 'ตู๊ด… ตู๊ด…' }); await say('grandma', 'worried', 'ยังไม่ได้ถามเลยว่าเขาอยู่บ้านไหน'); await fill('elder'); } else { await gain(-12, -5); await say('planning', 'shocked', 'รหัสหลุดเกือบหมด! รีบโทรแจ้งก่อน!', { act: 'shake', snd: 'sad' }); }
+    } else if (S.items.robot) { await back('หุ่นยนต์ที่คว้ามาจากห้าง ตื่นขึ้นมากลางดึก'); await say('robot', 0, 'หยุดนะ! ยกมือขึ้น! ข้าคือตำรวจอวกาศ!!!', { also: { grandma: 'jump' }, snd: 'crash', lines: 1 }); await say('thief', 0, 'ต… ตำรวจตัวจริงเหรอ!? ขอโทษครับบบ', { fx: 'ตู๊ด… ตู๊ด…', o: { grandma: 'happy', coin: 'happy' } }); await gain(1, 10); await fill('elder'); }
+    else if (S.items.cat) { await back('แมวที่ปู่จับมาได้ เดินมานั่งทับโทรศัพท์พอดี'); await say('thief', 0, 'ฮัลโหล? …ใครกรนใส่หูผมเนี่ย? แค่นี้นะ!', { snd: 'purr', fx: 'ครอกฟี้~', o: { grandma: 'happy', coin: 'happy' } }); await gain(1, 9); await fill('elder'); }
+    else if (S.items.stall) { await back('ร้านนวดของย่า ได้ลูกค้าทางโทรศัพท์'); await say('grandma', 'happy', 'เครียดเหรอลูก มานวดไหม ย่าว่างบ่ายสอง', { act: 'jump' }); await say('thief', 0, 'ผ…ผมโทรผิดครับ! สวัสดีครับ!', { fx: 'ตู๊ด… ตู๊ด…', o: { coin: 'happy' } }); await gain(2, 8); await fill('elder'); }
+    else {
+      await say('grandma', 'happy', 'รหัสเหรอลูก? ได้สิ ย่าจดไว้… ตัวแรก…', { o: { coin: 'shocked' }, snd: 'bonk' }); const g = await action(blocker(2)); scene('home', { grandma: [.3, 'normal'], planning: [.7, 'sweat'], coin: [.5, 'normal'] }, { quiet: 1 });
+      if (g.leak < 5) { await gain(-3, 2); await say('planning', 'sweat', 'หวุดหวิด! แฮ่ก… วางสายเดี๋ยวนี้เลยค่ะแม่', { act: 'shake', fx: 'ตู๊ด… ตู๊ด…' }); await fill('elder'); } else { await gain(-16, -8); await say('grandma', 'worried', 'ย่าโอนไปแล้ว… เขาบอกว่าเดี๋ยวคืน', { snd: 'sad', o: { coin: 'worried', planning: 'shocked' } }); }
+    }
+    await aum('เจอสายแบบนี้ วางได้ทันทีครับ ไม่ต้องเกรงใจ ถ้าเผลอโอนไปแล้ว รีบโทร 1441 ศูนย์ AOC เพราะทุกนาทีมีความหมาย', 'ที่มา: กรมประชาสัมพันธ์ และกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม');
+  },
+  async bonus() {
+    scene('home', { planning: [.76, 'normal'], money: [.24, 'happy'], coin: [.5, 'normal'] });
+    await say('planning', 'shocked', 'โบนัสออก! เก็บให้หมด! ห้ามใช้แม้แต่บาทเดียว!', { act: 'jump' }); await say('money', 'happy', 'ใช้ให้หมดสิ! ปีใหม่ทั้งที!', { act: 'jump' }); await say('coin', 'happy', 'แบ่งกันก็ได้นี่ครับ เดี๋ยวผมรับให้!');
+    const g = await action(catcher()); let n = clamp(g.n, 4, 9); scene('home', { planning: [.76, 'happy'], money: [.24, 'happy'], coin: [.5, 'happy'] }, { quiet: 1 });
+    if (S.debt) { n = Math.max(3, n - 2); await back('หนี้บัตรที่ยังไม่ปิด กลิ้งมาเอาโบนัสไป 2 ถุง'); act('money', 'squash'); await say('money', 'sweat', 'แบน… แต่ยังไหว', { act: 'squash', snd: 'crash', quake: 1, fx: 'แผละ!' }); }
+    if (S.sl.coin && S.j >= 45) { n++; await secret('coin', 'เหรียญเก็บเงินค่าขนมไว้ทั้งปี "ให้แม่ไม่ต้องทำงานดึก"'); await say('planning', 'worried', 'ลูกกก…', { o: { money: 'worried' } }); }
+    const al = await allot(n); if (al.debt >= 2) { S.debt = 0; await fill('debt'); } if (al.reserve >= 2) await fill('reserve'); if (al.protect >= 2) await fill('protect'); await gain(al.reserve * 4 + al.protect * 2, al.joy * 5);
+    if (al.joy >= 2) { await say('coin', 'happy', 'ซื้อรองเท้าให้พ่อไหม? คู่นี้ขาดมาสามปีแล้ว', { o: { money: 'shocked', planning: 'normal' } }); await secret('money', 'ซื้อของให้ทุกคนในบ้านมาทั้งปี แต่ไม่เคยซื้อให้ตัวเองเลย'); if (!S.sl.dream) await fill('dream'); }
+  }
+};
+function showTime() { scene('show', { coin: [.5, 'normal', { y: 40 }], planning: [.16, 'happy'], money: [.86, 'happy'] }); const G = groundY(); $('#top').innerHTML = at('leaf', xOf(.5), G - 330, 1.25); redraw(); }
+async function trend() { scene('home', { money: [.27, 'normal'], chill: [.7, 'worried'] }); S.trend = 0; await back('ที่ซื้อตามชิลไว้เมื่อ เม.ย. … กราฟเปลี่ยนใจแล้ว'); await say('chill', 'worried', 'เส้นมันสวยเหมือนเดิมนะ แค่… หันลง', { o: { money: 'shocked' }, snd: 'down' }); await gain(-7, -4); }
+
+/* ถ่ายรูปครอบครัว: หน้าใครหลุดก็ติดฝาบ้านแบบนั้น */
+async function photo() {
+  const o = ['grandpa', 'planning', 'coin', 'money', 'grandma']; scene(S.sea ? 'sea' : 'home', {}); const cast = {}; o.forEach((k, i) => cast[k] = [.12 + i * .19, 'normal', { s: V.W < 900 ? .72 : .8 }]); scene(S.sea ? 'sea' : 'home', cast); if (!S.sea) mid(`<g transform="translate(${V.W / 2 - 170} ${Math.max(20, V.H * .1)})">${seaBits(0, 0, 340, 190)}<rect width="340" height="190" fill="none" ${W5}/></g>`);
+  let live = true; const t = setInterval(() => { if (live && over.hidden) { const k = pick(o); face$(k, pick(SEA_EX)); act(k, pick(['talk', 'jump', 'talk'])); } }, 430 * (window.SPEED || 1));
+  panel.innerHTML = `<div class="ask">${S.sea ? 'ทะเล! ถ่ายรูปครอบครัวกัน' : 'ไปไม่ได้ ก็ถ่ายกับปฏิทินทะเลแทน'}<br>ทุกคนทำหน้าไม่หยุด กดตอนที่ชอบได้เลย</div>`; await btns('ถ่ายเลย!'); live = false; clearInterval(t); snd('shut'); const f = document.createElement('div'); f.className = 'flash'; fxl.append(f); S.photo = o.map(k => actors[k].e); await wait(450);
+  popup(`<svg viewBox="-6 -6 532 342">${photoSVG(S.photo, S.sea)}</svg><p>${S.photo.every(e => e === 'happy') ? 'ยิ้มพร้อมกันทั้งบ้าน! ปาฏิหาริย์!' : 'หน้าใครหลุดไม่ว่ากัน ติดฝาบ้านเลย!'}</p><button class="big">ติดฝาบ้าน</button>`, 'ph'); snd('tada'); await press('.big'); unpop();
+}
+/* แบ่งโบนัส */
+async function allot(n) {
+  const J = [...(S.debt ? [['debt', 'ปิดหนี้บัตร', 'card']] : []), ['reserve', 'เงินสำรองฉุกเฉิน', 'bag'], ['protect', 'ความคุ้มครอง', 'shield'], ['joy', 'ความสุขของบ้าน', 'heart']], v = { debt: 0, reserve: 0, protect: 0, joy: 0 }; let left = n;
+  return new Promise(ok => {
+    const dr = () => {
+      over.hidden = false; over.innerHTML = `<div class="nb jar"><h2>แบ่งโบนัส <span>เหลือ ${left} ถุง</span></h2><p class="em">แตะเพื่อใส่ถุงเงิน ครบ 2 ถุงถึงจะพอ</p><div class="js">${J.map(([k, t, i]) => `<button data-k="${k}"><span class="jc">${ic(i)}</span><span class="tx"><b>${t}</b><small>${k === 'joy' ? 'ได้ทำอะไรดีๆ ด้วยกัน' : S.sl[k] ? 'มีในสมุดแล้ว เพิ่มอีกก็ได้' : 'ยังว่างในสมุด'}</small></span><span class="dt">${[0, 1].map(q => `<i class="${v[k] > q ? 'y' : ''}"></i>`).join('')}${v[k] > 2 ? '<em>+' + (v[k] - 2) + '</em>' : ''}</span></button>`).join('')}</div><div class="mn2"><button class="big s" id="rs">แบ่งใหม่</button><button class="big" id="gk" ${left ? 'disabled' : ''}>ตกลง</button></div></div>`;
+      $$('[data-k]', over).forEach(b => b.onclick = () => { if (!left) { snd('down'); return; } left--; v[b.dataset.k]++; snd('coin'); dr(); }); $('#rs').onclick = () => { left = n; for (const k in v) v[k] = 0; snd('pop'); dr(); }; $('#gk').onclick = () => { if (left) return; snd('tada'); unpop(); ok(v); };
+    }; dr(); if (n) $('.nb', over).style.animation = '';
+  });
+}
+
+/* ---------- ตอนจบ ---------- */
+const END = {
+  full: ['บ้านสมุดเต็มเล่ม', 'หน้าที่เคยว่าง ไม่มีที่ให้เขียนแล้ว คงต้องซื้อสมุดเล่มใหม่', 'เติมสมุดให้ครบทั้ง 6 ช่อง', 'note'],
+  stall: ['บ้านเถ้าแก่เนี้ยย่า', 'ทั้งบ้านเป็นลูกน้องย่า และปู่คือพนักงานทดสอบเก้าอี้', 'ให้เก้าอี้นวดหาเงินเลี้ยงบ้าน', 'chair'],
+  open: ['บ้านไม่มีความลับ', 'รู้ไส้รู้พุงกันหมดแล้ว แต่กลับรักกันกว่าเดิม', 'ทำให้ความลับหลุดอย่างน้อย 4 คน', 'tin'],
+  why: ['บ้านสายทำไมล่ะ', 'ผู้ใหญ่ตอบไม่ได้สักข้อ เหรียญเลยได้เป็นหัวหน้าบ้าน', 'ใช้แต่คำถามของเหรียญ ไม่ห้ามใครเลย', 'piggy'],
+  mid: ['บ้านสายสมดุล', 'ใช้บ้าง เก็บบ้าง ทะเลาะกันบ้าง แล้วกินข้าวด้วยกันทุกเย็น', 'รักษาทั้งเงินและความสุข', 'heart'],
+  pay: ['บ้านสายเปย์', 'ความสุขล้นบ้าน ส่วนเงิน… อยู่ในรูปของเก้าอี้ หมี และความทรงจำ', 'เลือกความสุขไว้ก่อน', 'gym'],
+  worry: ['บ้านสายกังวล', 'บัญชีเป๊ะทุกบาท แต่เงียบจนได้ยินเสียงตู้เย็น', 'เก็บเงินไว้ก่อนทุกอย่าง', 'bag'],
+  edge: ['บ้านสายลุ้นสิ้นเดือน', 'ลุ้นยิ่งกว่าซีรีส์ แต่ยังกอดกันแน่น ปีหน้าเอาใหม่นะ', 'ปีที่อะไรๆ ก็ประดังเข้ามา', 'egg']
+};
+function verdict() { const n = Object.keys(S.sl).length, d = S.m - S.j; if (n === 6) return 'full'; if (S.items.stall) return 'stall'; if (Object.keys(S.sec).length >= 4) return 'open'; if (S.ch.c >= 2 && !S.ch.b) return 'why'; if (S.m < 40 && S.j < 68) return 'edge'; if (S.m > 54 && d > -9) return 'worry'; if (d < -42) return 'pay'; return 'mid'; }
+const LINKS = [['เพจ Facebook', 'https://www.facebook.com/profile.php?id=61562043214273'], ['TikTok @aumvasu', 'https://www.tiktok.com/@aumvasu'], ['YouTube', 'https://youtube.com/@vasuudomsub']];
+async function ending() {
+  S.month = 'สิ้นปี'; drawHud(); S.night = 1; scene('home', { grandpa: [.1, 'happy', { s: .72 }], planning: [.3, 'happy', { s: .72 }], coin: [.5, 'happy', { s: .72 }], money: [.7, 'happy', { s: .72 }], grandma: [.9, 'happy', { s: .72 }] }); const n = Object.keys(S.sl).length;
+  await say('planning', 'happy', n > 3 ? 'ดูสิ… หน้านี้ไม่ว่างแล้วนะ' : 'ยังมีช่องว่างอยู่… แต่ปีนี้เราเริ่มเขียนแล้ว'); await say('money', 'happy', 'ไม่เป็นไรน่า~ ปีหน้ามาเติมกันต่อ', { act: 'jump' });
+  const k = verdict(), first = !store.d.ends.includes(k); if (first) store.d.ends.push(k); store.d.run = null; store.save();
+  await aum(n > 3 ? 'ทุกบ้านเริ่มจากหน้าว่างเหมือนกันครับ บ้านนี้เริ่มเขียนแล้ว บ้านคุณล่ะ?' : 'หน้าว่างไม่ใช่เรื่องน่าอาย ทุกบ้านเริ่มจากตรงนี้ครับ เขียนทีละช่องก็พอ', '<b>วางแผนครบ จบที่วสุ</b>', 'ดูว่าบ้านคุณสายไหน', 2);
+  await result(k, first);
+}
+async function result(k, first) {
+  const e = END[k]; snd('tada'); popup(`<small class="em">บ้านคุณสายไหน?</small><h2>${e[0]}</h2><canvas id="cd" width="1080" height="1350" aria-label="การ์ดผล ${e[0]}"></canvas><p>${e[1]}</p><p class="em">${first ? 'ได้แบบใหม่! ' : ''}เจอแล้ว ${store.d.ends.length}/8 แบบ · ความลับ ${store.d.sec.length}/6 คน</p><div class="mn2"><button class="big" id="sh">แชร์บ้านนี้</button><button class="big s" id="ag">เล่นอีกรอบ</button></div><div class="fo"><b>ติดตามบ้านมันนี่</b><span>ตอนใหม่ทุกวันพุธ 21:00 และเสาร์ 12:00</span>${LINKS.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div><button class="tl" id="al">ดูบ้านทั้ง 8 แบบ</button>`, 'nb res');
+  const sb = $('#sh'); sb.disabled = true; let blob; const cd = $('#cd'); card(cd, k).then(() => cd.toBlob(b => { blob = b; sb.disabled = false; }, 'image/png')).catch(() => { sb.disabled = false; });
+  sb.onclick = async () => { const url = location.href.split(/[?#]/)[0], text = `ผมได้ "${e[0]}" แล้วบ้านคุณสายไหน?`.replace('ผมได้', 'บ้านฉันคือ'); const f = blob && new File([blob], 'baan-money.png', { type: 'image/png' }); try { if (f && navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], text: text + ' ' + url }); return; } if (navigator.share) { await navigator.share({ text, url }); return; } } catch (x) { if (x.name === 'AbortError') return; } if (blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'baan-money.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); } try { await navigator.clipboard.writeText(text + ' ' + url); sb.textContent = 'บันทึกรูป และคัดลอกลิงก์แล้ว'; } catch { sb.textContent = 'บันทึกรูปแล้ว'; } };
+  $('#al').onclick = async () => { await album(); result(k, false); };
+  await new Promise(ok => { $('#ag').onclick = () => { snd('pop'); unpop(); ok(); }; });
+}
+async function card(cv, k) {
+  await Promise.all(['700 60px Kanit', '600 40px Mali', '500 34px Kanit'].map(f => document.fonts.load(f, 'บ้านมันนี่ 1'))).catch(() => { }); const x = cv.getContext('2d'), e = END[k], im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="617" viewBox="-6 -6 532 342">${photoSVG(S.photo || Array(5).fill('happy'), S.sea)}</svg>`); });
+  x.fillStyle = '#ECE1CC'; x.fillRect(0, 0, 1080, 1350); x.fillStyle = 'rgba(22,22,28,.08)'; for (let a = 15; a < 1080; a += 30) for (let b = 15; b < 1350; b += 30) x.fillRect(a, b, 4, 4);
+  const t = (s, y, f, c = OL, X = 540) => { x.font = f; x.fillStyle = c; x.textAlign = 'center'; x.fillText(s, X, y, 980); }; t('บ้านคุณสายไหน?', 92, '500 44px Kanit,sans-serif', '#6a5a3c'); x.font = '700 104px Kanit,sans-serif'; t(e[0], 210, `700 ${Math.min(104, 104 * 960 / x.measureText(e[0]).width)}px Kanit,sans-serif`, '#C8552D');
+  x.save(); x.translate(540, 575); x.rotate(-.025); x.drawImage(im, -480, -308, 960, 617); x.restore();
+  const sg = window.Intl?.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(e[1])].map(q => q.segment) : e[1].split(/(?= )/), ln = ['']; x.font = '600 42px Mali,sans-serif'; for (const w of sg) { if (x.measureText(ln.at(-1) + w).width > 920) ln.push(w.trimStart()); else ln[ln.length - 1] += w; } ln.forEach((q, i) => t(q, 975 + i * 62, '600 42px Mali,sans-serif'));
+  const it = Object.keys(SLOT); it.forEach((q, i) => { const X = 540 + (i - 2.5) * 116; x.fillStyle = S.sl[q] ? '#8BD48B' : '#FFFDF5'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.rect(X - 44, 1105, 88, 88); x.fill(); x.stroke(); if (S.sl[q]) { x.lineWidth = 11; x.beginPath(); x.moveTo(X - 22, 1150); x.lineTo(X - 5, 1168); x.lineTo(X + 24, 1130); x.stroke(); } }); t(`แผนอนาคต เติมแล้ว ${Object.keys(S.sl).length}/6 ช่อง`, 1248, '500 38px Kanit,sans-serif'); t('เกมบ้านมันนี่: เดี๋ยวก่อนนะ!', 1310, '700 40px Kanit,sans-serif', '#7d5bb5');
+}
+async function album() { popup(`<h2>บ้านทั้ง 8 แบบ</h2><div class="alb">${Object.entries(END).map(([k, e]) => { const y = store.d.ends.includes(k); return `<div class="${y ? 'y' : ''}">${ic(e[3])}<span><b>${y ? e[0] : '???'}</b><small>${y ? e[1] : 'ใบ้: ' + e[2]}</small></span></div>`; }).join('')}</div><p class="em">ความลับที่เจอ: ${store.d.sec.length ? store.d.sec.map(k => WC[k][0]).join(', ') : 'ยังไม่มี'} (${store.d.sec.length}/6)</p><button class="big">ปิด</button>`, 'nb res'); await press('.big'); unpop(); }
+
+/* ---------- หน้าแรกและลำดับเกม ---------- */
+async function lowCheck() { if (S.m < 16 && !S.lowM) { S.lowM = 1; scene('home', { grandpa: [.14, 'normal', { s: .72 }], planning: [.36, 'worried', { s: .72 }], money: [.62, 'sweat', { s: .72 }], coin: [.86, 'happy', { s: .72 }] }); await say('money', 'sweat', 'เย็นนี้มีบะหมี่ 1 ห่อ แบ่ง 5 คน ใครเอาเส้น ใครเอาซอง?'); await say('coin', 'happy', 'ผมเอาซอง!', { act: 'jump' }); gain(6, 0); } if (S.j < 18 && !S.lowJ) { S.lowJ = 1; scene('home', { planning: [.25, 'normal'], money: [.75, 'normal'] }); await nar('บ้านเงียบ… เงียบจนได้ยินเสียงตู้เย็น'); await say('money', 'happy', '…เล่นซ่อนแอบกันไหม?', { act: 'jump' }); gain(0, 8); } }
+async function play() {
+  drawHud(); Mus.on = true; if (S.step === 0) await EV.intro();
+  while (S.step < S.plan.length) { const k = S.plan[S.step]; store.d.run = JSON.stringify(S); store.save(); S.month = TITLES[k]; drawHud(); await EV[k](); await lowCheck(); S.step++; S.night = 0; }
+  await ending();
+}
+function home() {
+  S = null; hud.innerHTML = `<b class="ti">บ้านมันนี่<span>เดี๋ยวก่อนนะ!</span></b><button class="ib" id="sd" aria-label="เปิดปิดเสียง">${ic(mute ? 'mute' : 'spk')}</button>`; $('#sd').onclick = e => { setMute(); e.currentTarget.innerHTML = ic(mute ? 'mute' : 'spk'); };
+  scene('home', { grandpa: [.1, 'normal', { s: .74 }], planning: [.31, 'shocked', { s: .74 }], coin: [.5, 'think', { s: .74 }], money: [.69, 'happy', { s: .74 }], grandma: [.9, 'happy', { s: .74 }] }, { quiet: 1 });
+  let run = null; try { run = store.d.run && JSON.parse(store.d.run); if (run?.v !== 1) run = null; } catch { }
+  panel.innerHTML = `<div class="ask">อ่านเรื่อง เลือกคำตอบ เล่นมินิเกม<br>เติม "แผนอนาคต" ให้บ้านนี้ใน 1 ปี</div>`; const d = document.createElement('div'); d.className = 'chs hm'; panel.append(d);
+  return new Promise(ok => { const mk = (t, c, f) => { const b = document.createElement('button'); b.className = 'big ' + c; b.textContent = t; b.onclick = () => { wake(); snd('up'); f(); }; d.append(b); }; mk(run ? 'เล่นต่อ' : 'เริ่มเล่น', '', () => ok(run || fresh())); if (run) mk('เริ่มใหม่', 's', () => ok(fresh())); mk('วิธีเล่น', 's', howTo); mk(`บ้าน 8 แบบ`, 's', async () => { await album(); }); d.classList.toggle('four', !!run); });
+}
+async function howTo() { popup(`<h2>วิธีเล่น</h2><div class="alb hw"><div class="y">${faceIc('money', 'happy', '')}<span><b>ไม่เป็นไรน่า~</b><small>ใช้ได้ไม่จำกัด บางครั้งก็เป็นคำตอบที่ดีที่สุด</small></span></div><div class="y">${faceIc('planning', 'shocked', '')}<span><b>เดี๋ยวก่อนนะ!</b><small>ใช้ได้ 2 ครั้งต่อปี เก็บไว้ห้ามเรื่องสำคัญ</small></span></div><div class="y">${faceIc('coin', 'think', '')}<span><b>ทำไมล่ะ?</b><small>ใช้ได้ 2 ครั้ง เหรียญถามแล้วเรื่องจะเปลี่ยน</small></span></div><div class="y">${ic('hand')}<span><b>มินิเกม</b><small>มีบอกวิธีก่อนเริ่มทุกครั้ง พลาดได้ ไม่มีแพ้กลางทาง</small></span></div></div><button class="big">เข้าใจแล้ว</button>`, 'nb res'); await press('.big'); unpop(); }
+layout(); (async () => { for (; ;) { S = await home(); await play(); } })();
+document.fonts?.ready.then(layout);
+
+</script>
+</body>
+</html>

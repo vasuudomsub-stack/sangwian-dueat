@@ -1,0 +1,1 @@
+{"id": "./", "name": "บ้านมันนี่: เดี๋ยวก่อนนะ!", "short_name": "บ้านมันนี่", "lang": "th", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any", "background_color": "#ECE1CC", "theme_color": "#ECE1CC", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
