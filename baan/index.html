@@ -486,7 +486,7 @@ function spr(id, inner, box, scale = 1) { // แปลง SVG เป็นภา
   const key = id + '|' + Math.round(AC.res * scale * 20); if (spC[key]) return spC[key];
   return spC[key] = new Promise(ok => { const w = Math.ceil(box[2] * scale * AC.res), h = Math.ceil(box[3] * scale * AC.res), im = new Image(); im.onload = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); ok({ cv, b: box }); }; im.onerror = () => ok({ cv: null, b: box }); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${box.join(' ')}">${inner}</svg>`); });
 }
-const PB = { moto: [-125, -60, 250, 180], helmet: [-90, -82, 180, 116], wash: [-90, -100, 180, 200], leaf: [-115, -122, 230, 190], jar: [-95, -92, 190, 192], env: [-158, -82, 316, 168] };
+const PB = { moto: [-125, -60, 250, 180], helmet: [-90, -82, 180, 116], wash: [-90, -100, 180, 200], leaf: [-115, -122, 230, 190], jar: [-95, -92, 190, 192], env: [-158, -82, 316, 168], chair: [-124, -168, 248, 302] };
 const AC = {
   on: false, res: 1, cv: null, x: null, parts: [], pops: [],
   size() { const b = stage.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); this.res = V.px * d; if (this.cv) { this.cv.width = b.width * d; this.cv.height = b.height * d; } this.cfg?.resize?.(); },
