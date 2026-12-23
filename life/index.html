@@ -44,9 +44,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .ic.off svg .w{display:none}.ic:not(.off) svg .x{display:none}
 /* menu */
 #menu{justify-content:space-between;gap:6px}
-#menu .ttl{font-size:46px;-webkit-text-stroke-width:12px;transform:rotate(-3deg);margin-top:8px;padding-top:6px;line-height:1.25}
-#menu .ttl b{color:var(--yel);font-size:62px;display:block;line-height:.95;font-weight:800}
-#hero{flex:1 1 0;min-height:120px;width:100%;position:relative}
+#menu .ttl{font-size:40px;-webkit-text-stroke-width:12px;transform:rotate(-3deg);margin-top:8px;padding-top:6px;line-height:1.25}
+#menu .ttl b{color:var(--yel);font-size:55px;display:block;line-height:.95;font-weight:800}
+#heir{position:absolute;left:0;right:0;top:0;margin:auto;width:fit-content;z-index:2;font-size:15px}
+#hero{flex:1 1 0;min-height:90px;width:100%;position:relative}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .nav{position:absolute;top:38%;z-index:1;width:48px;height:56px;display:grid;place-items:center}
 .nav svg{width:34px;height:34px;fill:var(--yel);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
@@ -93,12 +94,22 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #opts button:last-child{background:var(--sky)}
 #opts button.sel{transform:scale(1.05)}
 #opts button.dim{opacity:.35}
-#tip{width:100%;min-height:54px;flex:none;background:var(--ink);color:#fff;border-radius:16px;padding:7px 14px;font-size:15px;line-height:1.32;display:flex;align-items:center;justify-content:center;text-align:center}
+#tip{width:100%;min-height:54px;flex:none;background:var(--ink);color:#fff;border-radius:16px;padding:7px 14px;font-size:17px;line-height:1.35;display:flex;align-items:center;justify-content:center;text-align:center}
 /* market */
 #market{justify-content:center;gap:12px}
 #market .sheet{padding:0;overflow:hidden}
 #market canvas{display:block;width:100%;height:230px}
 #market .ttl{font-size:36px}
+#how,#gate{background:#2a1030c0;max-width:none;justify-content:center;gap:12px}
+#how .sheet{max-width:420px;padding:0 0 16px;overflow:hidden;text-align:center;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+#how canvas{display:block;width:100%;height:270px;flex:0 1 270px;min-height:0;border-bottom:4px solid var(--ink)}
+#how h2{margin:12px 14px 4px;font-weight:800;font-size:27px;line-height:1.2}
+#how p{margin:0 18px;font-size:19px;line-height:1.4}
+#how .row,#gate .big{max-width:420px}
+#dots{font-weight:600;font-size:16px;color:#fff;flex:1}
+#gate .ttl{font-size:46px}#how,#gate{z-index:5}#pause{z-index:6}#market{padding-top:124px}
+#gate p{margin:0;background:var(--cream);border:4px solid var(--ink);border-radius:18px;padding:12px 18px;font-size:21px;line-height:1.4;font-weight:600;text-align:center;max-width:420px}
+#nextc,#nextm{width:100%;min-height:78px;flex:none}
 /* banner / pause / result */
 #ban{pointer-events:none;display:grid;align-content:center;justify-items:center;padding:0 14px 60px}
 #ban .ttl{font-size:52px;-webkit-text-stroke-width:13px}
@@ -126,8 +137,9 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 
 <section id="menu" class="col scr">
  <h1 class="ttl">ชีวิตนี้<b>ต้องรอด!</b></h1>
- <div id="hero"><button class="nav" id="pv" style="left:0" aria-label="ตัวก่อนหน้า"><svg viewBox="0 0 34 34"><path d="M24 4v26L6 17z"/></svg></button><canvas></canvas><button class="nav" id="nx" style="right:0" aria-label="ตัวถัดไป"><svg viewBox="0 0 34 34"><path d="M10 4v26l18-13z"/></svg></button></div>
- <div id="heir" class="sml" style="min-height:0;padding:3px 14px;background:var(--yel)" hidden></div><div id="info"></div><div id="thumbs"></div>
+ <div id="hero"><div id="heir" class="sml" style="min-height:0;padding:3px 14px;background:var(--yel)" hidden></div><button class="nav" id="pv" style="left:0" aria-label="ตัวก่อนหน้า"><svg viewBox="0 0 34 34"><path d="M24 4v26L6 17z"/></svg></button><canvas></canvas><button class="nav" id="nx" style="right:0" aria-label="ตัวถัดไป"><svg viewBox="0 0 34 34"><path d="M10 4v26l18-13z"/></svg></button></div>
+ <div id="info"></div><div id="thumbs"></div>
+ <div class="row"><button class="sml" id="howb" style="flex:1;background:var(--sky)">วิธีเล่น</button><button class="sml" id="spd" style="flex:1.25"></button></div>
  <div class="row"><button class="big" id="go">ลุยเลย!</button><button class="ic snd" style="width:62px;height:62px" aria-label="เปิดหรือปิดเสียง"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="w" d="M16 8q3 4 0 8M19 5q5 7 0 14"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
 </section>
 
@@ -136,16 +148,18 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
  <div class="fuse"><i></i></div><div id="pile"></div><div id="pyr"><canvas></canvas></div><div id="side"></div>
 </section>
 
-<section id="market" class="col scr" hidden><h2 class="ttl"></h2><div class="sheet"><canvas></canvas></div><div id="mtip" class="sml" style="text-align:center"></div></section>
+<section id="market" class="col scr" hidden><h2 class="ttl"></h2><div class="sheet"><canvas></canvas></div><div id="mtip" class="sml" style="text-align:center"></div><button class="big" id="nextm">ไปต่อ</button></section>
 
 <section id="cards" class="col scr" hidden>
  <div class="fuse"><i></i></div>
  <div id="cwrap"><div id="card"><canvas></canvas><h2></h2><p></p></div><div id="stamp" class="ttl"></div></div>
- <div id="opts"><button></button><button></button></div><div id="tip"></div>
+ <div id="opts"><button></button><button></button></div><button class="big" id="nextc" hidden>ไปต่อ</button><div id="tip"></div>
 </section>
 
 <section id="ban" class="col" hidden aria-live="polite"><h2 class="ttl"></h2><p></p></section>
-<section id="pause" class="col scr" hidden><h2 class="ttl">พักหายใจ</h2><button class="big" id="cont">เล่นต่อ</button><button class="sml" id="quit">กลับไปเลือกตัวละคร</button></section>
+<section id="gate" class="col scr" hidden><h2 class="ttl"></h2><p></p><button class="big" style="width:100%"></button></section>
+<section id="how" class="col scr" hidden role="dialog" aria-label="วิธีเล่น"><div class="sheet"><canvas></canvas><h2></h2><p></p></div><div class="row"><button class="sml" id="skip">ข้าม</button><span id="dots" style="text-align:center"></span><button class="big" id="hnext">ถัดไป</button></div></section>
+<section id="pause" class="col scr" hidden><h2 class="ttl">พักหายใจ</h2><button class="big" id="cont">เล่นต่อ</button><button class="sml" id="howp">วิธีเล่น</button><button class="sml" id="quit">กลับไปเลือกตัวละคร</button></section>
 <section id="res" class="col scr" hidden><img alt=""><div class="row"><button class="big" id="again">เอาใหม่!</button><button class="sml" id="save">บันทึกรูป</button><button class="sml" id="copy">คัดลอกผล</button><button class="sml" id="home">เปลี่ยนตัว</button></div></section>
 </main>
 <script>
@@ -157,6 +171,10 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK = '#2a1030', RED = '#ff4356', YEL = '#ffcb2e', TEAL = '#12b5a2', CREAM = '#fff6e0', SKY = '#4cc9f0';
 let store = {}; try { store = JSON.parse(localStorage.lifeRun || '{}'); } catch {}
 const keep = () => { try { localStorage.lifeRun = JSON.stringify(store); } catch {} };
+
+/* ---------- หยุดภาพให้อ่าน แตะปุ่มแล้วค่อยไปต่อ ---------- */
+let hold = false, gateF = null;
+function gate(t, d, btn, f) { const e = $('#gate'); hold = true; gateF = f; e.hidden = false; $('#ban').hidden = true; e.children[0].textContent = t; e.children[1].textContent = d; e.children[2].textContent = btn; e.children[0].classList.remove('pop'); void e.offsetWidth; e.children[0].classList.add('pop'); }
 
 /* ---------- เสียง ---------- */
 let ac, mute = !!store.mute, master, fxB, muB, noise, silent, stuck = false, checking = 0, wasOn = false;
@@ -339,7 +357,7 @@ function scene(i) {
   scn = SCN[i]; bld = scn.b.map((k, j) => building(k, i > 3, j % 3)); bld.push(building(scn.b[0], i > 3, 3), building('', 0, 4), building('', i > 3, 5)); sky = null; farCv = null;
 }
 let W = 390, H = 700, Z = 1, dpr = 2, hor = 0, gy = 0, U = 150;
-const F = 6, prj = d => F / (F + d);
+const F = 12, prj = d => F / (F + d);
 const cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
 let cam = 0, shake = 0, flash = 0, flashC = '#fff', punch = 0, dist = 0;
 function makeSky() {
@@ -382,16 +400,16 @@ const MODS = [
   { id: 'rain', t: 'ฝนถล่มเมือง!', d: 'ถนนลื่น วิ่งเร็วกว่าปกติ' }, { id: 'sale', t: 'เทศกาลลดราคา!', d: 'ของล่อตาล่อใจเต็มถนน' }, { id: 'pit', t: 'ถนนหลุมหนี้!', d: 'เตรียมนิ้วกระโดดให้พร้อม' }
 ];
 function start(i) {
-  const k = CH[i]; sel = i; store.last = i; keep(); G = { k, I: k.I, live: k.live, save: k.save, inv: 0, risk: 0, leg: 0, quake: 0, debt: k.debt, joy: k.joy, umb: i === 4 ? 2 : 0, year: 0, cash: 0, hist: [], inc: 1, streak: 0, best: 0, used: new Set(), al: { save: 0, inv: 0, risk: 0, leg: 0, umb: 0, joy: 0, debt: 0 }, bad: { scam: 0, spend: 0, debt: 0, panic: 0, health: 0, plan: 0 }, ok: 0, n: 0, boss: 0, mods: [...MODS].sort(() => Math.random() - .5) };
+  const k = CH[i]; sel = i; store.last = i; keep(); G = { k, mod: { id: '' }, I: k.I, live: k.live, save: k.save, inv: 0, risk: 0, leg: 0, quake: 0, debt: k.debt, joy: k.joy, umb: i === 4 ? 2 : 0, year: 0, cash: 0, hist: [], inc: 1, streak: 0, best: 0, used: new Set(), al: { save: 0, inv: 0, risk: 0, leg: 0, umb: 0, joy: 0, debt: 0 }, bad: { scam: 0, spend: 0, debt: 0, panic: 0, health: 0, plan: 0 }, ok: 0, n: 0, boss: 0, mods: [...MODS].sort(() => Math.random() - .5) };
   const e = store.heir; G.gen = (e?.gen || 0) + 1; if (e) { G.save += G.I * e.r; }
-  jobs = []; nextYear();
+  jobs = []; tut('run', nextYear);
 }
-function nextYear() { G.year++; G.quake = 0; G.mod = G.year === 1 ? { id: '', t: 'ปีที่ 1', d: 'ลากซ้ายขวาเพื่อวิ่ง แตะเพื่อกระโดด' } : G.mods.pop(); scene(Math.min(G.year - 1, 4)); beginRun(); banner(G.mod.t, G.year > 1 ? `ปีที่ ${G.year}: ${G.mod.d}` : G.mod.d, G.year > 1 ? 1.7 : 2.4); sfx.swish(); }
-const FEV = 26;
+function nextYear() { G.year++; G.quake = 0; G.mod = G.year === 1 ? { id: '', t: 'ปีที่ 1', d: '' } : G.mods.pop(); scene(Math.min(G.year - 1, 4)); beginRun(); render(0); gate(G.year > 1 ? G.mod.t : 'ปีที่ 1', G.year > 1 ? `ปีที่ ${G.year} ${G.mod.d}` : `เก็บเงินให้มากที่สุดใน 25 วินาที`, 'เริ่มวิ่ง!'); sfx.swish(); }
+const FEV = 26, SPD = [['ช้า', .78], ['ปกติ', 1], ['ซิ่ง', 1.5]];
 function beginRun(boss) {
   show('hud'); mode = 'run'; const y = G.year, k = G.k; dist = 0; parts = []; pops = []; bullets = [];
-  R = { t: 0, dur: 25, v: 19 + y * 1.8 + (G.mod.id === 'rain' ? 4 : 0), objs: [], scen: [], px: 0, tx: 0, h: 0, vh: 0, jl: 0, combo: 0, top: 0, meter: 0, fever: 0, safe: 0, mood: 'ok', moodT: 0, val: 0, boss: null, ph: 0, hurt: 0 };
-  for (let d = -2; d < 110; d += 5.5) addScen(d); G.cash = boss ? 0 : G.cash;
+  R = { t: 0, dur: 25, v: (11 + (y - 1) * 2.3 + (G.mod.id === 'rain' ? 2 : 0)) * SPD[store.spd ?? 1][1], objs: [], scen: [], px: 0, tx: 0, h: 0, vh: 0, jl: 0, combo: 0, top: 0, meter: 0, fever: 0, safe: 0, mood: 'ok', moodT: 0, val: 0, boss: null, ph: 0, hurt: 0 };
+  for (let d = -2; d < 110; d += 8) addScen(d); G.cash = boss ? 0 : G.cash;
   if (boss) { bossOn(boss); return; } G.cash = 0; lay();
 }
 let sceN = 0;
@@ -405,7 +423,7 @@ function lay() { // วางของบนถนนทั้งปี สุ�
     let k = intro.shift(); if (!k) do { let r = Math.random() * Object.values(w).reduce((a, b) => a + b, 0); for (const q in w) if ((r -= w[q]) <= 0) { k = q; break; } } while (k === last && k !== 'line' && k !== 'zig'); last = k; const nx = clamp(x + rnd(-.9, .9), -.85, .85);
     if (k === 'line') { for (let i = 0; i < 6; i++) coin(t + i * .13, lerp(x, nx, Math.min(1, i / 3))); x = nx; t += .95; }
     if (k === 'zig') { const s = pick([-1, 1]); for (let i = 0; i < 11; i++) coin(t + i * .13, Math.sin(i * .55) * s * .85); x = Math.sin(5.5) * s * .85; t += 1.6; }
-    if (k === 'scam') { const c = y > 2 && Math.random() < .5 ? 2 : 1; for (let i = 0; i < c; i++) put('scam', t + .3 + i * .42, rnd(-.9, .9), { h: .3, ev: 5 + y }); for (let i = 0; i < 4; i++) coin(t + .35 + i * .13, nx); x = nx; t += 1.1 + c * .25; }
+    if (k === 'scam') { const c = y > 2 && Math.random() < .5 ? 2 : 1; for (let i = 0; i < c; i++) put('scam', t + .3 + i * .42, rnd(-.9, .9), { h: .3, ev: (1.2 + y * .6) * R.v / 15 }); for (let i = 0; i < 4; i++) coin(t + .35 + i * .13, nx); x = nx; t += 1.1 + c * .25; }
     if (k === 'bag') { for (let i = 0; i < 7; i++) i === 3 ? put('bag', t + i * .13, nx, { h: .28 }) : i < 2 || i > 4 ? coin(t + i * .13, nx) : 0; for (let i = 0; i < 3; i++) coin(t + .27 + i * .13, clamp(nx + (nx > 0 ? -.62 : .62), -1, 1)); x = nx; t += 1.15; }
     if (k === 'pit') { put('pit', t + .45, 0, { h: 0 }); for (let i = 0; i < 6; i++) { const q = i / 5; coin(t + .2 + i * .1, x, .3 + Math.sin(q * Math.PI) * .72); } t += 1.25; }
     if (k === 'food') { put('food', t + .2, nx, { h: .26 }); for (let i = 0; i < 3; i++) coin(t + .35 + i * .13, nx); x = nx; t += .85; }
@@ -417,9 +435,9 @@ function lay() { // วางของบนถนนทั้งปี สุ�
   const vary = id === 'ton' ? pick([.7, .9, 1.15, 1.45]) : id === 'chai' ? pick([.85, 1, 1.2]) : 1; if (id === 'ton' && y > 1) G.mod = { ...G.mod, d: G.mod.d + (vary > 1 ? ' งานชุก!' : ' งานน้อย...') };
   R.val = G.I * G.inc * vary * .68 / wt;
 }
-const CAP = { coin: '', note: '', food: 'ของจำเป็น เก็บ!', bag: 'ล่อใจ! เงินหด', scam: 'มิจฉาชีพ หลบ!', loan: 'ได้เงิน แต่หนี้พุ่ง', pit: 'กระโดด!', umb: 'ร่มกันภัย', bolt: 'หลบ!' };
+const TAG = { note: 1, food: 1, umb: 1, scam: -1, bolt: -1, loan: -1, bag: -1 }; // ป้ายเขียวเก็บ ป้ายแดงหลบ เห็นปุ๊บรู้ปั๊บโดยไม่ต้องอ่าน
 function mood(m, t = .8) { R.mood = m; R.moodT = t; }
-function jump() { if (mode !== 'run' || paused || !R) return; const mx = G.k.id === 'fah' ? 2 : 1; if (R.jl < mx) { R.vh = R.jl ? 4.1 : 4.7; R.jl++; sfx.jump(); burst(PX(R.px, 0), PY(0, 0), 5, ['#fff', scn.g], 120, 5); } }
+function jump() { if (mode !== 'run' || paused || hold || !R) return; const mx = G.k.id === 'fah' ? 2 : 1; if (R.jl < mx) { R.vh = R.jl ? 4.1 : 4.7; R.jl++; sfx.jump(); burst(PX(R.px, 0), PY(0, 0), 5, ['#fff', scn.g], 120, 5); } }
 function gain(o, X, Y) {
   const n = o.k === 'note'; R.combo++; R.top = Math.max(R.top, R.combo); G.best = Math.max(G.best, R.combo); R.meter = Math.min(FEV, R.meter + (n ? 4 : 1));
   if (R.boss) { const k = n ? 4 : 1; bullets.push({ x: X, y: Y, t: 0, k: R.fever > 0 ? k * 2 : k }); }
@@ -447,28 +465,28 @@ function touch(o) {
 }
 /* ---------- บอส ---------- */
 function bossOn(kind) {
-  const debt = kind === 'debt', hp = debt ? 124 + Math.min(50, G.debt / G.I * 40) : 86; R.dur = debt ? 32 : 26; R.v = debt ? 27 : 25; R.arm = Math.min(4, Math.floor(G.save / (G.I * .1)));
+  const debt = kind === 'debt', hp = debt ? 96 + Math.min(34, G.debt / G.I * 30) : 58; R.dur = debt ? 32 : 26; R.v = (debt ? 18 : 15) * SPD[store.spd ?? 1][1]; R.arm = Math.min(4, Math.floor(G.save / (G.I * .1)));
   R.boss = { kind, hp, max: hp, x: 0, t: 0, atk: 2.6, coin: 1.6, cx: 0, int: 7, hurt: 0, dead: 0, in: 0 }; scene(5);
-  banner(debt ? 'ปีศาจดอกเบี้ย!' : 'เจ๊ปลอม จอมตุ๋น!', debt ? (R.arm ? `ฐานพีระมิดเป็นเกราะ ${R.arm} ชั้น เก็บเหรียญปาใส่มัน!` : 'ฐานพีระมิดบาง ไม่มีเกราะ! เก็บเหรียญปาใส่มัน!') : 'เก็บเหรียญเพื่อปาใส่ หลบข้อความปลอม!', 2.4); sfx.roar();
+  R.boss.in = 1; tut('boss', () => gate(debt ? 'ปีศาจดอกเบี้ย!' : 'เจ๊ปลอม จอมตุ๋น!', debt ? (R.arm ? `เงินฉุกเฉินเป็นเกราะ ${R.arm} ชั้น เก็บเหรียญปาใส่มัน!` : 'ไม่มีเงินฉุกเฉิน จึงไม่มีเกราะ เก็บเหรียญปาใส่มัน!') : 'เก็บเหรียญเพื่อปาใส่ หลบของป้ายแดง!', 'สู้!')); sfx.roar();
 }
 function bossStep(dt) {
   const b = R.boss; b.t += dt; b.in = Math.min(1, b.in + dt * .9); b.hurt -= dt; b.x = Math.sin(b.t * .8) * .8;
   if (b.dead) { b.dead += dt; if (Math.random() < dt * 14) { burst(PX(b.x, 14) + rnd(-60, 60), bossY() + rnd(-60, 60), 14, [YEL, RED, '#fff'], 420, 10); sfx.hit(); } return; }
-  if ((b.coin -= dt) < 0) { const s = pick([-1, 1]), a = b.cx, z = clamp(a + rnd(-1, 1), -.85, .85), n = 7; b.cx = z; for (let i = 0; i < n; i++) R.objs.push({ k: 'coin', d: 56 + i * 3.1, x: lerp(a, z, i / n), h: .22 }); if (Math.random() < .26) R.objs.push({ k: 'note', d: 82, x: -z, h: .3 }); if (Math.random() < .1 && G.umb < 3) R.objs.push({ k: 'umb', d: 88, x: z, h: .34 }); b.coin = 1.12; }
+  if ((b.coin -= dt) < 0) { const s = pick([-1, 1]), a = b.cx, z = clamp(a + rnd(-1, 1), -.85, .85), n = 7; b.cx = z; for (let i = 0; i < n; i++) R.objs.push({ k: 'coin', d: 56 + i * 3.1, x: lerp(a, z, i / n), h: .22 }); if (Math.random() < .26) R.objs.push({ k: 'note', d: 82, x: -z, h: .3 }); if (Math.random() < .1 && G.umb < 3) R.objs.push({ k: 'umb', d: 88, x: z, h: .34 }); b.coin = Math.max(1.12, 25 / R.v); }
   if ((b.atk -= dt) < 0) {
     const e = 1 - b.hp / b.max, debt = b.kind === 'debt', k = debt ? 'bolt' : 'scam', y = rnd(0, 1), D = 46;
-    if (y < .4) { const g = pick([-.8, 0, .8]); for (const a of [-.8, 0, .8]) if (a !== g) R.objs.push({ k, d: D, x: a, h: .3, ev: 7, still: 1 }); } else if (y < .72) { for (let i = 0; i < 2 + (e > .5); i++) R.objs.push({ k, d: D + i * 11, x: b.x, h: .3, ev: 9 }); } else R.objs.push({ k: 'pit', d: D, x: 0, h: 0, ev: 4 });
-    b.atk = 1.75 - e * .5; sfx.hit(); b.puff = .3;
+    if (y < .4) { const g = pick([-.8, 0, .8]); for (const a of [-.8, 0, .8]) if (a !== g) R.objs.push({ k, d: D, x: a, h: .3, ev: R.v * .3, still: 1 }); } else if (y < .72) { for (let i = 0; i < 2 + (e > .5); i++) R.objs.push({ k, d: D + i * 11, x: b.x, h: .3, ev: R.v * .4 }); } else R.objs.push({ k: 'pit', d: D, x: 0, h: 0, ev: R.v * .15 });
+    b.atk = 2.3 - e * .6; sfx.hit(); b.puff = .3;
   }
-  b.puff -= dt; if (b.kind === 'debt' && (b.int -= dt) < 0) { b.int = 6; b.hp = Math.min(b.max, b.hp + 4); pop('ดอกเบี้ยทบ! พลังเพิ่ม', W / 2, bossY() - 40, '#ff9d2e', 32); sfx.roar(); }
+  b.puff -= dt; if (b.kind === 'debt' && (b.int -= dt) < 0) { b.int = 6; b.hp = Math.min(b.max, b.hp + 3); pop('ดอกเบี้ยทบ! พลังเพิ่ม', W / 2, bossY() - 40, '#ff9d2e', 32); sfx.roar(); }
 }
-const bossY = () => hor - U * .2 + Math.sin(R.boss.t * 2.2) * 8;
+const bossY = () => hor + U * .14 + Math.sin(R.boss.t * 2.2) * 8;
 function bossHit(k) {
   const b = R.boss; if (!b || b.dead) return; b.hp -= k; b.hurt = .12; shake = Math.max(shake, 3 + k); sfx.hit(); burst(PX(b.x, 14), bossY(), 5, [YEL, '#fff', RED], 300, 7);
   if (b.hp <= 0) { b.dead = .01; slowT = .9; flash = 1; flashC = '#fff'; punch = 2; shake = 24; sfx.boom(); R.objs = R.objs.filter(o => o.k === 'coin'); mood('joy', 4); pop('ล้มบอสแล้ว!', W / 2, H * .5, YEL, 50); R.end = R.t + 2.1; }
 }
 function drawBoss() {
-  const b = R.boss, k = b.dead ? Math.max(.05, 1 - b.dead / 2) : (.3 + .7 * b.in), X = PX(b.x, 14), Y = bossY() - (1 - b.in) * 60, s = U / 100 * k, c = cx, e = 1 - b.hp / b.max; c.save(); c.translate(X, Y); c.scale(s, s); if (b.dead) c.rotate(b.dead * 5); if (b.hurt > 0) c.translate(rnd(-5, 5), rnd(-5, 5)); const op = b.puff > 0 || b.hurt > 0;
+  const b = R.boss, k = b.dead ? Math.max(.05, 1 - b.dead / 2) : (.3 + .7 * b.in), X = PX(b.x, 14), Y = bossY() - (1 - b.in) * 60, s = U / 122 * k, c = cx, e = 1 - b.hp / b.max; c.save(); c.translate(X, Y); c.scale(s, s); if (b.dead) c.rotate(b.dead * 5); if (b.hurt > 0) c.translate(rnd(-5, 5), rnd(-5, 5)); const op = b.puff > 0 || b.hurt > 0;
   if (b.kind === 'debt') { // ก้อนปีศาจหนี้ใส่โซ่ มีเขาเป็นลูกศรดอกเบี้ย
     const w = Math.sin(b.t * 5) * 4; P(c, `M-58-34L-78-84L-48-74L-34-54ZM58-34L78-84L48-74L34-54Z`, YEL, 5); P(c, `M-66 ${10 + w}Q-104 ${-6 + w}-98 34Q-84 22-62 30ZM66 ${10 - w}Q104 ${-6 - w} 98 34Q84 22 62 30Z`, '#7b1fa2', 5);
     P(c, `M-70 6Q-74-58 0-62Q74-58 70 6Q72 48 52 ${54 + w}Q38 42 26 ${56 - w}Q12 44 0 ${58 + w}Q-14 44-26 ${56 - w}Q-40 42-52 ${54 + w}Q-72 48-70 6Z`, b.hurt > 0 ? '#fff' : '#a32bd1', 6);
@@ -486,15 +504,15 @@ function drawBoss() {
 /* ---------- วนเกม ---------- */
 let cashPop = 0, hudS = '';
 function runStep(dt) {
-  R.t += dt; if (R.end ? R.t > R.end : R.t > R.dur) return endRun(); const v = R.v * (R.fever > 0 ? 1.25 : 1), prev = dist; dist += v * dt; R.ph += dt * (11 + v * .18);
-  if (keys.l) R.tx -= dt * 3.4; if (keys.r) R.tx += dt * 3.4; R.tx = clamp(R.tx, -1.02, 1.02); const slip = G.mod.id === 'rain' && !R.boss ? 9 : 17; R.px += (R.tx - R.px) * Math.min(1, dt * slip); cam += (R.px * .32 - cam) * Math.min(1, dt * 8);
+  R.t += dt; if (R.end ? R.t > R.end : R.t > R.dur) return endRun(); const v = R.v * (R.boss ? 1 : .85 + .25 * Math.min(1, R.t / R.dur)) * (R.fever > 0 ? 1.15 : 1), prev = dist; dist += v * dt; R.ph += dt * (8 + v * .3);
+  if (keys.l) R.tx -= dt * 3.4; if (keys.r) R.tx += dt * 3.4; R.tx = clamp(R.tx, -1.02, 1.02); const slip = G.mod.id === 'rain' && !R.boss ? 9 : 17; R.px += (R.tx - R.px) * Math.min(1, dt * slip); cam += (R.px * .22 - cam) * Math.min(1, dt * 8);
   if (R.jl) { R.vh -= 14.5 * dt; R.h += R.vh * dt; if (R.h <= 0) { R.h = 0; R.jl = 0; R.vh = 0; burst(PX(R.px, 0), PY(0, 0), 4, ['#fff', scn.g], 100, 4); } }
   R.safe -= dt; R.hurt -= dt; if ((R.moodT -= dt) < 0) R.mood = G.joy < 30 ? 'sad' : 'ok'; if (R.fever > 0) { R.fever -= dt; R.meter = R.fever > 0 ? FEV * R.fever / (G.k.id === 'ton' ? 7 : 4.6) : 0; if (R.fever <= 0) R.safe = .8; }
-  for (const s of R.scen) s.d -= v * dt; const n0 = R.scen.length; R.scen = R.scen.filter(s => s.d > -4.4); if (n0 - R.scen.length || R.scen.length < 36) { let m = 0; for (const s of R.scen) if (s.s < 0) m = Math.max(m, s.d); if (m < 104) addScen(m + 5.5); }
+  for (const s of R.scen) s.d -= v * dt; const n0 = R.scen.length; R.scen = R.scen.filter(s => s.d > -4.4); if (n0 - R.scen.length || R.scen.length < 26) { let m = 0; for (const s of R.scen) if (s.s < 0) m = Math.max(m, s.d); if (m < 104) addScen(m + 8); }
   if (R.boss) bossStep(dt);
   for (const o of R.objs) {
     const was = o.d; o.d -= (v + (o.d < 60 ? o.ev || 0 : 0)) * dt;
-    if (o.k === 'scam' && !o.still && o.d < 40 && o.d > 10) o.x += clamp(R.px - o.x, -1, 1) * dt * (G.k.id === 'nok' ? .9 : 1.7 + G.year * .15);
+    if (o.k === 'scam' && !o.still && o.d < 40 && o.d > 10) o.x += clamp(R.px - o.x, -1, 1) * dt * R.v / 21 * (G.k.id === 'nok' ? .9 : 1.7 + G.year * .15);
     if (R.fever > 0 && (o.k === 'coin' || o.k === 'note') && o.d < 16) { o.x += (R.px - o.x) * Math.min(1, dt * 11); o.h += (R.h + .3 - o.h) * Math.min(1, dt * 9); }
     if (!o.done && o.d < 1 && o.d > -2.2) {
       const dx = Math.abs(o.x - R.px), danger = o.k === 'scam' || o.k === 'bolt';
@@ -509,8 +527,8 @@ function runStep(dt) {
 }
 function endRun() {
   sfx.good();
-  if (R.boss) { const b = R.boss, win = b.dead; if (win) { G.boss++; const p = G.I * .18; G.save += p; G.joy = Math.min(100, G.joy + 12); banner('ชนะ!', b.kind === 'debt' ? 'จ่ายต้นให้เร็วกว่าดอก หนี้ก็แพ้เรา' : `ได้เงินคืน ${short(p)} บาท`, 2); sfx.win(); } else { const p = G.I * .18; pay(p); G.joy -= 6; quake(); banner('มันหนีไปได้!', `เสียหาย ${short(p)} บาท`, 2); sfx.wrong(); } mode = 'wait'; pops = []; const last = b.kind === 'debt'; after(2.1, () => last ? over() : nextYear()); return; }
-  mode = 'wait'; const c = R.top; banner(c >= 60 ? 'โคตรเทพ!' : c >= 30 ? 'สวยงาม!' : 'หมดปี!', `คอมโบสูงสุด ${c}`, 1.2); after(1.25, openAllot);
+  if (R.boss) { const b = R.boss, win = b.dead; let msg; if (win) { G.boss++; const p = G.I * .18; G.save += p; G.joy = Math.min(100, G.joy + 12); msg = ['ชนะ!', b.kind === 'debt' ? 'จ่ายต้นให้เร็วกว่าดอก หนี้ก็แพ้เรา' : `ได้เงินคืน ${short(p)} บาท`]; sfx.win(); } else { const p = G.I * .18; pay(p); G.joy -= 6; quake(); msg = ['มันหนีไปได้!', `เสียหาย ${short(p)} บาท`]; sfx.wrong(); } mode = 'wait'; pops = []; const last = b.kind === 'debt'; after(.1, () => gate(...msg, 'ไปต่อ', () => last ? over() : nextYear())); return; }
+  mode = 'wait'; const c = R.top; banner(c >= 60 ? 'โคตรเทพ!' : c >= 30 ? 'สวยงาม!' : 'หมดปี!', `คอมโบสูงสุด ${c}`, 1.2); after(1.25, () => tut('pyr', openAllot));
 }
 function pay(n) { const a = Math.min(G.save, n); G.save -= a; G.debt += n - a; }
 
@@ -522,31 +540,32 @@ function pyr(c, w, h, text, S = G, wob = 0) { // วาดพีระมิด 
   const I = S.I, half = v => w * (.12 + v * .38), fr = { leg: S.leg / (I * .2), risk: S.risk / (I * .3), inv: S.inv / (I * .6), save: S.save / (I * .3), umb: S.umb / 3 }, g = h > 100 ? 4 : 1.5, lw = h > 100 ? 4 : 2.5;
   const part = (k, y1, y2, col, x1, x2, x3, x4, dx) => { const p = new Path2D(`M${w / 2 + x1 + dx} ${y1 * h + g}L${w / 2 + x2 + dx} ${y1 * h + g}L${w / 2 + x3 + dx} ${y2 * h - g}L${w / 2 + x4 + dx} ${y2 * h - g}Z`), q = clamp(fr[k], 0, 1); c.fillStyle = '#fff'; c.fill(p); if (q > 0) { c.save(); c.clip(p); c.fillStyle = col; c.fillRect(0, h * (y2 - (y2 - y1) * q), w, h); c.restore(); } P(c, p, null, lw); };
   for (const [k, a, b, col, name] of PY4) { const dx = Math.sin(clock * 15 + a * 6) * wob * (1 - a) * w * .05, t = half(a), u = half(b), y = (a + b) / 2 * h;
-    if (k === 'base') { part('save', a, b, '#ff9fb2', -t, -2, -2, -u, dx); part('umb', a, b, SKY, 2, t, u, 2, dx); if (text) { T(c, 'กระปุกฉุกเฉิน', w / 2 - u * .47, y - 9, 16, INK); T(c, short(S.save), w / 2 - u * .47, y + 12, 16, INK); T(c, 'ร่มประกัน', w / 2 + u * .47, y - 9, 16, INK); T(c, S.umb + '/3 คัน', w / 2 + u * .47, y + 12, 16, INK); } }
+    if (k === 'base') { part('save', a, b, '#ff9fb2', -t, -2, -2, -u, dx); part('umb', a, b, SKY, 2, t, u, 2, dx); if (text) { T(c, 'เงินฉุกเฉิน', w / 2 - u * .47, y - 9, 16, INK); T(c, short(S.save), w / 2 - u * .47, y + 12, 16, INK); T(c, 'ร่มประกัน', w / 2 + u * .47, y - 9, 16, INK); T(c, S.umb + '/3 คัน', w / 2 + u * .47, y + 12, 16, INK); } }
     else { part(k, a, b, col, -t, t, u, -u, dx); if (text) { const lock = k === 'leg' && !canLeg() && !S.leg; T(c, name, w / 2 + dx, y - 9, k === 'leg' ? 15 : 17, INK, 0); T(c, lock ? 'ล็อก' : short(S[k]), w / 2 + dx, y + 11, 16, INK); if (lock) { T(c, 'ฐานต้องแน่น', w / 2 + t + 78, y - 4, 14, '#fff', 4); T(c, 'ก่อนถึงยอด', w / 2 + t + 82, y + 13, 14, '#fff', 4); } } } }
   if (!S.leg && !text) return; if (S.leg > 0) { c.save(); c.translate(w / 2, 0); c.scale(h / 260, h / 260); c.translate(0, -8); P(c, 'M-20 4L-24-14L-11-5L0-20L11-5L24-14L20 4Z', YEL, 5); c.restore(); }
 }
 function quake() { // ฐานอ่อนแล้วเจอแรงกระแทก ชั้นบนถล่ม
-  if (G.quake || !weak()) return; G.quake = 1; const l = G.risk * .35 + G.inv * .15; G.risk *= .65; G.inv *= .85; fall = 1; shake = 22; flash = .4; flashC = RED; sfx.boom(); banner('พีระมิดถล่ม!', `ฐานบางไป ชั้นบนหาย ${short(l)}`, 1.7);
+  if (G.quake || !weak()) return; G.quake = 1; const l = G.risk * .35 + G.inv * .15; G.risk *= .65; G.inv *= .85; fall = 1; shake = 22; flash = .4; flashC = RED; sfx.boom(); mode === 'run' ? banner('พีระมิดถล่ม!', '', 1.2) : gate('พีระมิดถล่ม!', `ฐานบางไป เงินชั้นบนหาย ${short(l)} เสริมเงินฉุกเฉินกับร่มด่วน`, 'เข้าใจแล้ว');
 }
 const SIDE = [['joy', 'heart', 'ความสุข'], ['debt', 'chain', 'โปะหนี้']];
 function openAllot() {
   const cost = G.I * G.live * (G.mod.live || 1), left = G.cash - cost; G.debt *= 1.12; G.joy -= 9 + (G.debt > G.I * .8 ? 4 : 0); pops = [];
   $('#sum').innerHTML = `<span>หามาได้<b>${baht(G.cash)}</b></span><span>ค่าครองชีพ<b style="color:#d11f3a">-${baht(cost)}</b></span><span>เหลือแบ่ง<b style="color:#0b8a7b">${baht(left)}</b></span>`;
-  show('hud', 'allot'); mode = 'allot'; A = { n: left > 0 ? 10 : 0, v: Math.max(0, left) / 10, t: 0, lim: (G.year === 1 ? 17 : 10.5) + (G.k.id === 'sri' ? 3 : 0), tick: 0, end: 0 };
-  $$('#pyr button').forEach(b => b.remove()); for (const [k, x, y, w, h, n] of [['leg', 20, 0, 60, 25, 'ส่งต่อมรดก'], ['risk', 8, 25, 84, 23, 'ลงทุนเสี่ยงสูง'], ['inv', 4, 48, 92, 25, 'ลงทุนระยะยาว'], ['save', 0, 73, 50, 27, 'กระปุกฉุกเฉิน'], ['umb', 50, 73, 50, 27, 'ร่มประกัน']]) { const b = document.createElement('button'); b.dataset.k = k; b.setAttribute('aria-label', n); b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; $('#pyr').append(b); }
+  show('hud', 'allot'); mode = 'allot'; A = { n: left > 0 ? 10 : 0, v: Math.max(0, left) / 10, t: 0, lim: (G.year === 1 ? Infinity : 16 - G.year) + (G.k.id === 'sri' ? 3 : 0), free: 4, tick: 0, end: 0 };
+  $$('#pyr button').forEach(b => b.remove()); for (const [k, x, y, w, h, n] of [['leg', 20, 0, 60, 25, 'ส่งต่อมรดก'], ['risk', 8, 25, 84, 23, 'ลงทุนเสี่ยงสูง'], ['inv', 4, 48, 92, 25, 'ลงทุนระยะยาว'], ['save', 0, 73, 50, 27, 'เงินฉุกเฉิน'], ['umb', 50, 73, 50, 27, 'ร่มประกัน']]) { const b = document.createElement('button'); b.dataset.k = k; b.setAttribute('aria-label', n); b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; $('#pyr').append(b); }
   $('#side').innerHTML = SIDE.map(([k, , n]) => `<button data-k="${k}"><canvas></canvas><span><b>${n}</b><em style="font-style:normal"></em></span></button>`).join('');
   $$('#side canvas').forEach((e, i) => paint(e, 44, 44, c => { c.translate(22, 22); c.scale(.44, .44); ART[SIDE[i][1]](c); }));
   $$('#allot [data-k]').forEach(b => { b.onpointerdown = e => { e.preventDefault(); drop(b.dataset.k, b); }; b.onclick = e => { if (e.detail === 0) drop(b.dataset.k, b); }; });
-  $('#allot .ttl').textContent = A.n ? (G.year === 1 ? 'แตะสร้างพีระมิดการเงิน!' : weak() ? 'ฐานโคลงแล้ว เสริมด่วน!' : 'สร้างพีระมิดต่อ!') : 'เงินไม่พอใช้!'; if (!A.n) { pay(-left); A.end = 2.2; G.bad.plan++; sfx.wrong(); } potUI();
+  $('#allot .ttl').textContent = A.n ? (G.year === 1 ? 'แตะชั้นเพื่อใส่เงิน' : weak() ? 'ฐานโคลงแล้ว เสริมด่วน!' : 'สร้างพีระมิดต่อ!') : 'เงินไม่พอใช้!'; if (!A.n) { pay(-left); A.end = 2.2; G.bad.plan++; sfx.wrong(); } potUI();
 }
 function potUI() { $('#pile').innerHTML = '<span></span>'.repeat(A.n); $$('#side em').forEach((e, i) => e.textContent = i ? (G.debt < 1 ? 'ไม่มีหนี้' : '-' + short(G.debt)) : Math.round(clamp(G.joy, 0, 100)) + '%'); $$('#allot [data-k]').forEach(b => { const k = b.dataset.k; b.disabled = (k === 'debt' && G.debt < 1) || (k === 'umb' && G.umb > 2) || (k === 'joy' && G.joy >= 100) || (k === 'leg' && !canLeg()); }); }
 function drop(k, b) {
-  if (mode !== 'allot' || paused || !A.n) return; if (b.disabled) return; const v = A.v; A.n--; G.al[k]++; sfx.drop(10 - A.n); if (k === 'umb') G.umb++; else if (k === 'joy') G.joy = Math.min(100, G.joy + 9); else if (k === 'debt') { const q = Math.min(G.debt, v); G.debt -= q; G.save += v - q; } else G[k] += v; if (k === 'leg' && G.leg <= v * 1.01) { sfx.win(); flash = .4; flashC = YEL; }
+  if (mode !== 'allot' || paused || hold || !A.n) return; if (b.disabled) return; const v = A.v; A.n--; G.al[k]++; sfx.drop(10 - A.n); if (k === 'umb') G.umb++; else if (k === 'joy') G.joy = Math.min(100, G.joy + 9); else if (k === 'debt') { const q = Math.min(G.debt, v); G.debt -= q; G.save += v - q; } else G[k] += v; if (k === 'leg' && G.leg <= v * 1.01) { sfx.win(); flash = .4; flashC = YEL; }
   sway = .6; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90); potUI(); if (!A.n) { A.end = .7; sfx.good(); $('#allot .ttl').textContent = weak() ? 'ฐานโคลงนะ ระวังถล่ม!' : 'แน่นปึ้ก!'; }
 }
 function allotStep(dt) {
   sway = Math.max(weak() ? .55 : 0, sway - dt * 3); { const c = $('#pyr canvas'), w = c.clientWidth, h = c.clientHeight; if (w) paint(c, w, h, x => { x.translate(0, G.leg > 0 ? 14 : 0); pyr(x, w, h - (G.leg > 0 ? 14 : 0), true, G, sway); }); }
+  $('#allot .fuse').style.visibility = A.lim === Infinity ? 'hidden' : ''; if (A.free > 0 && A.n === 10) { A.free -= dt; $('#allot .fuse i').style.transform = ''; if (A.n && !A.end) return; }
   if (A.end) { if ((A.end -= dt) <= 0) openMarket(); return; } A.t += dt; $('#allot .fuse i').style.transform = `scaleX(${1 - A.t / A.lim})`; const l = Math.ceil(A.lim - A.t); if (l !== A.tick && l < 5) sfx.tick(l < 3); A.tick = l;
   if (A.t >= A.lim) { const lost = A.n * A.v * .5; G.save += lost; G.bad.plan += A.n / 4; A.n = 0; potUI(); $('#allot .ttl').textContent = `เงินหายไป ${short(lost)}!`; sfx.wrong(); A.end = 1.5; }
 }
@@ -560,7 +579,7 @@ function openMarket() {
 function marketStep(dt) {
   M.t += dt; const k = Math.min(1, M.t / 1.5), c = $('#market canvas'), n = k * 24; paint(c, c.clientWidth, 230, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); for (let i = 1; i < 5; i++) P(x, `M0 ${i * h / 5}L${w} ${i * h / 5}`, null, 1, '#d9cdd9'); P(x, `M0 ${h / 2}L${w} ${h / 2}`, null, 3, '#a999ad'); const X = i => 20 + i / 24 * (w - 84), Y = v => h / 2 - v / .36 * h * .45; let d = 'M20 ' + h / 2; const f = Math.floor(n); for (let i = 1; i <= f; i++) d += `L${X(i)} ${Y(M.pts[i])}`; const v = f < 24 ? lerp(M.pts[f], M.pts[f + 1], n - f) : M.r; d += `L${X(n)} ${Y(v)}`; P(x, d, null, 13); P(x, d, null, 7, v < 0 ? RED : TEAL); x.translate(X(n) + 8, Y(v) - 4); x.scale(.75, .75); head(x, G.k, v < -.04 ? 'bad' : v > .04 ? 'joy' : 'ok'); });
   if (M.t < 1.5 && (M.t * 12 | 0) !== ((M.t - dt) * 12 | 0)) sfx.tick(M.pts[Math.floor(n)] > 0);
-  if (k === 1 && !M.done) { M.done = 1; const pc = v => (v > 0 ? '+' : '') + (v * 100).toFixed(0) + '%', has = G.risk > 1; G.inv *= 1 + M.r; G.risk *= 1 + M.r2; const df = G.inv + G.risk - M.was; $('#market .ttl').textContent = (M.r > 0 ? 'ตลาดพุ่ง ' : 'ตลาดร่วง ') + pc(M.r); $('#mtip').innerHTML = (has ? `ชั้นเสี่ยงสูงแกว่ง ${pc(M.r2)}  ` : '') + `รวม ${df > 0 ? '+' : ''}${short(df)}<br>ตลาดสมมติในเกม`; if (df < 0) quake(); M.r > 0 ? sfx.good() : sfx.wrong(); } if (M.t > 3) openCards();
+  if (k === 1 && !M.done) { M.done = 1; const pc = v => (v > 0 ? '+' : '') + (v * 100).toFixed(0) + '%', has = G.risk > 1; G.inv *= 1 + M.r; G.risk *= 1 + M.r2; const df = G.inv + G.risk - M.was; $('#market .ttl').textContent = (M.r > 0 ? 'ตลาดพุ่ง ' : 'ตลาดร่วง ') + pc(M.r); $('#mtip').innerHTML = (has ? `ชั้นเสี่ยงสูงแกว่ง ${pc(M.r2)}  ` : '') + `รวม ${df > 0 ? '+' : ''}${short(df)}<br>ตลาดสมมติในเกม`; if (df < 0) quake(); M.r > 0 ? sfx.good() : sfx.wrong(); } $('#nextm').hidden = !M.done;
 }
 
 /* ---------- การ์ดตัดสินใจ: ตัวเลือกแรกคือทางที่แนะนำ แล้วสลับข้างตอนแสดง ---------- */
@@ -572,7 +591,7 @@ const DECK = [
   { a: 'up', t: 'กำไร 5% ทุกวัน!', d: '"การันตี ไม่มีเสี่ยง ที่นั่งสุดท้ายแล้วพี่"', o: [['ปิดแชต', () => E.j(1)], ['ลองสักก้อน', () => E.p(2.6)]], k: 'scam', tip: 'ผลตอบแทนสูงบวกคำว่าการันตี คือสัญญาณอันตราย' },
   { a: 'bill', t: 'SMS พัสดุตกค้าง', d: '"กดลิงก์เพื่อชำระ 12 บาท ภายในวันนี้"', o: [['ลบทิ้ง เช็กในแอปเอง', () => E.j(1)], ['แค่ 12 บาท กดเลย', () => E.p(2.2)]], k: 'scam', tip: 'ลิงก์ใน SMS อาจหลอกเอาข้อมูลบัตร เปิดแอปหรือเว็บทางการเองเสมอ' },
   { a: 'phone', t: 'เสียงเพื่อนยืมเงิน', d: 'เสียงเหมือนเป๊ะ แต่เบอร์แปลก รีบมากด้วย', o: [['โทรกลับเบอร์เดิมก่อน', () => E.j(3)], ['สงสาร โอนเลย', () => E.p(2)]], k: 'scam', tip: 'เสียงปลอมได้แล้วในยุคนี้ โทรกลับเบอร์ที่รู้จักก่อนโอน' },
-  { a: 'hosp', t: 'ป่วยกะทันหัน!', d: () => `ค่ารักษา ${short(G.I * .3)} บาท ต้องจ่ายวันนี้`, o: () => [G.umb ? ['กางร่มประกัน (ใช้ 1 คัน)', () => { G.umb--; }] : ['ทุบกระปุกฉุกเฉิน', () => E.p(3)], ['รูดบัตร จ่ายขั้นต่ำ', () => E.d(3.9)]], k: 'debt', tip: () => 'ประกันรับเรื่องใหญ่ เงินสำรองรับเรื่องเล็ก มีทั้งคู่อุ่นใจกว่า' },
+  { a: 'hosp', t: 'ป่วยกะทันหัน!', d: () => `ค่ารักษา ${short(G.I * .3)} บาท ต้องจ่ายวันนี้`, o: () => [G.umb ? ['กางร่มประกัน (ใช้ 1 คัน)', () => { G.umb--; }] : ['ใช้เงินฉุกเฉิน', () => E.p(3)], ['รูดบัตร จ่ายขั้นต่ำ', () => E.d(3.9)]], k: 'debt', tip: () => 'ประกันรับเรื่องใหญ่ เงินสำรองรับเรื่องเล็ก มีทั้งคู่อุ่นใจกว่า' },
   { a: 'car', t: 'รถพังกลางทาง', d: () => `ค่าซ่อม ${short(G.I * .2)} บาท ไม่ซ่อมก็ไปทำงานไม่ได้`, o: [['จ่ายจากเงินสำรอง', () => E.p(2)], ['กู้ด่วน อนุมัติใน 5 นาที', () => E.d(3)]], k: 'debt', tip: 'เงินสำรอง 3 ถึง 6 เดือนของรายจ่าย ช่วยให้ไม่ต้องพึ่งหนี้ดอกแพง' },
   { a: 'bag', t: 'ลด 70% วันสุดท้าย', d: 'ไม่ได้อยากได้หรอก แต่มันลดเยอะมาก!', o: [['ไม่อยู่ในลิสต์ ผ่าน', () => E.j(-2)], ['จัดไป ถือว่ากำไร', () => { E.p(1.5); E.j(9); }]], k: 'spend', tip: 'ลด 70% ก็ยังต้องจ่าย 30% ถ้าไม่ได้ตั้งใจซื้อ เท่ากับจ่ายเพิ่ม' },
   { a: 'phone', t: 'มือถือรุ่นใหม่มา!', d: 'เครื่องเดิมยังดีอยู่ แต่ผ่อน 0% นะ', o: [['ใช้เครื่องเดิมต่อ', () => E.j(-3)], ['ผ่อนเลย เดือนละนิด', () => { E.d(1.6); E.j(10); }]], k: 'spend', tip: 'ผ่อน 0% ก็คือหนี้ รวมทุกงวดก่อนกดผ่อนเสมอ' },
@@ -603,27 +622,30 @@ const DECK = [
 ];
 let C = null, left = 0;
 const val = v => typeof v === 'function' ? v() : v;
-function openCards() { left = G.year === 1 ? 2 : 3; $('#tip').textContent = 'ปัดการ์ดหรือแตะเลือก ก่อนไฟหมด!'; show('hud', 'cards'); mode = 'cards'; deal(); }
+$('#nextm').onclick = () => { if (mode === 'market' && M.done && !hold) openCards(); };
+function openCards() { if (!store.seen?.card) return tut('card', openCards); left = G.year === 1 ? 2 : 3; $('#tip').textContent = G.year === 1 ? 'อ่านสบายๆ แล้วแตะเลือก 1 ข้อ' : 'อ่านก่อนได้ เส้นแดงเริ่มลดเมื่อไรค่อยรีบ'; show('hud', 'cards'); mode = 'cards'; deal(); }
 function deal() {
   if (!left--) return afterCards(); let L = DECK.filter(c => !G.used.has(c.t) && (!c.w || c.w === G.k.id) && (!c.c || c.c())); const own = L.filter(c => c.w || c.c); if (own.length && Math.random() < .5) L = own; if (!L.length) { G.used.clear(); L = DECK.filter(c => !c.w && !c.c); } const q = pick(L); G.used.add(q.t); q.pre?.();
-  const o = val(q.o), f = Math.random() < .5; C = { q, o: f ? [o[1], o[0]] : o, right: f ? 1 : 0, t: 0, lim: Math.max(5.2, 8.6 - G.year * .6) + (G.k.id === 'sri' ? 2 : 0), done: 0, dx: 0, tick: 9, dg: null };
+  const o = val(q.o), f = Math.random() < .5; C = { q, o: f ? [o[1], o[0]] : o, right: f ? 1 : 0, t: 0, free: G.year === 1 ? Infinity : 6 - G.year * .5, lim: 10.5 - G.year * .7 + (G.k.id === 'sri' ? 2 : 0), done: 0, dx: 0, tick: 9, dg: null }; $('#opts').hidden = false; $('#nextc').hidden = true; $('#cards .fuse').style.visibility = G.year === 1 ? 'hidden' : ''; $('#cards .fuse i').style.transform = '';
   const e = $('#card'); e.children[1].textContent = q.t; e.children[2].textContent = val(q.d); e.style.transition = 'none'; e.style.transform = ''; e.style.opacity = 1; e.classList.remove('inn'); void e.offsetWidth; e.classList.add('inn'); $('#stamp').textContent = '';
   $$('#opts button').forEach((b, i) => { b.textContent = C.o[i][0]; b.className = ''; }); const a = $('#card canvas'), col = pick([['#ff8a5b', '#ffb27a'], ['#2ec4b6', '#6fe0d2'], ['#ffcb2e', '#ffe07a'], ['#ff6f91', '#ff9db0'], ['#4cc9f0', '#93e2fa']]);
   paint(a, a.clientWidth, a.clientHeight, (c, w, h) => { c.fillStyle = col[0]; c.fillRect(0, 0, w, h); c.translate(w / 2, h / 2); c.fillStyle = col[1]; for (let i = 0; i < 14; i++) { const z = i / 14 * TAU; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(z) * w, Math.sin(z) * w); c.lineTo(Math.cos(z + .22) * w, Math.sin(z + .22) * w); c.fill(); } const s = Math.min(h / 112, w / 170); c.scale(s, s); ART[q.a](c); }); sfx.swish();
 }
 function choose(i) {
-  if (!C || C.done || mode !== 'cards' || paused) return; const n0 = net(), j0 = G.joy, late = i < 0, k = late ? 1 - C.right : i, ok = !late && k === C.right; C.done = .001; C.o[k][1](); G.n++;
-  const wild = !ok && 'scam debt panic'.includes(C.q.k); if (wild || C.q.a === 'hosp' || C.q.a === 'car') after(.75, quake); const dm = net() - n0, dj = Math.round(G.joy - j0), st = $('#stamp'); st.innerHTML = ''; const fast = ok && C.t < C.lim * .4;
+  if (!C || C.done || mode !== 'cards' || paused || hold) return; const n0 = net(), j0 = G.joy, late = i < 0, k = late ? 1 - C.right : i, ok = !late && k === C.right; C.done = .001; C.o[k][1](); G.n++;
+  const wild = !ok && 'scam debt panic'.includes(C.q.k); if (wild || C.q.a === 'hosp' || C.q.a === 'car') after(.75, quake); const dm = net() - n0, dj = Math.round(G.joy - j0), st = $('#stamp'); st.innerHTML = ''; const fast = ok && G.year > 1 && C.t < C.lim * .25;
   if (ok) { G.ok++; G.streak++; if (fast) G.joy = Math.min(100, G.joy + 2); st.textContent = fast ? 'ไวมาก!' : G.streak > 2 ? `แม่น x${G.streak}!` : 'เฉียบ!'; st.style.color = YEL; sfx.good(); flash = .25; flashC = YEL; } else { G.streak = 0; G.bad[C.q.k]++; st.textContent = late ? 'ช้าไป!' : 'พลาด!'; st.style.color = '#ff9db0'; sfx.wrong(); shake = 14; flash = .35; flashC = RED; $('#cwrap').classList.remove('shk'); void st.offsetWidth; $('#cwrap').classList.add('shk'); }
   const s = document.createElement('div'); s.style.fontSize = '27px'; s.textContent = [Math.abs(dm) > 50 ? `เงิน ${dm > 0 ? '+' : ''}${short(dm)}` : '', dj ? `ความสุข ${dj > 0 ? '+' : ''}${dj}` : ''].filter(Boolean).join('  ') || 'ปลอดภัย!'; st.append(s); st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop');
-  $('#tip').textContent = val(C.q.tip); $$('#opts button').forEach((b, x) => b.className = x === k ? 'sel' : 'dim'); const e = $('#card'); e.classList.remove('inn'); e.style.transition = 'transform .5s cubic-bezier(.5,0,.9,.5)'; if (!late) e.style.transform = `translateX(${k ? 26 : -26}px) rotate(${k ? 5 : -5}deg)`; R.mood = ok ? 'joy' : 'bad'; R.moodT = 9;
+  $('#tip').textContent = val(C.q.tip); $$('#opts button').forEach((b, x) => b.className = x === k ? 'sel' : 'dim'); const e = $('#card'); e.classList.remove('inn'); e.style.transition = 'transform .5s cubic-bezier(.5,0,.9,.5)'; if (!late) e.style.transform = `translateX(${k ? 26 : -26}px) rotate(${k ? 5 : -5}deg)`; R.mood = ok ? 'joy' : 'bad'; R.moodT = 9; $('#opts').hidden = true; $('#nextc').hidden = false; C.at = clock;
 }
+function goCard() { if (mode === 'cards' && C?.done && !C.go && !hold && !paused && clock - C.at > .35) { C.go = 1; C.done = 1.76; } }
+$('#nextc').onclick = goCard;
 function cardStep(dt) {
-  if (C.done) { C.done += dt; const w = C.done > 1.75; if (w && !C.out) { C.out = 1; const e = $('#card'); e.style.transition = 'transform .25s,opacity .25s'; e.style.transform = 'translateY(-120%) rotate(12deg)'; e.style.opacity = 0; } if (C.done > 2) { if (G.joy <= 0) over('burn'); else if (-net() > G.I * 1.9) over('broke'); else deal(); } return; }
-  C.t += dt; $('#cards .fuse i').style.transform = `scaleX(${Math.max(0, 1 - C.t / C.lim)})`; const l = Math.ceil(C.lim - C.t); if (l !== C.tick && l < 4) sfx.tick(l < 2); C.tick = l; if (C.t > C.lim) choose(-1);
+  if (C.done) { if (!C.go) return; C.done += dt; const w = C.done > 1.75; if (w && !C.out) { C.out = 1; const e = $('#card'); e.style.transition = 'transform .25s,opacity .25s'; e.style.transform = 'translateY(-120%) rotate(12deg)'; e.style.opacity = 0; } if (C.done > 1.98) { if (G.joy <= 0) over('burn'); else if (-net() > G.I * 1.9) over('broke'); else deal(); } return; }
+  if (C.free > 0) { C.free -= dt; return; } C.t += dt; $('#cards .fuse i').style.transform = `scaleX(${Math.max(0, 1 - C.t / C.lim)})`; const l = Math.ceil(C.lim - C.t); if (l !== C.tick && l < 4) sfx.tick(l < 2); C.tick = l; if (C.t > C.lim) choose(-1);
 }
 $$('#opts button').forEach((b, i) => b.onclick = () => choose(i));
-{ const e = $('#card'); e.onpointerdown = v => { if (C?.done) { C.done = Math.max(C.done, C.done > .7 ? 1.76 : C.done); return; } C.dg = v.clientX; e.classList.remove('inn'); e.style.transition = 'none'; try { e.setPointerCapture(v.pointerId); } catch {} };
+{ const e = $('#card'); e.onpointerdown = v => { if (C?.done) return goCard(); C.dg = v.clientX; e.classList.remove('inn'); e.style.transition = 'none'; try { e.setPointerCapture(v.pointerId); } catch {} };
   e.onpointermove = v => { if (!C || C.dg == null || C.done) return; C.dx = (v.clientX - C.dg) / Z; e.style.transform = `translateX(${C.dx}px) rotate(${C.dx * .06}deg)`; $$('#opts button').forEach((b, i) => b.className = Math.abs(C.dx) > 40 ? (i === +(C.dx > 0) ? 'sel' : 'dim') : ''); };
   e.onpointerup = e.onpointercancel = v => { if (!C || C.dg == null || C.done) return; C.dg = null; if (v.type === 'pointerup' && Math.abs(C.dx) > 70) choose(+(C.dx > 0)); else { e.style.transition = 'transform .2s'; e.style.transform = ''; $$('#opts button').forEach(b => b.className = ''); } C.dx = 0; }; }
 function afterCards() { G.hist.push(net()); if (G.year === 2) { beginRun('scam'); return; } if (G.year >= G.k.years) { beginRun('debt'); return; } nextYear(); }
@@ -659,7 +681,7 @@ $('#copy').onclick = async () => { const s = `ชีวิตนี้ต้อ�
 $('#again').onclick = () => start(sel); $('#home').onclick = menu;
 
 /* ---------- เมนู ---------- */
-function menu() { mode = 'menu'; G = null; jobs = []; scene(0); R = { scen: [], objs: [], px: 0, tx: 0, h: 0, ph: 0, v: 13, fever: 0, t: 0 }; for (let d = -2; d < 110; d += 5.5) addScen(d); paused = false; show('menu'); $('#ban').hidden = true; setSel(sel); }
+function menu() { hold = false; gateF = null; how = null; $('#gate').hidden = $('#how').hidden = true; mode = 'menu'; G = null; jobs = []; scene(0); R = { scen: [], objs: [], px: 0, tx: 0, h: 0, ph: 0, v: 13, fever: 0, t: 0 }; for (let d = -2; d < 110; d += 8) addScen(d); paused = false; show('menu'); $('#ban').hidden = true; setSel(sel); }
 function setSel(i) {
   const e = store.heir; $('#heir').hidden = !e; if (e) $('#heir').textContent = `มรดกจาก${e.from} รุ่นที่ ${e.gen}: เริ่มเกม +${short(CH[(i + 5) % 5].I * e.r)}`;
   sel = (i + 5) % 5; const k = CH[sel]; $('#info').innerHTML = `<h2><span>${k.name} <span style="font-size:16px;font-weight:600">${k.job}</span></span><small>${k.hard}</small></h2><p>${k.say}</p><p><b>พลังพิเศษ</b> ${k.pow}</p><p><b>เป้าหมาย</b> เงินสุทธิ ${short(k.goal * k.I)} บาทใน ${k.years} ปี</p>`;
@@ -668,16 +690,46 @@ function setSel(i) {
 $('#thumbs').innerHTML = CH.map(k => `<button aria-label="${k.name}"><canvas></canvas><i></i></button>`).join(''); $$('#thumbs button').forEach((b, i) => b.onclick = () => { setSel(i); sfx.good(); });
 $('#pv').onclick = () => { setSel(sel - 1); sfx.swish(); }; $('#nx').onclick = () => { setSel(sel + 1); sfx.swish(); }; $('#go').onclick = () => { sfx.fever(); start(sel); };
 function heroDraw() { const c = $('#hero canvas'), w = c.clientWidth, h = c.clientHeight; if (w && h) paint(c, w, h, x => { const s = Math.min(h / 188, 1.9); x.translate(w / 2, h - 10); O(x, 0, 0, 46 * s, '#2a103055', 0, 9 * s); x.scale(s, s); body(x, CH[sel], 0, false, false, clock, clock % 5 > 3.6 ? 'joy' : 'ok', clock % 5 > 3.6); }); }
+$('#gate button').onclick = () => { $('#gate').hidden = true; hold = false; drag = null; sfx.swish(); const f = gateF; gateF = null; f?.(); };
+/* ---------- สอนเล่นด้วยภาพ: ขึ้นเองครั้งแรกของแต่ละช่วง เปิดดูซ้ำได้ ---------- */
+const finger = (c, x, y, on) => { if (on) O(c, x, y - 2, 17, '#ffffff99', 0); P(c, `M${x - 7} ${y + 34}Q${x - 24} ${y + 16} ${x - 16} ${y + 12}L${x - 7} ${y + 18}L${x - 7} ${y}Q${x} ${y - 9} ${x + 7} ${y}L${x + 7} ${y + 13}L${x + 20} ${y + 17}Q${x + 24} ${y + 34} ${x + 14} ${y + 44}L${x} ${y + 44}Z`, '#fff', 4); };
+const icon = (c, k, x, y, z, tag, name) => { c.save(); c.translate(x, y); c.scale(z, z); ART[k](c); c.restore(); if (tag) { O(c, x + 30 * z / .62, y - 24, 11, tag > 0 ? '#1fae5a' : RED, 3); P(c, tag > 0 ? `M${x + 30 * z / .62 - 5} ${y - 24}l4 4l6-8` : `M${x + 30 * z / .62 - 4} ${y - 28}l8 8m0-8l-8 8`, null, 3, '#fff'); } if (name) T(c, name, x, y + 44, 16, INK); };
+const lane = (c, w, h) => { c.fillStyle = '#f2b366'; c.fillRect(0, 0, w, h); P(c, `M${w * .3} 0L${w * .7} 0L${w * .98} ${h}L${w * .02} ${h}Z`, '#5c3a5a', 6, '#fff'); };
+const who = (c, x, y, s, air) => { c.save(); c.translate(x, y); c.scale(s, s); body(c, CH[sel], clock * 11, true, air, clock); c.restore(); };
+const HOW = {
+  run: [
+    ['เป้าหมาย', 'เก็บเงินให้ถึงเป้าก่อนหมดเวลา และอย่าให้ความสุขเหลือศูนย์', (c, w, h) => { c.fillStyle = YEL; c.fillRect(0, 0, w, h); c.save(); c.translate(w * .27, h * .93); const s = h / 190; c.scale(s, s); body(c, CH[sel], 0, false, false, clock, 'joy', 1); c.restore(); icon(c, 'coin', w * .62, h * .3, .75); T(c, 'เงินถึงเป้า', w * .85, h * .3, 18, INK); icon(c, 'heart', w * .62, h * .68, .7); T(c, 'ยังมีสุข', w * .85, h * .68, 18, INK); }],
+    ['ลากนิ้วซ้ายขวา', 'ตัวละครวิ่งเอง ลากนิ้วตรงไหนของจอก็ได้เพื่อเลี้ยว', (c, w, h) => { lane(c, w, h); const q = Math.sin(clock * 2) * w * .2; for (let i = 0; i < 3; i++) icon(c, 'coin', w / 2 + w * .17, h * (.14 + i * .15), .26 + i * .05); who(c, w / 2 + q, h * .74, h / 270); P(c, `M${w * .26} ${h * .87}L${w * .74} ${h * .87}`, null, 5, '#fff'); finger(c, w / 2 + q, h * .84, true); }],
+    ['แตะเพื่อกระโดด', 'เจอหลุมที่มีลูกศรชี้ขึ้น แตะจอ 1 ครั้ง', (c, w, h) => { lane(c, w, h); const t = clock * .7 % 1, y = h * (.05 + t * .95), hop = t > .5 && t < .86 ? Math.sin((t - .5) / .36 * Math.PI) : 0, a = w * (.21 + .27 * y / h); P(c, `M${w / 2 - a} ${y}L${w / 2 + a} ${y}L${w / 2 + a + 8} ${y + 34}L${w / 2 - a - 8} ${y + 34}Z`, '#12040f', 5, YEL); P(c, `M${w / 2 - 16} ${y + 24}l16-14l16 14`, null, 6, YEL); who(c, w / 2, h * .84 - hop * 66, h / 270, hop > 0); finger(c, w * .82, h * .72 + (hop ? 0 : 12), hop > 0); }],
+    ['เขียวเก็บ แดงหลบ', 'ร่มช่วยกันพลาดได้ 1 ครั้งต่อคัน ของล่อใจกับกู้ด่วนทำให้เงินหด', (c, w, h) => { c.fillStyle = '#c9f2d8'; c.fillRect(0, 0, w, h / 2); c.fillStyle = '#ffc9cf'; c.fillRect(0, h / 2, w, h / 2); P(c, `M0 ${h / 2}L${w} ${h / 2}`, null, 4); [['coin', 'เหรียญ'], ['note', 'แบงก์'], ['food', 'อาหาร'], ['umb', 'ร่ม']].forEach(([k, n], i) => icon(c, k, w * (.125 + i * .25), h * .2, .56, 1, n)); [['scam', 'มิจฉาชีพ'], ['loan', 'กู้ด่วน'], ['bag', 'ของล่อใจ']].forEach(([k, n], i) => icon(c, k, w * (.18 + i * .32), h * .7, .56, -1, n)); }]
+  ],
+  pyr: [
+    ['แบ่งเงินลงพีระมิด', 'แตะชั้นไหน เงินก็ลงชั้นนั้น เริ่มจากฐานก่อน ถ้าฐานบาง ชั้นบนจะถล่ม', (c, w, h) => { c.fillStyle = '#ffe0a3'; c.fillRect(0, 0, w, h); const t = clock * .28 % 1, q = (a, b) => clamp((t - a) / (b - a), 0, 1), I = 100; c.save(); c.translate(w * .06, h * .09); pyr(c, w * .88, h * .84, false, { I, save: 30 * q(0, .2), umb: 3 * q(.15, .35), inv: 60 * q(.35, .55), risk: 30 * q(.55, .7), leg: 20 * q(.7, .82) }); c.restore(); [['ส่งต่อมรดก', .21], ['ลงทุนเสี่ยงสูง', .4], ['ลงทุนระยะยาว', .6]].forEach(([n, y], i) => T(c, n, w / 2, h * y, i ? 17 : 14, INK)); T(c, 'เงินฉุกเฉิน', w * .3, h * .82, 16, INK); T(c, 'ร่มประกัน', w * .7, h * .82, 16, INK); const p = t < .2 ? [.3, .84] : t < .35 ? [.7, .84] : t < .55 ? [.5, .62] : t < .7 ? [.5, .42] : [.5, .24]; finger(c, w * p[0] + 30, h * p[1], clock * 4 % 1 > .5); }],
+    ['ดูแลใจ และโปะหนี้', 'ความสุขหมดคือจบเกม ส่วนหนี้มีดอกเบี้ย ยิ่งทิ้งไว้ยิ่งโต', (c, w, h) => { c.fillStyle = '#ffc3d9'; c.fillRect(0, 0, w / 2, h); c.fillStyle = '#d8d0e2'; c.fillRect(w / 2, 0, w / 2, h); P(c, `M${w / 2} 0L${w / 2} ${h}`, null, 4); icon(c, 'heart', w / 4, h * .43, 1.1 + Math.sin(clock * 6) * .08); T(c, 'ความสุข', w / 4, h * .83, 22, INK); icon(c, 'chain', w * .75, h * .43, .85 + clock * .35 % 1 * .45); T(c, 'หนี้', w * .75, h * .83, 22, INK); }]
+  ],
+  card: [['อ่าน แล้วเลือก 1 ข้อ', 'แตะปุ่มที่ชอบ หรือปัดการ์ดไปทางนั้น ปีแรกไม่จับเวลา อ่านสบายๆ ได้เลย', (c, w, h) => { c.fillStyle = '#93e2fa'; c.fillRect(0, 0, w, h); const q = Math.max(0, Math.sin(clock * 1.8)), on = q > .5; c.save(); c.translate(w / 2 + q * 34, h * .34); c.rotate(q * .12); B(c, -62, -72, 124, 138, 16, CREAM, 5); c.save(); c.translate(0, -14); c.scale(.85, .85); ART.gift(c); c.restore(); P(c, 'M-40 38L40 38M-28 52L28 52', null, 5, '#b7aac0'); c.restore(); B(c, w * .07, h * .72, w * .4, h * .2, 14, YEL, 4); T(c, 'ข้อซ้าย', w * .27, h * .82, 20, INK); B(c, w * .53, h * .72, w * .4, h * .2, 14, on ? '#fff' : SKY, on ? 6 : 4); T(c, 'ข้อขวา', w * .73, h * .82, 20, INK); finger(c, w * .84, h * .76 + (on ? 0 : 12), on); }]],
+  boss: [['เก็บเหรียญ ปาใส่บอส', 'เก็บปุ๊บปาให้เอง หลบของป้ายแดง เงินฉุกเฉินที่ออมไว้คือเกราะของคุณ', (c, w, h) => { c.fillStyle = '#c2263a'; c.fillRect(0, 0, w, h); P(c, `M${w * .3} ${h * .3}L${w * .7} ${h * .3}L${w * .98} ${h}L${w * .02} ${h}Z`, '#2c0a20', 5, '#fff'); const t = clock * .9 % 1; icon(c, 'scam', w / 2 + (t > .85 ? Math.sin(clock * 60) * 5 : 0), h * .22, 1.05); who(c, w * .42, h * .93, h / 330); icon(c, 'coin', lerp(w * .42, w / 2, t), lerp(h * .55, h * .22, t) - Math.sin(t * Math.PI) * 20, .32); icon(c, 'pig', w * .7, h * .7, .5); T(c, 'เกราะ', w * .7, h * .88, 18, '#fff', 5); }]]
+};
+let how = null;
+function openHow(pages, f) { how = { pages, i: 0, f }; hold = true; $('#how').hidden = false; howUI(); }
+function howUI() { const p = how.pages[how.i], n = how.pages.length; $('#how h2').textContent = p[0]; $('#how p').textContent = p[1]; $('#dots').textContent = n > 1 ? `${how.i + 1} / ${n}` : ''; $('#hnext').textContent = how.i < n - 1 ? 'ถัดไป' : 'เข้าใจแล้ว'; $('#skip').style.visibility = how.i < n - 1 ? '' : 'hidden'; howDraw(); }
+function howDraw() { const e = $('#how canvas'), w = e.clientWidth, h = e.clientHeight; if (w && h) paint(e, w, h, c => how.pages[how.i][2](c, w, h)); }
+function closeHow() { const f = how.f; how = null; hold = false; $('#how').hidden = true; f?.(); }
+$('#hnext').onclick = () => { sfx.good(); if (++how.i < how.pages.length) howUI(); else closeHow(); }; $('#skip').onclick = () => { sfx.swish(); closeHow(); };
+function tut(k, f) { store.seen = store.seen || {}; if (store.seen[k]) return f(); openHow(HOW[k], () => { store.seen[k] = 1; keep(); f(); }); }
+$('#howb').onclick = () => { sfx.good(); openHow(Object.values(HOW).flat()); };
+$('#howp').onclick = () => { $('#pause').hidden = true; const was = hold; openHow(Object.values(HOW).flat(), () => { hold = was; $('#pause').hidden = !paused; }); };
+const spdUI = () => $('#spd').textContent = 'ความเร็ว: ' + SPD[store.spd ?? 1][0]; $('#spd').onclick = () => { store.spd = ((store.spd ?? 1) + 1) % 3; keep(); spdUI(); sfx.good(); }; spdUI();
 /* ---------- พัก ---------- */
 function pause(v) { if (v && (mode === 'menu' || mode === 'res' || !G)) return; if (v === paused) return; paused = v; $('#pause').hidden = !v; }
 $('#pz').onclick = () => pause(true); $('#cont').onclick = () => pause(false); $('#quit').onclick = menu;
 
 /* ---------- ควบคุม ---------- */
 const keys = {}; let drag = null;
-cv.addEventListener('pointerdown', e => { if (mode !== 'run' || paused) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), x0: R.tx, m: 0, j: 0 }; try { cv.setPointerCapture(e.pointerId); } catch {} });
+cv.addEventListener('pointerdown', e => { if (mode !== 'run' || paused || hold) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), x0: R.tx, m: 0, j: 0 }; try { cv.setPointerCapture(e.pointerId); } catch {} });
 cv.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId || mode !== 'run') return; const dx = (e.clientX - drag.x) / Z, dy = (e.clientY - drag.y) / Z; drag.m = Math.max(drag.m, Math.hypot(dx, dy)); R.tx = clamp(drag.x0 + dx / (U * .72), -1.02, 1.02); if (Math.abs(drag.x0 + dx / (U * .72)) > 1.02) { drag.x0 = R.tx; drag.x = e.clientX; } if (dy < -38 && !drag.j && -dy > Math.abs(dx)) { drag.j = 1; jump(); } if (dy > 0 || drag.j && dy > -10) { drag.y = e.clientY; drag.j = 0; } });
 const up = e => { if (!drag || drag.id !== e.pointerId) return; if (e.type === 'pointerup' && drag.m < 14 && performance.now() - drag.t < 260) jump(); drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowLeft' || k === 'a') { keys.l = 1; if (!e.repeat && mode === 'cards') choose(0); if (mode === 'menu') setSel(sel - 1); } if (k === 'ArrowRight' || k === 'd') { keys.r = 1; if (!e.repeat && mode === 'cards') choose(1); if (mode === 'menu') setSel(sel + 1); } if ((k === ' ' || k === 'ArrowUp' || k === 'w') && mode === 'run') { e.preventDefault(); if (!e.repeat) jump(); } if (mode === 'allot' && k >= '1' && k <= '5') { const b = $$('#pots button')[k - 1]; drop(b.dataset.k, b); } if ((k === 'Escape' || k === 'p') && !e.repeat) pause(!paused); });
+addEventListener('keydown', e => { const k = e.key; if (hold && !paused) { if ((k === 'Enter' || k === ' ') && e.target.tagName !== 'BUTTON' && !e.repeat) { e.preventDefault(); (how ? $('#hnext') : $('#gate button')).click(); } return; } if ((k === 'Enter' || k === ' ') && mode === 'cards' && C?.done && e.target.tagName !== 'BUTTON') return goCard(); if (k === 'Enter' && mode === 'market' && e.target.tagName !== 'BUTTON') return $('#nextm').click(); if (k === 'ArrowLeft' || k === 'a') { keys.l = 1; if (!e.repeat && mode === 'cards') choose(0); if (mode === 'menu') setSel(sel - 1); } if (k === 'ArrowRight' || k === 'd') { keys.r = 1; if (!e.repeat && mode === 'cards') choose(1); if (mode === 'menu') setSel(sel + 1); } if ((k === ' ' || k === 'ArrowUp' || k === 'w') && mode === 'run') { e.preventDefault(); if (!e.repeat) jump(); } if (mode === 'allot' && k >= '1' && k <= '5') { const b = $$('#pots button')[k - 1]; drop(b.dataset.k, b); } if ((k === 'Escape' || k === 'p') && !e.repeat) pause(!paused); });
 addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = 0; if (e.key === 'ArrowRight' || e.key === 'd') keys.r = 0; }); addEventListener('blur', () => { keys.l = keys.r = 0; });
 document.addEventListener('touchmove', e => { if (e.target.tagName !== 'IMG') e.preventDefault(); }, { passive: false }); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'IMG') e.preventDefault(); });
 
@@ -687,23 +739,23 @@ function render(dt) {
   road(); const L = [...R.scen.map(s => ({ d: s.d, s })), ...R.objs.map(o => ({ d: o.d, o }))].sort((a, b) => b.d - a.d); let me = mode === 'menu'; const boss = R.boss; let bd = !boss;
   for (const { d, s, o } of L) {
     if (!bd && d < 14) { bd = true; drawBoss(); } if (!me && d < 0) { me = true; player(); } if (d > 100 || d < -4.4) continue; const p = prj(d);
-    if (s) { const im = bld[s.v % bld.length], cart = s.v > 3, w = U * (cart ? 1.5 : 2.1) * p, h = w * 1.4, X = PX(s.s * (cart ? 1.95 : 2.95), d); if (X + w > 0 && X - w < W) { if (d > 80) c.globalAlpha = (100 - d) / 20; c.drawImage(im, X - w / 2, PY(0, d) - h * .985, w, h); c.globalAlpha = 1; } continue; }
-    if (d > 85) continue; const X = PX(o.x, d), Y = PY(o.h, d);
-    if (o.k === 'pit') { const y1 = PY(0, d), y2 = PY(0, d + 2.6), a = PX(-1.22, d), b = PX(1.22, d), a2 = PX(-1.22, d + 2.6), b2 = PX(1.22, d + 2.6); c.beginPath(); c.moveTo(a, y1); c.lineTo(b, y1); c.lineTo(b2, y2); c.lineTo(a2, y2); c.closePath(); c.fillStyle = '#12040f'; c.fill(); c.lineWidth = 9 * p; c.strokeStyle = YEL; c.stroke(); if (p > .16) T(c, 'หลุมหนี้', X, (y1 + y2) / 2, 44 * p * U / 150, RED); }
-    else { const sz = U * (o.k === 'coin' ? .42 : o.k === 'note' ? .66 : .7) * p * 1.1, q = o.k === 'coin' ? Math.abs(Math.cos(clock * 5 + o.d * .2)) * .75 + .25 : 1, bob = o.k === 'coin' ? 0 : Math.sin(clock * 7 + o.x * 5) * 4 * p; c.fillStyle = '#2a103044'; c.beginPath(); c.ellipse(X, PY(0, d), sz * .3, sz * .09, 0, 0, TAU); c.fill(); c.drawImage(spr(o.k), X - sz / 2 * q, Y - sz / 2 + bob, sz * q, sz); }
+    if (s) { const im = bld[s.v % bld.length], cart = s.v > 3, w = U * (cart ? .95 : 1.35) * p, h = w * 1.4, X = PX(s.s * (cart ? 1.85 : 2.2), d); if (X + w > 0 && X - w < W) { if (d > 80) c.globalAlpha = (100 - d) / 20; c.drawImage(im, X - w / 2, PY(0, d) - h * .985, w, h); c.globalAlpha = 1; } continue; }
+    if (d > 85) continue; const X = PX(o.x, d), Y = PY(o.h, d); c.globalAlpha = d < -.6 ? Math.max(0, 1 + (d + .6) / 1.8) : 1;
+    if (o.k === 'pit') { const y1 = PY(0, d), y2 = PY(0, d + 2.6), a = PX(-1.22, d), b = PX(1.22, d), a2 = PX(-1.22, d + 2.6), b2 = PX(1.22, d + 2.6); c.beginPath(); c.moveTo(a, y1); c.lineTo(b, y1); c.lineTo(b2, y2); c.lineTo(a2, y2); c.closePath(); c.fillStyle = '#12040f'; c.fill(); c.lineWidth = 9 * p; c.strokeStyle = YEL; c.stroke(); { const m = (y1 + y2) / 2, z = 46 * p * U / 180; for (const q of [-.62, 0, .62]) { const x = PX(q, d + 1.2); P(c, `M${x - z} ${m + z * .35}L${x} ${m - z * .4}L${x + z} ${m + z * .35}`, null, 12 * p, YEL); } } }
+    else { const sz = U * (o.k === 'coin' ? .5 : o.k === 'note' ? .8 : .86) * p * 1.1, q = o.k === 'coin' ? Math.abs(Math.cos(clock * 5 + o.d * .2)) * .75 + .25 : 1, bob = o.k === 'coin' ? 0 : Math.sin(clock * 7 + o.x * 5) * 4 * p; c.fillStyle = '#2a103044'; c.beginPath(); c.ellipse(X, PY(0, d), sz * .3, sz * .09, 0, 0, TAU); c.fill(); c.drawImage(spr(o.k), X - sz / 2 * q, Y - sz / 2 + bob, sz * q, sz); const tg = TAG[o.k]; if (tg) { const bx = X + sz * .36, by = Y - sz * .4 + bob, br = sz * .19; O(c, bx, by, br, tg > 0 ? '#1fae5a' : RED, Math.max(1.5, 5 * p)); c.save(); c.translate(bx, by); c.scale(br / 10, br / 10); P(c, tg > 0 ? 'M-5 0L-1 4L5 -4' : 'M-4-4L4 4M4-4L-4 4', null, 3.4, '#fff'); c.restore(); } }
+    c.globalAlpha = 1;
   }
   if (!bd) drawBoss(); if (!me) player();
-  for (const { d, o } of L) { if (!o) continue; const cap = CAP[o.k]; if (cap && !o.cap && d < 34 && d > 3 && (seen[o.k] || 0) < 2) { o.cap = 1; seen[o.k] = (seen[o.k] || 0) + 1; } if (o.cap && cap && d > 1) T(c, cap, clamp(PX(o.x, d), 100, W - 100), PY(o.h, d) - U * .5 * prj(d) - 16, 20, '#fff', 6); }
   for (const b of bullets) { const t = b.t, X = lerp(b.x, PX(boss.x, 14), t), Y = lerp(b.y, bossY(), t) - Math.sin(t * Math.PI) * 60, z = 40 * (1 - t * .4) * Math.sqrt(b.k); c.drawImage(spr('coin'), X - z / 2, Y - z / 2, z, z); }
   if (R.fever > 0 || boss) { c.strokeStyle = R.fever > 0 ? '#fff6c0bb' : '#ffffff40'; c.lineWidth = 3; c.beginPath(); for (let i = 0; i < 14; i++) { const a = rnd(0, TAU), r1 = Math.max(W, H) * rnd(.36, .5), r2 = r1 + rnd(40, 150); c.moveTo(W / 2 + Math.cos(a) * r1, hor + Math.sin(a) * r1); c.lineTo(W / 2 + Math.cos(a) * r2, hor + Math.sin(a) * r2); } c.stroke(); }
   if (G?.mod.id === 'rain' && !boss) { c.strokeStyle = '#e4fbff99'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < 46; i++) { const x = rnd(0, W), y = rnd(0, H); c.moveTo(x, y); c.lineTo(x - 5, y + 24); } c.stroke(); }
   drawParts(dt);
   if (mode === 'run') { const n = R.combo; if (n > 4) { c.save(); c.translate(W / 2, boss ? H * .9 : 132); const k = 1 + Math.min(.3, n / 200); c.scale(k, k); T(c, 'x' + n, 0, 0, 38, R.fever > 0 ? '#ff9d2e' : '#fff', 10, INK, 'center', 'italic'); c.restore(); } const w = Math.min(W * .5, 210), y = boss ? H - 24 : 160; B(c, W / 2 - w / 2, y, w, 12, 6, '#fff', 4); if (R.meter > 1) B(c, W / 2 - w / 2 + 2, y + 2, (w - 4) * R.meter / FEV, 8, 4, R.fever > 0 ? RED : '#ff9d2e', 0);
-    if (G.year === 1 && !boss && R.t < 5.2 && banT <= 0 || (G.year === 1 && !boss && R.t < 2.6)) { const t = clock * 2.4, X = W / 2 + Math.sin(t) * 74, Y = H * .91; P(c, `M${W / 2 - 92} ${Y}L${W / 2 + 92} ${Y}M${W / 2 - 80} ${Y - 11}L${W / 2 - 94} ${Y}L${W / 2 - 80} ${Y + 11}M${W / 2 + 80} ${Y - 11}L${W / 2 + 94} ${Y}L${W / 2 + 80} ${Y + 11}`, null, 6, '#fff'); O(c, X, Y, 17, YEL, 5); } }
+ }
   c.setTransform(dpr, 0, 0, dpr, 0, 0); if (flash > 0) { c.globalAlpha = Math.min(.7, flash); c.fillStyle = flashC; c.fillRect(0, 0, W, H); c.globalAlpha = 1; flash -= dt * 2.2; } if (['allot', 'cards', 'market', 'over'].includes(mode)) { c.fillStyle = '#2a103088'; c.fillRect(0, 0, W, H); }
 }
 function player() {
-  const c = cx, X = PX(R.px, 0), Y = PY(0, 0), s = U * .66 / 100; c.fillStyle = '#2a103066'; c.beginPath(); c.ellipse(X, Y, U * .2 * (1 - R.h * .3), U * .055, 0, 0, TAU); c.fill();
+  const c = cx, X = PX(R.px, 0), Y = PY(0, 0), s = U * .64 / 100; c.fillStyle = '#2a103066'; c.beginPath(); c.ellipse(X, Y, U * .2 * (1 - R.h * .3), U * .055, 0, 0, TAU); c.fill();
   if (R.fever > 0) for (let i = 0; i < 9; i++) { const a = clock * 9 + i * 1.7, r = U * (.12 + .16 * ((a * .31) % 1)); O(c, X + Math.sin(a) * U * .24, Y - R.h * U - U * .95 * ((clock * 2.2 + i * .13) % 1), U * .1 * (1 - ((clock * 2.2 + i * .13) % 1)) + 3, i % 2 ? '#ff7a1a' : YEL, 0); }
   if (R.safe > 0 && R.fever <= 0 && (clock * 14 | 0) % 2) c.globalAlpha = .45; c.save(); c.translate(X, Y - R.h * U); c.rotate(clamp((R.tx - R.px) * .55, -.3, .3) + (R.hurt > 0 ? Math.sin(clock * 50) * .15 : 0)); c.scale(s, s); body(c, G.k, R.ph, true, R.h > .02, clock); c.restore(); c.globalAlpha = 1;
   const y = Y - R.h * U - U * 1.18; for (let i = 0; i < G.umb; i++) c.drawImage(spr('umb'), X + (i - (G.umb - 1) / 2) * 25 - 14, y - 14, 28, 28); if (R.boss) for (let i = 0; i < R.arm; i++) c.drawImage(spr('pig'), X + (i - (R.arm - 1) / 2) * 27 - 15, y - 42, 30, 30);
@@ -715,18 +767,18 @@ function hud() {
   const act = mode === 'run' && !R.boss, s = act ? baht(G.cash) : short(net()), u = act ? `ปี ${G.year}/${G.k.years}${G.debt > 1 ? '  หนี้ ' + short(G.debt) : ''}` : R.boss && mode === 'run' ? 'ล้มมันให้ทันเวลา!' : `เงินสุทธิ  ปี ${G.year}/${G.k.years}`; if (s + u !== hudS) { hudS = s + u; $('#cash').textContent = s; $('#sub').textContent = u; } $('#cash').style.transform = cashPop > 0 ? 'scale(1.1)' : ''; $('#bar i').style.transform = `scaleX(${mode === 'run' ? clamp(1 - R.t / (R.end ? 99 : R.dur), 0, 1) : clamp(net() / (G.k.goal * G.I), 0, 1)})`;
 }
 function step(dt) { // ทุกเวลาในเกมเดินผ่านฟังก์ชันนี้ พักเกมแล้วหยุดทั้งหมด
-  clock += dt; if (paused) return; cashPop -= dt; if (banT > 0 && (banT -= dt) <= 0) $('#ban').hidden = true; const J = jobs; jobs = []; for (const j of J) (j.t -= dt) <= 0 ? j.f() : jobs.push(j);
-  if (mode === 'run') { const k = slowT > 0 ? .3 : 1; slowT -= dt; runStep(dt * k); } else if (mode === 'allot') allotStep(dt); else if (mode === 'market') marketStep(dt); else if (mode === 'cards') cardStep(dt); else if (mode === 'menu') { dist += R.v * dt; for (const s of R.scen) s.d -= R.v * dt; R.scen = R.scen.filter(s => s.d > -4.4); let m = 0; for (const s of R.scen) if (s.s < 0) m = Math.max(m, s.d); if (m < 104) addScen(m + 5.5); cam = Math.sin(clock * .4) * .2; }
+  clock += dt; if (paused || hold) return; cashPop -= dt; if (banT > 0 && (banT -= dt) <= 0) $('#ban').hidden = true; const J = jobs; jobs = []; for (const j of J) (j.t -= dt) <= 0 ? j.f() : jobs.push(j);
+  if (mode === 'run') { const k = slowT > 0 ? .3 : 1; slowT -= dt; runStep(dt * k); } else if (mode === 'allot') allotStep(dt); else if (mode === 'market') marketStep(dt); else if (mode === 'cards') cardStep(dt); else if (mode === 'menu') { dist += R.v * dt; for (const s of R.scen) s.d -= R.v * dt; R.scen = R.scen.filter(s => s.d > -4.4); let m = 0; for (const s of R.scen) if (s.s < 0) m = Math.max(m, s.d); if (m < 104) addScen(m + 8); cam = Math.sin(clock * .4) * .2; }
 }
 let prevT = 0;
-function frame(now) { const dt = Math.min(.05, (now - prevT) / 1000 || 0); prevT = now; step(dt); render(paused ? 0 : dt); hud(); if (mode === 'menu') heroDraw(); music(); requestAnimationFrame(frame); }
+function frame(now) { const dt = Math.min(.05, (now - prevT) / 1000 || 0); prevT = now; step(dt); render(paused || hold ? 0 : dt); hud(); if (how) howDraw(); if (mode === 'menu') heroDraw(); music(); requestAnimationFrame(frame); }
 
 /* ---------- พอดีจอทุกขนาด: ถามเบราว์เซอร์ว่าส่วนไหนมองเห็นจริง แล้วย่อทั้งหน้าให้พอดี ---------- */
 let seenBox = null;
 function size() {
   const app = $('#app'), vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = seenBox || { x: 0, y: 0, w: innerWidth, h: vh }, w = Math.min(b.w, innerWidth - b.x), h = Math.min(b.h, vh - b.y); if (w < 20 || h < 20) return;
   Z = Math.min(h / 620, w / 350); Z = Z > 1 ? Math.max(1, Math.min(1.5, h / 860, w / 520)) : Z; W = w / Z; H = h / Z; app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.transform = `translate(${b.x}px,${b.y}px) scale(${Z})`; dpr = Math.min(2, devicePixelRatio || 1) * Z; if (W * H * dpr * dpr > 3.2e6) dpr = Math.sqrt(3.2e6 / W / H);
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); hor = H * .37; gy = H * .83; U = Math.min(W * .4, H * .3); sky = null; faceS = '';
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); hor = H * .25; gy = H * .84; U = Math.min(W * .46, H * .31); sky = null; faceS = '';
   $$('#thumbs canvas').forEach((c, i) => paint(c, 60, 60, x => { x.translate(30, CH[i].id === 'chai' || CH[i].id === 'sri' ? 38 : 34); x.scale(.72, .72); head(x, CH[i]); }));
 }
 new IntersectionObserver(l => { const e = l[l.length - 1], r = e.intersectionRect, b = e.boundingClientRect, n = r.width > 200 && r.height > 150 && (r.width < b.width - 2 || r.height < b.height - 2) ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; if (JSON.stringify(n) !== JSON.stringify(seenBox)) { seenBox = n; size(); } }, { threshold: Array.from({ length: 101 }, (_, i) => i / 100) }).observe($('#probe'));
