@@ -15,9 +15,10 @@
 :root{--ink:#2a1030;--red:#ff4356;--yel:#ffcb2e;--teal:#12b5a2;--cream:#fff6e0;--sky:#4cc9f0;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#2a1030;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0;width:100%}
 body{font:400 16px/1.4 Kanit,Loma,sans-serif;color:var(--ink)}
 #probe{position:fixed;inset:0;visibility:hidden;pointer-events:none}
-#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;touch-action:none}
+#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;overflow:clip;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
@@ -368,7 +369,7 @@ function makeSky() {
   while (x < farCv.width) { k = (k * 73 + 41) % 97; const w = U * (.12 + k % 5 * .05), q = b * (.25 + k % 7 * .08); if (k % 6 === 0) { f.beginPath(); f.moveTo(x, b); f.quadraticCurveTo(x + w * .4, b - q * .6, x + w * .5, b - q * 1.4); f.quadraticCurveTo(x + w * .6, b - q * .6, x + w, b); f.fill(); } else f.fillRect(x, b - q, w + 1, q); x += w; }
 }
 const wobX = d => Math.sin((dist + d) * .012) * d * .012 - Math.sin(dist * .012) * d * .012; // ถนนโค้งเล็กน้อย
-const PX = (x, d) => W / 2 + (x - cam) * U * prj(d) + wobX(d) * U * prj(d), PY = (h, d) => hor + (gy - hor) * prj(d) - h * U * prj(d);
+const PX = (x, d) => W / 2 + (x - cam) * U * prj(d) + wobX(d) * .5 * U * prj(d), PY = (h, d) => hor + (gy - hor) * prj(d) - h * U * prj(d);
 function road() {
   const c = cx; if (!sky) makeSky(); c.drawImage(sky, 0, 0, W, hor + 4); c.drawImage(farCv, -W * .15 - cam * 12 - Math.sin(dist * .012) * W * .1, hor - farCv.height + 2);
   c.fillStyle = scn.g; c.fillRect(0, hor, W, H - hor);
@@ -505,7 +506,7 @@ function drawBoss() {
 let cashPop = 0, hudS = '';
 function runStep(dt) {
   R.t += dt; if (R.end ? R.t > R.end : R.t > R.dur) return endRun(); const v = R.v * (R.boss ? 1 : .85 + .25 * Math.min(1, R.t / R.dur)) * (R.fever > 0 ? 1.15 : 1), prev = dist; dist += v * dt; R.ph += dt * (8 + v * .3);
-  if (keys.l) R.tx -= dt * 3.4; if (keys.r) R.tx += dt * 3.4; R.tx = clamp(R.tx, -1.02, 1.02); const slip = G.mod.id === 'rain' && !R.boss ? 9 : 17; R.px += (R.tx - R.px) * Math.min(1, dt * slip); cam += (R.px * .22 - cam) * Math.min(1, dt * 8);
+  if (keys.l) R.tx -= dt * 3.4; if (keys.r) R.tx += dt * 3.4; R.tx = clamp(R.tx, -1.02, 1.02); const slip = G.mod.id === 'rain' && !R.boss ? 9 : 17; R.px += (R.tx - R.px) * Math.min(1, dt * slip); cam += (R.px * .15 - cam) * Math.min(1, dt * 8);
   if (R.jl) { R.vh -= 14.5 * dt; R.h += R.vh * dt; if (R.h <= 0) { R.h = 0; R.jl = 0; R.vh = 0; burst(PX(R.px, 0), PY(0, 0), 4, ['#fff', scn.g], 100, 4); } }
   R.safe -= dt; R.hurt -= dt; if ((R.moodT -= dt) < 0) R.mood = G.joy < 30 ? 'sad' : 'ok'; if (R.fever > 0) { R.fever -= dt; R.meter = R.fever > 0 ? FEV * R.fever / (G.k.id === 'ton' ? 7 : 4.6) : 0; if (R.fever <= 0) R.safe = .8; }
   for (const s of R.scen) s.d -= v * dt; const n0 = R.scen.length; R.scen = R.scen.filter(s => s.d > -4.4); if (n0 - R.scen.length || R.scen.length < 26) { let m = 0; for (const s of R.scen) if (s.s < 0) m = Math.max(m, s.d); if (m < 104) addScen(m + 8); }
@@ -726,12 +727,20 @@ $('#pz').onclick = () => pause(true); $('#cont').onclick = () => pause(false); $
 
 /* ---------- ควบคุม ---------- */
 const keys = {}; let drag = null;
-cv.addEventListener('pointerdown', e => { if (mode !== 'run' || paused || hold) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), x0: R.tx, m: 0, j: 0 }; try { cv.setPointerCapture(e.pointerId); } catch {} });
-cv.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId || mode !== 'run') return; const dx = (e.clientX - drag.x) / Z, dy = (e.clientY - drag.y) / Z; drag.m = Math.max(drag.m, Math.hypot(dx, dy)); R.tx = clamp(drag.x0 + dx / (U * .72), -1.02, 1.02); if (Math.abs(drag.x0 + dx / (U * .72)) > 1.02) { drag.x0 = R.tx; drag.x = e.clientX; } if (dy < -38 && !drag.j && -dy > Math.abs(dx)) { drag.j = 1; jump(); } if (dy > 0 || drag.j && dy > -10) { drag.y = e.clientY; drag.j = 0; } });
-const up = e => { if (!drag || drag.id !== e.pointerId) return; if (e.type === 'pointerup' && drag.m < 14 && performance.now() - drag.t < 260) jump(); drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+const grab = e => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), x0: R.tx, m: 0, j: 0 }; };
+cv.addEventListener('pointerdown', e => { if (mode === 'run' && !paused && !hold) grab(e); });
+// ฟังที่ window: นิ้วที่ลากออกนอกฉากหรือสลับนิ้วยังคุมต่อได้ และยกนิ้วที่ไหนก็จบ ไม่มีอะไรค้าง
+addEventListener('pointermove', e => {
+  if (mode !== 'run' || paused || hold) return; if (!drag) { if (e.target === cv && (e.pointerType !== 'mouse' || e.buttons)) grab(e); return; } if (drag.id !== e.pointerId) return;
+  const k = U * .58, dx = (e.clientX - drag.x) / Z, dy = (e.clientY - drag.y) / Z, to = drag.x0 + dx / k; drag.m = Math.max(drag.m, Math.hypot(dx, dy)); R.tx = clamp(to, -1.02, 1.02); if (to !== R.tx) { drag.x0 = R.tx; drag.x = e.clientX; }
+  if (dy < -38 && !drag.j && -dy > Math.abs(dx)) { drag.j = 1; jump(); } if (dy > 0 || drag.j && dy > -10) { drag.y = e.clientY; drag.j = 0; }
+});
+const up = e => { if (!drag || drag.id !== e.pointerId) return; if (e.type === 'pointerup' && drag.m < 14 && performance.now() - drag.t < 260) jump(); drag = null; }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+for (const v of ['touchend', 'touchcancel']) addEventListener(v, e => { if (!e.touches.length) drag = null; });
+cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // กัน Safari เริ่มเลื่อนหรือซูมหน้าเว็บ
 addEventListener('keydown', e => { const k = e.key; if (hold && !paused) { if ((k === 'Enter' || k === ' ') && e.target.tagName !== 'BUTTON' && !e.repeat) { e.preventDefault(); (how ? $('#hnext') : $('#gate button')).click(); } return; } if ((k === 'Enter' || k === ' ') && mode === 'cards' && C?.done && e.target.tagName !== 'BUTTON') return goCard(); if (k === 'Enter' && mode === 'market' && e.target.tagName !== 'BUTTON') return $('#nextm').click(); if (k === 'ArrowLeft' || k === 'a') { keys.l = 1; if (!e.repeat && mode === 'cards') choose(0); if (mode === 'menu') setSel(sel - 1); } if (k === 'ArrowRight' || k === 'd') { keys.r = 1; if (!e.repeat && mode === 'cards') choose(1); if (mode === 'menu') setSel(sel + 1); } if ((k === ' ' || k === 'ArrowUp' || k === 'w') && mode === 'run') { e.preventDefault(); if (!e.repeat) jump(); } if (mode === 'allot' && k >= '1' && k <= '5') { const b = $$('#pots button')[k - 1]; drop(b.dataset.k, b); } if ((k === 'Escape' || k === 'p') && !e.repeat) pause(!paused); });
-addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = 0; if (e.key === 'ArrowRight' || e.key === 'd') keys.r = 0; }); addEventListener('blur', () => { keys.l = keys.r = 0; });
-document.addEventListener('touchmove', e => { if (e.target.tagName !== 'IMG') e.preventDefault(); }, { passive: false }); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'IMG') e.preventDefault(); });
+addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = 0; if (e.key === 'ArrowRight' || e.key === 'd') keys.r = 0; }); addEventListener('blur', () => { keys.l = keys.r = 0; drag = null; });
+document.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false }); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'IMG') e.preventDefault(); });
 
 /* ---------- วาดเฟรม ---------- */
 function render(dt) {
@@ -774,14 +783,21 @@ let prevT = 0;
 function frame(now) { const dt = Math.min(.05, (now - prevT) / 1000 || 0); prevT = now; step(dt); render(paused || hold ? 0 : dt); hud(); if (how) howDraw(); if (mode === 'menu') heroDraw(); music(); requestAnimationFrame(frame); }
 
 /* ---------- พอดีจอทุกขนาด: ถามเบราว์เซอร์ว่าส่วนไหนมองเห็นจริง แล้วย่อทั้งหน้าให้พอดี ---------- */
+const framed = self !== top;
+/* ล็อกภาพให้อยู่กับที่: ถ้าหน้าเว็บหรือกล่องเกมถูกเลื่อนหรือซูมค้าง ดึงกลับทันที */
+function lock() {
+  for (const e of [document.documentElement, document.body, $('#app'), $('#cards'), $('#cwrap')]) if (e.scrollLeft || e.scrollTop) e.scrollLeft = e.scrollTop = 0; if (scrollX || scrollY) scrollTo(0, 0);
+  const vv = window.visualViewport; if (vv?.scale > 1.02 && !lock.t) { const m = $('meta[name=viewport]'), v = m.content; m.content = v.replace('initial-scale=1', 'initial-scale=1.0001'); lock.t = setTimeout(() => { m.content = v; lock.t = 0; size(); }, 400); }
+}
+for (const e of ['scroll', 'touchend', 'touchcancel', 'orientationchange', 'pageshow']) addEventListener(e, lock, true); window.visualViewport?.addEventListener('scroll', lock); setInterval(lock, 400);
 let seenBox = null;
 function size() {
-  const app = $('#app'), vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = seenBox || { x: 0, y: 0, w: innerWidth, h: vh }, w = Math.min(b.w, innerWidth - b.x), h = Math.min(b.h, vh - b.y); if (w < 20 || h < 20) return;
+  const app = $('#app'), vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = framed && seenBox || { x: 0, y: 0, w: innerWidth, h: vh }, w = Math.min(b.w, innerWidth - b.x), h = Math.min(b.h, vh - b.y); if (w < 20 || h < 20) return;
   Z = Math.min(h / 620, w / 350); Z = Z > 1 ? Math.max(1, Math.min(1.5, h / 860, w / 520)) : Z; W = w / Z; H = h / Z; app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.transform = `translate(${b.x}px,${b.y}px) scale(${Z})`; dpr = Math.min(2, devicePixelRatio || 1) * Z; if (W * H * dpr * dpr > 3.2e6) dpr = Math.sqrt(3.2e6 / W / H);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); hor = H * .25; gy = H * .84; U = Math.min(W * .46, H * .31); sky = null; faceS = '';
   $$('#thumbs canvas').forEach((c, i) => paint(c, 60, 60, x => { x.translate(30, CH[i].id === 'chai' || CH[i].id === 'sri' ? 38 : 34); x.scale(.72, .72); head(x, CH[i]); }));
 }
-new IntersectionObserver(l => { const e = l[l.length - 1], r = e.intersectionRect, b = e.boundingClientRect, n = r.width > 200 && r.height > 150 && (r.width < b.width - 2 || r.height < b.height - 2) ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; if (JSON.stringify(n) !== JSON.stringify(seenBox)) { seenBox = n; size(); } }, { threshold: Array.from({ length: 101 }, (_, i) => i / 100) }).observe($('#probe'));
+const eye = new IntersectionObserver(l => { const e = l[l.length - 1], r = e.intersectionRect, b = e.boundingClientRect, n = r.width > 200 && r.height > 150 && (r.width < b.width - 2 || r.height < b.height - 2) ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; if (JSON.stringify(n) !== JSON.stringify(seenBox)) { seenBox = n; size(); } }, { threshold: Array.from({ length: 101 }, (_, i) => i / 100) }); eye.observe($('#probe')); if (framed) setInterval(() => { eye.disconnect(); eye.observe($('#probe')); }, 1000); // ถามซ้ำ กันค่าตำแหน่งเก่าค้าง
 new ResizeObserver(size).observe(document.documentElement); addEventListener('resize', size); window.visualViewport?.addEventListener('resize', size);
 document.fonts?.ready.then(() => { for (const k in SPR) delete SPR[k]; scene(SCN.indexOf(scn)); });
 sndUI(); size(); menu(); requestAnimationFrame(frame);

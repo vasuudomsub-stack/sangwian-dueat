@@ -12,10 +12,11 @@
 <style>
 :root{--ink:#2b1836;--ac:#17766f;--bg:#17a598;--soft:#f4eef6;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0f7f78;touch-action:manipulation}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0f7f78;touch-action:pan-y}
+body{position:fixed;inset:0;width:100%}
 body{font:400 16px/1.45 Anuphan,Loma,sans-serif;color:var(--ink)}
 #probe{position:fixed;inset:0;visibility:hidden;pointer-events:none}
-#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;overflow:clip;background:var(--bg);display:flex;flex-direction:column}
 #app.land{flex-direction:row}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
@@ -1016,12 +1017,22 @@ function coach(k, i = 0) { // ส่องไฟทีละจุด แตะ�
 /* ---------- พอดีจอทุกขนาด: ถามเบราว์เซอร์ว่าส่วนไหนมองเห็นจริง แล้วจัดหน้าให้พอดี ---------- */
 let seenBox = null;
 function size() {
-  const vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = seenBox || { x: 0, y: 0, w: innerWidth, h: vh }, w = Math.min(b.w, innerWidth - b.x), h = Math.min(b.h, vh - b.y); if (w < 20 || h < 20) return;
+  const vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = self !== top && seenBox || { x: 0, y: 0, w: innerWidth, h: vh }, w = Math.min(b.w, innerWidth - b.x), h = Math.min(b.h, vh - b.y); if (w < 20 || h < 20) return;
   const land = w / h > 1.150; let Z = land ? Math.min(h / 350, w / 640) : Math.min(h / 620, w / 350); if (Z > 1) Z = Math.max(1, Math.min(1.700, land ? Math.min(h / 600, w / 900) : Math.min(h / 860, w / 480)));
   let W = w / Z; const H = h / Z, full = W; W = land ? Math.min(W, H * 2.200, 1240) : Math.min(W, H * .7); if (land && H < 480) W = full;
   app.classList.toggle('land', land); app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.transform = `translate(${b.x + (w - W * Z) / 2}px,${b.y}px) scale(${Z})`; app.style.setProperty('--h', H + 'px'); app.style.setProperty('--ph', Math.max(312, H * .44) + 'px'); app.style.setProperty('--aw', Math.min(W * .5, H / .8) + 'px'); $('#coach')?.remove();
 }
 const eye = new IntersectionObserver(l => { const e = l[l.length - 1], r = e.intersectionRect, b = e.boundingClientRect, n = r.width > 200 && r.height > 150 && (r.width < b.width - 2 || r.height < b.height - 2) ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; if (JSON.stringify(n) !== JSON.stringify(seenBox)) { seenBox = n; size(); } }, { threshold: Array.from({ length: 101 }, (_, i) => i / 100) });
 eye.observe($('#probe')); const ro = new ResizeObserver(size); ro.observe(document.documentElement); addEventListener('resize', size); window.visualViewport?.addEventListener('resize', size);
+const scroller = el => { for (; el && el !== document.body; el = el.parentElement) if (/auto|scroll/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1) return el; return null; };
+document.addEventListener('touchmove', e => { if (e.cancelable && (e.touches.length > 1 || !scroller(e.target))) e.preventDefault(); }, { passive: false }); document.addEventListener('gesturestart', e => e.preventDefault());
+/* ล็อกภาพให้อยู่กับที่: ถ้าหน้าเว็บหรือกล่องเกมถูกเลื่อนหรือซูมค้าง ดึงกลับทันที */
+let unzoom = 0;
+function lock() {
+  for (const e of [document.documentElement, document.body, $('#app'), $('#art')]) if (e.scrollLeft || e.scrollTop) e.scrollLeft = e.scrollTop = 0; if (scrollX || scrollY) scrollTo(0, 0);
+  if (window.visualViewport?.scale > 1.02 && !unzoom) { const m = document.querySelector('meta[name=viewport]'), v = m.content; m.content = v.replace('initial-scale=1', 'initial-scale=1.0001'); unzoom = setTimeout(() => { m.content = v; unzoom = 0; }, 400); }
+}
+for (const e of ['scroll', 'touchend', 'touchcancel', 'orientationchange', 'pageshow']) addEventListener(e, lock, true); window.visualViewport?.addEventListener('scroll', lock); setInterval(lock, 400);
+if (self !== top) setInterval(() => { eye.disconnect(); eye.observe($('#probe')); }, 1000); // ถามตำแหน่งจอซ้ำ กันค่าเก่าค้าง
 size(); home();
 </script></body></html>

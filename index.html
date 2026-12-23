@@ -19,8 +19,8 @@
 :root{color-scheme:dark;--ink:#2a0d1c;--red:#e5263f;--sun:#ffd23f;--pale:#fff4e0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#2a0d1c;color:var(--pale);font:500 16px/1.35 Kanit,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
+body{position:fixed;inset:0;margin:0;background:#2a0d1c;color:var(--pale);font:500 16px/1.35 Kanit,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;overflow:clip}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 button{font:700 17px Kanit,sans-serif;color:var(--ink);background:var(--pale);border:3px solid var(--ink);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -674,7 +674,7 @@ function watch() {
   eye.observe($('#probe'));
 }
 function size() {
-  const vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = seenBox || { x: 0, y: 0, w: innerWidth, h: vh };
+  const vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = self !== top && seenBox || { x: 0, y: 0, w: innerWidth, h: vh };
   VX = b.x; VY = b.y; VW = Math.min(b.w, innerWidth - VX); VH = Math.min(b.h, vh - VY);
   const W = VW, H = VH, up = touch && H > W && W < 620; asking = up && !skipTurn; rot = up && skipTurn;
   // จอเตี้ยกว่า 360 (มีแถบ browser): จัดหน้าที่ความสูง 360 แล้วย่อทั้งหน้า จึงเห็นครบเสมอ
@@ -717,7 +717,17 @@ addEventListener('keyup', e => { if (MAP[e.code]) KEY[MAP[e.code]] = 0; });
 const drop = () => { for (const k in KEY) KEY[k] = 0; for (const k in PAD) PAD[k] = 0; for (const k in TAP) TAP[k] = 0; sid = null; base0(); };
 addEventListener('blur', drop);
 for (const v of ['gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(v, e => e.preventDefault());
-document.addEventListener('touchmove', e => { if (!e.target.closest('#box')) e.preventDefault(); }, { passive: false });
+const scroller = el => { for (; el && el !== document.body; el = el.parentElement) if (/auto|scroll/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1) return el; return null; };
+document.addEventListener('touchmove', e => { if (e.cancelable && (e.touches.length > 1 || !scroller(e.target))) e.preventDefault(); }, { passive: false });
+for (const v of ['touchend', 'touchcancel']) addEventListener(v, e => { if (e.touches.length) return; sid = null; dirs(0, 0); base0(); for (const b of document.querySelectorAll('.b.dn')) b.classList.remove('dn'); }); // ยกนิ้วหมดแล้ว จอยต้องกลับกลางเสมอ
+/* ล็อกภาพให้อยู่กับที่: ถ้าหน้าเว็บหรือกล่องเกมถูกเลื่อนหรือซูมค้าง ดึงกลับทันที */
+let unzoom = 0;
+function lock() {
+  for (const e of [document.documentElement, document.body, app]) if (e.scrollLeft || e.scrollTop) e.scrollLeft = e.scrollTop = 0; if (scrollX || scrollY) scrollTo(0, 0);
+  if (window.visualViewport?.scale > 1.02 && !unzoom) { const m = document.querySelector('meta[name=viewport]'), v = m.content; m.content = v.replace('initial-scale=1', 'initial-scale=1.0001'); unzoom = setTimeout(() => { m.content = v; unzoom = 0; }, 400); }
+}
+for (const e of ['scroll', 'touchend', 'touchcancel', 'orientationchange', 'pageshow']) addEventListener(e, lock, true); window.visualViewport?.addEventListener('scroll', lock); setInterval(lock, 400);
+if (self !== top) setInterval(watch, 1000); // ถามตำแหน่งจอซ้ำ กันค่าเก่าค้าง
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
 /* ---------- เมนู ---------- */
@@ -745,7 +755,7 @@ const hot = window.claude?.hot, boot = s => { if (s?.order?.length) { setMe(s.me
 hot?.snapshot?.(() => mode === 'menu' ? {} : { me, lvl, order, fightNo });
 if (hot?.ready) hot.ready(boot); else boot(hot?.data);
 // ไอคอนหน้าจอโฮม: ถ้ามีเวอร์ชันใหม่ โหลดให้เองตอนอยู่หน้าแรก
-const VER = '9da05fa6'; let fresh = null;
+const VER = 'd12a7c01'; let fresh = null;
 const look = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(v => { fresh = v.v !== VER && !location.search.includes(v.v) ? v.v : null; swap(); }).catch(() => {});
 const swap = () => { if (fresh && mode === 'menu') location.replace('./?' + fresh); };
 look(); setInterval(swap, 2000); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
