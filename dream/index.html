@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>นักวางแผนฝัน</title>
+<meta name="claude:search" content="เกมไขปริศนาและวางแผนภาษาไทย ผู้เล่นสืบเบาะแสจากห้องและคำพูดของลูกค้า ต่อเบาะแสหาต้นเหตุ แล้วเลือกเส้นทางกับของติดตัวพาเขาไปถึงฝัน มีหลายฉากจบ ภาพแนวกระดาษตัดสีสด เล่นในเบราว์เซอร์ได้ทุกเครื่อง">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="สืบ ต่อเบาะแส วางแผน แล้วลุ้นว่าเขาจะไปถึงฝันไหม เล่นได้เลยไม่ต้องลงแอป">
+<meta property="og:title" content="นักวางแผนฝัน"><meta property="og:description" content="สามลูกค้า สามความลับ คุณจะพาเขาไปถึงฝันได้ไหม"><meta property="og:image" content="https://vasuudomsub-stack.github.io/sangwian-dueat/dream/icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="นักวางแผนฝัน"><meta name="theme-color" content="#0f7f78">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Chonburi&family=Mali:wght@500;700&display=swap">
+<style>
+:root{--ink:#2b1836;--ac:#17766f;--bg:#17a598;--soft:#f4eef6;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0f7f78;touch-action:manipulation}
+body{font:400 16px/1.45 Anuphan,Loma,sans-serif;color:var(--ink)}
+#probe{position:fixed;inset:0;visibility:hidden;pointer-events:none}
+#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+#app.land{flex-direction:row}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+:focus{outline:none}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#art{position:relative;flex:1 1 0;overflow:hidden;background:var(--bg)}
+.land #art{flex:none;width:var(--aw)}
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{flex:none;height:var(--ph);background:#fff;padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;position:relative}
+.land #panel{flex:1;height:100%}
+#hud{position:absolute;left:0;right:0;top:0;padding:8px;display:flex;gap:7px;align-items:center;z-index:5;pointer-events:none}
+#hud>*{pointer-events:auto}
+.rb{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ic{width:22px;height:22px;flex:none;display:block}.ic path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#who{flex:1;display:flex;justify-content:center}
+#who>div{background:#fff;border-radius:22px;padding:5px 14px 6px;line-height:1.15;text-align:center;font-weight:700;font-size:15px}
+#who small{display:flex;gap:3px;justify-content:center;align-items:center;font-weight:400;font-size:13px}
+#who small .ic{width:15px;height:15px}#who small .ic path{stroke:#d9cfe0}#who small .f path{fill:#e2445c;stroke:#e2445c}
+h1,h2{font-family:Chonburi,Loma,serif;font-weight:400;margin:0;line-height:1.3}
+h1{font-size:37px}h2{font-size:23px}
+p{margin:0}
+.say{background:var(--soft);border-radius:16px;padding:9px 13px 10px;flex:1 1 auto;min-height:92px;position:relative;width:100%}
+.say b{display:block;font-size:14px;color:var(--ac)}.say p{font-size:16.5px;line-height:1.5}.say .h{opacity:0}
+.say.nar p{font-family:Mali,Loma;font-weight:500;font-size:15.5px}
+.say .tap{position:absolute;right:12px;bottom:6px;font-size:13px;color:#6f5c7b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{min-height:46px;border-radius:14px;background:#fff;border:2px solid var(--ac);padding:6px 12px;font-weight:600;font-size:15.5px;line-height:1.3;display:flex;align-items:center;gap:8px;width:100%}
+.op .ic{color:var(--ac)}.op:active{background:var(--soft)}.op:disabled{border-color:#e3dae7;color:#988aa1;cursor:default}.op:disabled .ic{color:#c4b8cb}
+.go{min-height:52px;border-radius:26px;background:var(--ac);color:#fff;font-weight:700;font-size:17px;padding:8px 20px;text-align:center;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+.go:active{filter:brightness(.88)}.go:disabled{background:#d8cfdd;color:#6f6178}
+.gh{min-height:52px;border-radius:26px;font-weight:600;font-size:15px;padding:8px 15px;background:var(--soft);display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.2;text-align:center}
+.row{display:flex;gap:8px;align-items:center}.push{margin-top:auto}
+.tea{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600;white-space:nowrap}.tea .ic{width:19px;height:19px;color:#ddd3e2}.tea .f .ic{color:#c8532a}
+.hint{font-size:14px;line-height:1.4;color:#5d4b69}
+/* ฉาก */
+.hot{cursor:pointer}.hot .dot{animation:dot 1.8s infinite}.hot.done .dot{display:none}.hot:focus-visible>rect{stroke:#fff;stroke-width:3}
+@keyframes dot{50%{opacity:.35}}
+.steam{animation:st 2.6s ease-in-out infinite}@keyframes st{50%{transform:translateY(-4px);opacity:.5}}
+.buzz{animation:st .3s infinite}
+.eyes{animation:bl 4.2s infinite;transform-box:fill-box;transform-origin:50% 55%}@keyframes bl{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+#act{animation:none}.talk>g,.talk{}
+.disco{animation:dot 1s infinite}
+.cl{cursor:pointer}
+.pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}@keyframes pop{from{transform:scale(.7);opacity:0}}
+#got{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.note{background:#fff;border-radius:5px;padding:9px 14px;font-family:Mali,Loma;font-weight:700;font-size:15px;line-height:1.35;display:flex;gap:9px;align-items:center;transform:rotate(-1.5deg);box-shadow:0 5px 0 rgba(43,24,54,.25);max-width:320px}
+.note .ic{color:var(--ac);width:26px;height:26px}
+/* กระดานเบาะแส */
+.board{position:absolute;inset:58px 0 0;padding:4px 12px 14px;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}
+.clue{background:#fff;border-radius:5px;padding:8px 9px;font-family:Mali,Loma;font-weight:500;font-size:14px;line-height:1.35;display:flex;gap:7px;align-items:flex-start;min-height:64px;box-shadow:0 3px 0 rgba(43,24,54,.22);width:100%}
+.clue:nth-child(odd){transform:rotate(-.8deg)}.clue:nth-child(3n){transform:rotate(.9deg)}
+.clue .ic{color:var(--ac);margin-top:1px}.clue.on{background:var(--ink);color:#fff}.clue.on .ic{color:#fff}.clue em{font-style:normal;font-size:13px;display:block;color:#a02448;font-weight:700}.clue.on em{color:#ffc0cd}
+.thr{display:flex;gap:9px;align-items:flex-start;border-top:2px solid var(--soft);padding-top:8px;line-height:1.4;font-size:15px}.thr .ic{color:#e2445c;margin-top:1px}.thr b{display:block;font-size:16px;line-height:1.3}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* แผนที่ */
+#map{position:absolute;inset:0;background:linear-gradient(#bfeee6,#fff3c4 62%,#ffd6a0)}
+#map>svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;transform:translate(-50%,-22px);width:106px;display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.2;font-weight:600;text-align:center;z-index:2}
+.nd i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;margin-bottom:2px;transition:transform .15s}
+.nd i .ic{width:24px;height:24px}
+.nd span{background:rgba(255,255,255,.86);border-radius:8px;padding:1px 5px 2px}
+.nd.far i{background:#e4dfe6;color:#8c7f95}.nd.far{color:#5d4b69}.nd.on i{background:var(--ac);color:#fff;transform:scale(1.12)}.nd.sel i{box-shadow:0 0 0 4px var(--ink)}.nd.on span{background:var(--ac);color:#fff}
+.cloud{position:absolute;top:-7px;left:66px;display:flex}.nd.rt .cloud{left:auto;right:0}.nd.tp .cloud{left:auto;right:70px}
+.cloud u{text-decoration:none;min-width:24px;height:20px;border-radius:11px;background:#75638a;color:#fff;font-size:13px;line-height:20px;padding:0 5px;margin-right:-5px;display:grid;place-items:center;border:2px solid #fff;box-sizing:content-box}
+.cloud u.k{background:#2f6fd0}.cloud u.c{background:#1d9a62}.cloud .ic{width:14px;height:14px}
+#tok{position:absolute;width:46px;height:50px;transform:translate(-50%,-56px);z-index:4;transition:left 1s ease-in-out,top 1s ease-in-out;pointer-events:none}
+#tok svg{width:100%;height:100%;display:block;overflow:visible}#tok.duo{width:78px;height:48px}.md svg.w2,.md .w2{width:58px}.say p{white-space:pre-line}.walk svg{animation:wk .3s infinite}@keyframes wk{50%{transform:translateY(-6px) rotate(5deg)}}
+.wx{position:absolute;inset:0;z-index:3;pointer-events:none;background:rgba(43,24,54,.42);animation:fd .3s}.wx.p{background:rgba(255,240,150,.42)}@keyframes fd{from{opacity:0}}
+.wx path{stroke:#dbe9ff;stroke-width:3;fill:none;stroke-linecap:round;animation:rn .5s linear infinite}@keyframes rn{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+.inf{background:var(--soft);border-radius:14px;padding:8px 12px 9px;font-size:15px;line-height:1.4;flex:1 1 auto;min-height:88px}.inf b{font-size:16px}
+.hz{display:flex;gap:6px;align-items:flex-start;font-size:14px;margin-top:3px;line-height:1.35}.hz .ic{width:18px;height:18px;color:#2f6fd0}.hz.q .ic{color:#75638a}.hz.c .ic{color:#1d9a62}
+.bag{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.it{height:46px;border-radius:13px;border:2px solid #dcd2e1;display:grid;place-items:center;background:#fff;color:#5d4b69;width:100%}.it.on{background:var(--ac);border-color:var(--ac);color:#fff}.it.sel{box-shadow:0 0 0 3px var(--ink)}
+.md{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;flex:1}.md svg{width:40px;height:42px;flex:none}
+/* จบ */
+.end h2{font-size:25px}#panel.end{height:auto;min-height:var(--ph);max-height:66%}.land #panel.end{height:100%;max-height:none}#panel.plan{height:calc(var(--ph) - 18px)}.land #panel.plan{height:100%}.big p{font-size:18.5px}.end p{font-size:16px;line-height:1.55}.les{font-family:Mali,Loma;font-weight:700;color:var(--ac);font-size:16px!important}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#8a5a00}.tag .ic{width:18px;height:18px}.tag .ic path{fill:#ffc928;stroke:#c98a00}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.alb button{border-radius:12px;overflow:hidden;background:var(--soft);font-size:13px;line-height:1.25;font-weight:600;width:100%;padding-bottom:6px;text-align:center}.alb div{position:relative;height:84px;margin-bottom:4px;display:grid;place-items:center;color:#b3a5bb;font:400 30px Chonburi,Loma}
+.alb .no{color:#6f5c7b}
+.full #art{display:none}.full #panel{height:100%;width:100%;max-width:760px;margin:auto;flex:1}
+#cimg{width:auto;max-width:100%;border-radius:14px;display:block;margin:0 auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.land.full .cd{flex-direction:row;align-items:center}.cd{display:flex;flex-direction:column;gap:12px;flex:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="probe"></div>
+<div id="app"><div id="art"></div><div id="panel"></div></div>
+<script>
+'use strict';
+/* ---------- เนื้อเรื่อง ---------- 
+ k = สายของผู้เล่น: d นักสืบ, h ใจดี, s กันไว้ก่อน, b กล้าลอง
+ tr = ความไว้ใจที่เปลี่ยน, need = ต้องไว้ใจเท่าไรถึงจะยอม, rev = เบาะแสนี้ทำให้เห็นพายุไหนล่วงหน้า */
+const CASES = [
+{
+  id: 'beam', name: 'บีม', job: 'หนุ่มออฟฟิศสายเปย์', dream: 'อยากมีคอนโดเป็นของตัวเอง', bg: '#ff8b45', bg2: '#ffb27a', ac: '#2447d6', trust: 2,
+  intro: [['smug', 'หวัดดีครับพี่ ผมบีม อยากมีคอนโดครับ เอาแบบเพื่อนเห็นแล้วต้องร้องว้าว'], ['ok', 'ปัญหามีนิดเดียว เงินมันหายไปเองทุกเดือน ผมไม่ค่อยใช้เงินนะ ถามใครก็ได้'], ['shy', 'นี่ห้องเช่าผมเอง ดูได้ตามสบาย ยกเว้นลิ้นชักนะครับ ลิ้นชักมัน… รก']],
+  obj: [
+    { id: 'shoes', t: 'กล่องรองเท้า', say: 'กล่องรองเท้าใหม่เอี่ยมสามกล่อง เบอร์ 38, 41 และ 44 คุณเหลือบมองเท้าบีม บีมใส่เบอร์ 42', m: 'shy' },
+    { id: 'photo', t: 'รูปบนผนัง', say: 'บีมยืนพิงรถหรู ยิ้มเหมือนเป็นเจ้าของ แต่หลังรูปเขียนว่า “ขอบคุณที่ให้ยืมถ่ายนะพี่ จาก รปภ. ตึกบี”', m: 'smug' },
+    { id: 'fridge', t: 'ตู้เย็น', say: 'ไข่สองฟองกับซอสครึ่งขวด ตู้เย็นครางครืดๆ เหมือนกำลังสั่งเสีย บีมบอกว่า “มันร้องแบบนี้มาเดือนนึงแล้วครับ ผมว่ามันมีความสุข”', m: 'ok' },
+    { id: 'bill', t: 'บิลบนโต๊ะ', say: 'บิลหมูกระทะ แปดที่ น้ำแข็งสี่ถัง ช่องผู้จ่ายมีลายเซ็นเดียวคือบีม พร้อมรูปหัวใจ', m: 'shy' },
+    { id: 'env', t: 'ลิ้นชัก', need: 4, lock: 'บีมเอามือวางทับลิ้นชักทันที “อันนี้ไว้ก่อนนะครับพี่ เราเพิ่งรู้จักกันเอง”', say: 'บีมถอนหายใจแล้วเปิดให้เอง ข้างในมีซองเขียนว่า “คืนน้าอ้อย” ซองบางมาก “ผมใส่เดือนละนิดครับ แต่ยังไม่กล้าไปหาน้าเลย”', m: 'sad' }],
+  talk: [
+    { q: 'วันเงินเดือนออก', o: [
+      { t: 'เล่าวันเงินเดือนออกให้ฟังหน่อย ตั้งแต่ตื่นเลย', k: 'd', tr: 0, clue: 'payday', m: 'joy', say: 'ตื่นมาก็พิมพ์ในกลุ่มเลยครับ “เย็นนี้บีมเลี้ยง!” สติกเกอร์เด้งมาสามสิบอัน ช่วงนั้นคือดีที่สุดของเดือน' },
+      { t: 'หล่อขนาดนี้ เงินคงหมดไปกับค่าเจลแต่งผม', k: 'h', tr: 1, m: 'joy', say: 'ฮ่าๆ พี่เข้าใจผมว่ะ เจลกระปุกเดียวใช้ได้ครึ่งปีครับ ผมประหยัดกว่าที่เห็นนะ' },
+      { t: 'ใช้เงินเกินตัวใช่ไหม ยอมรับมาเถอะ', k: 'b', tr: -1, m: 'worry', say: 'โห พี่ เปิดมาก็แทงเลยเหรอ… ผมบอกแล้วไงว่าไม่ค่อยใช้' }] },
+    { q: 'เพื่อนที่ทำงาน', o: [
+      { t: 'เพื่อนๆ คงรักบีมน่าดูเลยเนอะ', k: 'h', tr: 1, clue: 'quiet', m: 'sad', say: 'รักสิครับ… ก็ตอนผมเลี้ยงอะนะ เดือนก่อนผมบอกว่าขอพัก กลุ่มเงียบไปสี่วัน ผมเปิดดูทุกชั่วโมงเลย' },
+      { t: 'มีเพื่อนยืมเงินแล้วไม่คืนไหม', k: 'd', tr: 0, m: 'ok', say: 'ไม่มีครับ ไม่มีใครขอด้วย ผมอยากให้เอง เห็นใครเศร้าๆ ผมก็ซื้อของให้ แค่นั้น' },
+      { t: 'เพื่อนที่รอให้เลี้ยง เลิกคบไปเถอะ', k: 'b', tr: -1, m: 'worry', say: 'พี่ไม่รู้จักพวกเขาสักหน่อย ถ้าเลิกคบ ผมก็ไม่เหลือใครแล้วดิ' }] },
+    { q: 'คอนโดในฝัน', o: [
+      { t: 'เช้าวันแรกในห้องนั้น บีมอยากเห็นอะไร', k: 'h', tr: 1, clue: 'sun', m: 'ok', say: 'แดดครับ ห้องนี้หน้าต่างติดกำแพง ผมอยากตื่นมาแล้วมีแดด… เออ แปลกดี ผมไม่ได้นึกถึงสระว่ายน้ำเลย' },
+      { t: 'เล็งห้องไหนไว้แล้วบ้าง', k: 'd', tr: 0, clue: 'lux', m: 'smug', say: 'นี่เลย ชั้นบนสุด อ่างอาบน้ำมีไฟเจ็ดสี! พนักงานขายบอกว่าบุคลิกผมเหมาะมาก' },
+      { t: 'ผ่อนไหวก่อนค่อยฝันดีไหม', k: 's', tr: 0, m: 'sad', say: 'ครับ… แม่ก็พูดแบบนี้เป๊ะเลย' }] },
+    { q: 'คนที่บ้าน', o: [
+      { t: 'ที่บ้านมีใครรู้เรื่องฝันนี้ไหม', k: 'd', tr: 0, clue: 'aunt', m: 'shy', say: 'น้าอ้อยรู้คนเดียวครับ น้าเป็นครู ใจดีมาก แต่ช่วงนี้… ผมไม่ค่อยว่างไปหาน่ะ (บีมมองเพดาน)' },
+      { t: 'ถ้าแม่มาเห็นห้องนี้ แม่จะพูดว่าอะไร', k: 'h', tr: 1, m: 'joy', say: '“บีม นี่ห้องหรือกล่อง” ฮ่าๆ แล้วแม่ก็จะเก็บห้องให้ทั้งที่บ่นอยู่' },
+      { t: 'ติดเงินใครอยู่หรือเปล่า', k: 'b', tr: -1, need: 4, okTr: 0, clue: 'aunt', m: 'shy', say: 'พี่นี่ดูออกหมดเลยนะ… น้าอ้อยครับ น้าไม่เคยทวงด้วย ยิ่งไม่ทวงผมยิ่งไม่กล้าไปหา', alt: 'ไม่มี๊! (เสียงสูงผิดปกติ) เปลี่ยนเรื่องดีกว่าครับ' }] }],
+  clues: {
+    shoes: { ic: 'gift', t: 'รองเท้าใหม่ 3 คู่ ไม่มีเบอร์ของบีมเลย' }, photo: { ic: 'photo', t: 'รูปคู่รถหรู รถยืมเขามาถ่าย' },
+    fridge: { ic: 'fridge', t: 'ตู้เย็นใกล้พัง มีไข่ 2 ฟอง', rev: ['fix'] }, bill: { ic: 'bill', t: 'บิลหมูกระทะ 8 ที่ บีมจ่ายคนเดียว' },
+    env: { ic: 'mail', t: 'ซอง “คืนน้าอ้อย” ที่ยังไม่กล้าเอาไปให้' }, payday: { ic: 'horn', t: 'เงินออกปุ๊บ ประกาศ “บีมเลี้ยง!”' },
+    quiet: { ic: 'chat', t: 'วันที่ไม่เลี้ยง กลุ่มเงียบไป 4 วัน' }, sun: { ic: 'sun', t: 'ฝันจริงๆ คือหน้าต่างที่มีแดด' },
+    lux: { ic: 'tower', t: 'เล็งห้องชั้นบนสุด อ่างมีไฟเจ็ดสี' }, aunt: { ic: 'user', t: 'มีน้าอ้อยเป็นครู พูดถึงแล้วหลบตา' } },
+  ins: [
+    { id: 'gift', t: 'เงินไม่ได้หมดกับตัวบีม', s: 'กับตัวเองเขาประหยัดสุดๆ เงินไหลออกไปหาคนอื่นต่างหาก', p: ['shoes+bill', 'shoes+fridge', 'bill+fridge', 'shoes+payday', 'fridge+payday', 'bill+payday'], rev: ['party', 'leak'] },
+    { id: 'fear', t: 'บีมกลัวความเงียบ', s: 'เลี้ยงแล้วมีคนคุย ไม่เลี้ยงแล้วเงียบ เขาเลยเลี้ยงต่อไปเรื่อยๆ', p: ['quiet+payday', 'quiet+bill', 'quiet+shoes', 'quiet+photo'], rev: ['lone', 'party'] },
+    { id: 'real', t: 'ความหรูเป็นแค่ฉาก', s: 'ของที่เขาโชว์ไม่ใช่ของที่เขาอยากได้ ห้องหรูจะกลายเป็นภาระ', p: ['sun+lux', 'sun+photo', 'lux+fridge', 'photo+fridge', 'photo+lux'], rev: ['load'] },
+    { id: 'debt', t: 'บีมหลบหน้าน้าเพราะอาย', s: 'เขาไม่ได้ลืมคืนเงิน เขาแค่อายที่คืนได้ทีละนิด มีเส้นทางใหม่เปิดบนแผนที่', p: ['env+aunt', 'env+quiet', 'env+payday'], rev: ['shame'], open: 1 }],
+  causes: [
+    { t: 'บีมช้อปให้ตัวเองเพลินไปหน่อย', m: 'ok', say: 'อ๋อ… ครับ คงงั้นมั้ง (บีมก้มมองรองเท้าคู่เก่าของตัวเอง แล้วไม่พูดอะไรต่อ)' },
+    { t: 'บีมใช้เงินซื้อความรู้สึกว่ามีคนรัก', ok: 1, m: 'sad', say: '…พี่ ผมไม่เคยพูดคำนี้ออกมาเลยนะ แต่ใช่ครับ ผมกลัวว่าถ้าไม่จ่าย จะไม่มีใครอยู่' },
+    { t: 'เงินเดือนบีมน้อยเกินไป', m: 'smug', say: 'นั่นไง! ผมว่าแล้ว! งั้นถ้าเงินเดือนขึ้น ผมก็เลี้ยงได้ใหญ่กว่าเดิมสิ' },
+    { t: 'บีมโดนเพื่อนหลอกใช้', m: 'worry', say: 'ไม่ใช่นะพี่ ไม่มีใครขอผมเลย ผมเสนอตัวเองทุกครั้ง' }],
+  haz: {
+    party: { n: 'ตี้ด่วน', d: 'เพื่อนทักว่า “คืนนี้ว่างปะ” ในวันที่เงินเพิ่งเข้า', p: '“คืนนี้ว่างปะ” เด้งมา บีมตอบ “ไปครับ แต่รอบนี้หารนะ คอนโดผมร้องไห้อยู่” ทั้งกลุ่มขำ แล้วก็หาร', h: '“คืนนี้ว่างปะ” เด้งมา รู้ตัวอีกที บีมถือบิลแปดที่อยู่คนเดียว' },
+    lone: { n: 'คืนที่เงียบ', d: 'กลุ่มแชตไม่มีใครทัก ใจเริ่มหวิว', p: 'กลุ่มเงียบ แต่ต้น เพื่อนโต๊ะข้างๆ ทักมาว่า “มากินมาม่าห้องเราปะ ใส่ไข่ให้” บีมยิ้มทั้งคืน', h: 'กลุ่มเงียบไปสามวัน บีมทนไม่ไหว ซื้อโดนัทสี่กล่องไปวางกลางออฟฟิศ' },
+    leak: { n: 'เงินมาไว ไปไว', d: 'ยิ่งหาได้มาก ยิ่งมีข้ออ้างจ่ายมาก', p: 'เงินพิเศษเข้าปุ๊บ มันเดินไปนอนในบัญชีฝันเอง ก่อนที่บีมจะทันคิดชื่อร้าน', h: 'งานเสริมได้เงินดี บีมเลยฉลอง ฉลองที่ได้ฉลองด้วย' },
+    shame: { n: 'หน้าประตูบ้านน้า', d: 'มาถึงแล้วแต่ไม่กล้ากดกริ่ง', p: 'บีมยื่นจดหมายแทนคำพูด น้าอ้อยอ่านจบแล้วบอกว่า “เข้ามากินข้าวก่อนลูก”', h: 'บีมยืนหน้าบ้านน้ายี่สิบนาที ลูบหมาข้างบ้าน แล้วก็กลับ' },
+    fix: { n: 'ของพังกะทันหัน', d: 'ตู้เย็นที่ครางมาทั้งเดือนตัดสินใจลาออก', p: 'ตู้เย็นหยุดคราง… ตลอดกาล บีมไว้อาลัยหนึ่งนาที แล้วหยิบเงินสำรองมาซ่อม แผนเดินต่อ', h: 'ตู้เย็นพัง เงินคอนโดเลยกลายเป็นตู้เย็น มันเงียบดี แต่บีมไม่เงียบ' },
+    load: { n: 'ภาระก้อนโต', d: 'ห้องสวยมาก สวยจนต้องอยู่เพื่อจ่ายมัน', p: '', h: 'ห้องสวยมาก แต่บีมไม่กล้าเปิดแอร์ ไม่กล้าเปิดไฟเจ็ดสี ไม่กล้าแม้แต่หายใจแรง' } },
+  nodes: {
+    a1: { ic: 'split', n: 'แยกเงินฝันตั้งแต่วันแรก', d: 'เงินเข้าปุ๊บ แบ่งไปบัญชีฝันก่อน ที่เหลือใช้ได้เต็มที่', st: 1, hz: ['party'], say: 'แปลว่าที่เหลือเลี้ยงได้อยู่ใช่ไหมครับ โอเค ไหว' },
+    b1: { ic: 'stop', n: 'เลิกเลี้ยงทุกคนทันที', d: 'หักดิบ ไม่จ่ายให้ใครอีกเลย เห็นผลเร็วมาก', st: 3, hz: ['lone'], say: 'ทันทีเลยเหรอครับ… แบบ… พรุ่งนี้เลยเหรอ' },
+    c1: { ic: 'bag', n: 'รับงานเสริม', d: 'หาเงินเพิ่ม โดยไม่ต้องเปลี่ยนนิสัยอะไร', st: 1, hz: ['leak'], say: 'ชอบ! มีเงินเพิ่มคือดี!' },
+    a2: { ic: 'pot', n: 'ตี้ทำกินเอง คนละอย่าง', d: 'ยังเจอเพื่อนเหมือนเดิม แต่ทุกคนช่วยกันหิ้วของมา', st: 1, hz: ['lone'], alt: { lone: { p: 'ตี้แรกมีคนมาแค่ต้นคนเดียว หิ้วไข่มาหนึ่งแผง บีมบอกว่า “มาแค่นี้เองเหรอ” ต้นตอบว่า “แค่นี้ก็อิ่มแล้วปะ” จริงด้วย', h: 'ตี้แรกไม่มีใครตอบว่ามา บีมใจเสีย เลยพิมพ์เพิ่มว่า “งั้นบีมออกให้หมดเลย!” ทุกคนมาใน 10 นาที' } }, say: 'ผมทำไข่เจียวได้อย่างเดียวนะ แต่เป็นไข่เจียวที่มั่นใจ' },
+    b2: { ic: 'mail', n: 'ไปหาน้าอ้อย', d: 'เอาซองไปให้ด้วยตัวเอง แม้จะยังไม่ครบ', st: 2, hz: ['shame'], secret: 1, say: '…ไปก็ได้ครับ แต่พี่ช่วยคิดคำพูดให้หน่อยนะ' },
+    c2: { ic: 'lock', n: 'เก็บตัวเงียบๆ', d: 'งดเจอเพื่อนไปก่อน เก็บเงินอย่างเดียว', st: 2, hz: ['lone', 'fix'], alt: { lone: { p: 'อยู่คนเดียวคืนที่ห้า ต้นมาเคาะประตูพร้อมมาม่าสองซอง “หายไปไหนมา” แค่ประโยคเดียว บีมก็ไหวไปอีกเดือน', h: 'อยู่คนเดียวคืนที่ห้า บีมเริ่มคุยกับตู้เย็น คืนที่หกเขาสั่งชาบูมาแปดที่ เผื่อมีใครอยากมา' } }, say: 'อยู่คนเดียวกับตู้เย็นที่คราง… ก็ได้ครับ' },
+    a3: { ic: 'sun', n: 'ห้องเล็กที่มีแดด', d: 'ห้องมือสอง ไม่หรู แต่หน้าต่างหันไปทางตะวันออก', st: 1, hz: ['fix'], say: 'รูปนี้… แดดเข้าถึงเตียงเลยอะพี่' },
+    b3: { ic: 'tower', n: 'ห้องหรูชั้นบนสุด', d: 'อ่างไฟเจ็ดสี ถ่ายรูปขึ้นทุกมุม', st: 0, hz: ['load'], say: 'พี่!!! นี่แหละผม!!!' },
+    c3: { ic: 'key', n: 'เช่าห้องใหม่ที่ชอบไปก่อน', d: 'ยังไม่ซื้อ แต่ย้ายไปห้องที่มีหน้าต่างและมีครัว', st: 0, hz: ['party'], alt: { party: { p: 'เพื่อนรู้ข่าวย้ายห้อง ทักว่า “ขึ้นบ้านใหม่ บีมเลี้ยงใช่ปะ!” บีมตอบ “เลี้ยงน้ำเปล่า กับข้าวหิ้วกันมา” ไม่มีใครว่าอะไรสักคำ', h: 'เพื่อนรู้ข่าวย้ายห้อง ทักว่า “ขึ้นบ้านใหม่ บีมเลี้ยงใช่ปะ!” บีมมีเก้าอี้ตัวเดียว แต่สั่งพิซซ่าสิบสองถาด' } }, say: 'ไม่ต้องรีบซื้อก็ได้เหรอครับ ผมนึกว่าต้องรีบ' } },
+  edges: { s: ['a1', 'b1', 'c1'], a1: ['a2', 'b2'], b1: ['a2', 'b2', 'c2'], c1: ['a2', 'c2'], a2: ['a3', 'c3'], b2: ['a3', 'c3'], c2: ['a3', 'b3'] },
+  items: {
+    no: { ic: 'chat', n: 'คำปฏิเสธฉบับน่ารัก', d: 'ประโยคติดตลกไว้บอกเพื่อนว่า “รอบนี้หารนะ”', c: ['party'] },
+    pal: { ic: 'user', n: 'เพื่อนแท้หนึ่งคน', d: 'ต้น โต๊ะข้างๆ คนที่ชวนกินมาม่าโดยไม่ถามว่าใครจ่าย', c: ['lone'] },
+    save: { ic: 'shield', n: 'ถุงเงินสำรอง', d: 'เงินที่แยกไว้ ห้ามแตะจนกว่าอะไรสักอย่างจะพัง', c: ['fix'], safe: 1 },
+    auto: { ic: 'clock', n: 'โอนออมอัตโนมัติ', d: 'เงินเข้าแล้วแบ่งไปเก็บเอง ก่อนมือจะทันไว', c: ['leak'], safe: 1 },
+    note: { ic: 'pen', n: 'จดหมายเขียนมือ', d: 'สำหรับเรื่องที่พูดต่อหน้าไม่ออก', c: ['shame'] },
+    fun: { ic: 'star', n: 'นาฬิกาเรือนวาววับ', d: 'ไม่ได้ช่วยอะไรเลย แต่บีมใส่แล้วยอมทำตามแผนง่ายขึ้น', c: [], st: -1 } },
+  slip: 'บีมพยักหน้ากับแผนนี้ทุกข้อ แต่คุณเห็นรูปชาบูสิบสองที่ในสตอรี่ แคปชันว่า “ครั้งสุดท้ายจริงๆ (ภาค 3)” แผนฝืนเขามากไป',
+  ends: [
+    { t: 'แดดแรกของบีม', s: 'หกโมงครึ่ง แดดเลื่อนมาถึงปลายเตียง บีมไม่ได้ถ่ายรูปลงที่ไหน เขาส่งให้ต้นคนเดียว ต้นตอบกลับมาว่า “สวย มากินข้าวด้วยได้ปะ เดี๋ยวซื้อไข่ไป”', l: 'พอไม่ต้องซื้อใจใคร เงินก็อยู่กับเราเอง' },
+    { t: 'ซองที่หนาขึ้น', s: 'น้าอ้อยไม่ได้นับเงินในซองเลย น้านับว่าบีมกินข้าวไปกี่จาน บีมคืนเดือนละนิดจนครบ แล้วยังแวะมาทุกวันเสาร์ ห้องใหม่ของเขามีแดด และมีรูปน้าอ้อยแทนรูปรถหรู', l: 'หนี้ที่คุยกันได้ เบากว่าหนี้ที่หลบหน้า' },
+    { t: 'ห้องหรู นอนพื้น', s: 'บีมได้ห้องชั้นบนสุดจริงๆ อ่างไฟเจ็ดสีด้วย แต่ไม่เหลือเงินซื้อเตียง คืนแรกเขานอนในอ่าง เปิดไฟสีม่วง แล้วส่งข้อความหาคุณว่า “พี่… มันลื่นอะ”', l: 'ถึงฝันแล้ว แต่ฝันของใครกันแน่นะ' },
+    { t: 'ห้องเช่าที่มีคนมาหา', s: 'บีมยังไม่ซื้อคอนโด เขาเช่าห้องที่มีครัวกับหน้าต่างบานใหญ่ เย็นวันศุกร์เพื่อนสี่คนหิ้วของมาทำกินเอง ไม่มีใครเลี้ยงใคร บีมทำไข่เจียวไหม้ และไม่มีใครกลับบ้านก่อน', l: 'ยังไม่ซื้อวันนี้ ก็เป็นแผนที่ดีได้' },
+    { t: 'คืนนี้บีมเลี้ยง… อีกแล้ว', s: 'บีมนั่งอยู่หัวโต๊ะ เพื่อนสิบสองคนชนแก้ว เขาหัวเราะดังที่สุด แต่พอบิลมา เขาเงียบที่สุด กลางดึกเขาทักหาคุณ “พี่ครับ เราลองใหม่ได้ไหม”', l: '' }]
+},
+{
+  id: 'oi', name: 'ครูอ้อย', job: 'ครูใกล้เกษียณ ใจดีจนน่าห่วง', dream: 'อยากเปิดร้านกาแฟเล็กๆ', bg: '#f58fa9', bg2: '#ffc0cd', ac: '#12694c', trust: 2,
+  intro: [['ok', 'สวัสดีค่ะ ครูอ้อยนะคะ ขอโทษที่รบกวนค่ะ นั่งก่อนค่ะ ขอโทษที่เก้าอี้แข็งไปนิดนะคะ'], ['shy', 'ปีหน้าครูเกษียณ อยากเปิดร้านกาแฟเล็กๆ แต่เงินเก็บเหลือน้อยกว่าที่คิด'], ['worry', 'ครูคงเป็นคนเก็บเงินไม่เก่งเองแหละค่ะ ขอโทษนะคะที่ต้องมาฟังเรื่องแบบนี้']],
+  obj: [
+    { id: 'cups', t: 'ชั้นแก้ว', say: 'แก้วสามสิบเอ็ดใบ ทุกใบเขียนชื่อรุ่น แม้แต่เครื่องบดกาแฟก็มีโบว์ผูกว่า “จาก ม.3/2 รักครูที่สุด” ครูไม่ได้ซื้อเองสักชิ้น', m: 'joy' },
+    { id: 'jar', t: 'สมุดฝากเงิน', say: 'ฝากทุกวันที่หนึ่ง ไม่เคยขาดแม้แต่เดือนเดียวตลอดยี่สิบปี ครูบอกว่า “เห็นไหมคะ ครูเก็บไม่เก่งเลย” คุณมองสมุดอีกรอบเผื่ออ่านผิด', m: 'worry' },
+    { id: 'draft', t: 'มือถือ', say: 'มีข้อความค้างอยู่ ยังไม่ได้ส่ง “ขอโทษนะจ๊ะ คือครูอยากจะขอ…” แล้วก็หยุดแค่นั้น วันที่ร่างคือสามเดือนก่อน', m: 'shy' },
+    { id: 'book', t: 'สมุดปกดอกไม้', need: 3, lock: 'ครูอ้อยหยิบสมุดไปกอดไว้ “อันนี้… การบ้านเด็กค่ะ” แต่ตอนนี้ปิดเทอม', say: 'รายชื่อคนยืมเงินเก้าคน ทุกชื่อมีหัวใจกำกับว่า “ไม่ต้องรีบนะจ๊ะ” ชื่อแรกคือ “บีม หลานรัก”', m: 'shy' },
+    { id: 'guar', t: 'กระดาษในหนังสือ', need: 4, lock: 'มีกระดาษพับซ่อนอยู่ในแบบเรียน ครูรีบบอก “ที่คั่นหนังสือค่ะ!” ทั้งที่มันมีอากรแสตมป์ติดอยู่', say: 'สัญญาค้ำประกันรถให้เพื่อนของคนรู้จัก ยังไม่ได้เซ็น นัดวันศุกร์นี้ ครูบอกว่า “เขาว่าแค่เซ็นเป็นพิธีค่ะ”', m: 'worry' }],
+  talk: [
+    { q: 'กาแฟของครู', o: [
+      { t: 'ใครได้กินกาแฟฝีมือครูเป็นคนแรก', k: 'h', tr: 1, clue: 'jam', m: 'joy', say: 'ยายแจ่มข้างบ้านค่ะ มาทุกเช้าเลย บอกว่าอร่อยกว่าในห้าง ยกเว้นหน้าฝนนะคะ หน้าฝนซอยนี้เงียบเป็นเดือนๆ' },
+      { t: 'ถ้าเปิดร้าน จะขายแก้วละเท่าไรดี', k: 'd', tr: 0, clue: 'free', m: 'shock', say: 'ขาย? อ๋อ… ใช่สิคะ ร้านต้องขาย (หัวเราะแห้งๆ) ครูลองซ้อมบอกราคาหน้ากระจกแล้ว สุดท้ายบอกกระจกว่า “ไม่เป็นไรจ้ะ แก้วนี้ครูให้”' },
+      { t: 'รู้ใช่ไหมครับว่าร้านกาแฟปิดตัวกันเยอะ', k: 's', tr: -1, m: 'sad', say: 'ค่ะ… ครูรู้ค่ะ ขอโทษที่ฝันนะคะ' }] },
+    { q: 'เงินเก็บ', o: [
+      { t: 'เก็บมาได้ขนาดนี้ เก่งมากเลยนะครับ', k: 'h', tr: 1, clue: 'slip', m: 'shy', say: 'เก่งอะไรคะ พอใครเดือดร้อนมาก็… อุ๊ย เปล่าค่ะ ดื่มน้ำไหมคะ' },
+      { t: 'แล้วเงินมันหายไปทางไหนครับ', k: 'd', tr: 0, m: 'worry', say: 'ครูคงใช้เปลืองเองค่ะ เดือนก่อนก็ซื้อปากกาแดงตั้งสองด้าม' },
+      { t: 'มีใครมายืมเงินครูหรือเปล่า', k: 'b', tr: -1, need: 3, okTr: 0, clue: 'slip', m: 'shy', say: 'มี… บ้างค่ะ เขาเดือดร้อนกันจริงๆ นะคะ แล้วครูก็พอมี จะไม่ให้ได้ยังไง', alt: 'ไม่มีค่ะ! ไม่มีเลย! (ตอบก่อนคุณจะถามจบ)' }] },
+    { q: 'หลานๆ', o: [
+      { t: 'หลานๆ แวะมาบ่อยไหมครับ', k: 'd', tr: 0, clue: 'gone', m: 'sad', say: 'เมื่อก่อนบีมมาบ่อยค่ะ กินข้าวทีสามจาน แต่ตั้งแต่ยืมเงินไปก็หายไปเลย ครูไม่ได้อยากได้เงินนะคะ ครูทำกับข้าวเผื่อทุกเสาร์เลย' },
+      { t: 'ผมก็เคยให้คนยืม แล้วไม่กล้าทวงเหมือนกัน', k: 'h', tr: 1, m: 'joy', say: 'จริงเหรอคะ! แล้วคุณก็เป็นฝ่ายหลบหน้าเขาเหมือนกันใช่ไหมคะ โล่งอกไปที นึกว่าครูเป็นคนเดียว' },
+      { t: 'หลานเอาเปรียบครูอยู่นะครับ', k: 'b', tr: -1, m: 'worry', say: 'อย่าว่าหลานครูเลยค่ะ เขาเป็นเด็กดี (ครูเลื่อนจานขนมออกห่างจากคุณนิดหนึ่ง)' }] },
+    { q: 'คนที่ทักมา', o: [
+      { t: 'ช่วงนี้มีใครใหม่ๆ ทักมาบ้างไหม', k: 'd', tr: 0, clue: 'than', m: 'ok', say: 'มีคุณธันค่ะ “ที่ปรึกษาใจดี” ทักว่า “คุณแม่คนสวย วันนี้ทานข้าวหรือยังครับ” ครูไม่มีลูกนะคะ แต่ก็ตอบไปว่าทานแล้ว' },
+      { t: 'ครูตอบทุกข้อความเลยเหรอครับ', k: 'h', tr: 1, m: 'shy', say: 'ไม่ตอบก็เกรงใจเขาค่ะ เมื่อวานครูตอบข้อความโฆษณาประกันไปว่า “ขอบคุณนะคะ ขอให้ขายดีค่ะ”' },
+      { t: 'ปิดเสียงแจ้งเตือนไปเลยครับ', k: 's', tr: 0, m: 'worry', say: 'แล้วถ้ามีใครเดือดร้อนจริงๆ ล่ะคะ' }] }],
+  clues: {
+    cups: { ic: 'cup', t: 'ของชงกาแฟทุกชิ้น ลูกศิษย์ให้มา' }, jar: { ic: 'book', t: 'ฝากเงินทุกเดือน 20 ปีไม่เคยขาด' },
+    draft: { ic: 'pen', t: 'ข้อความขอเงินคืน ร่างไว้ 3 เดือน ไม่กล้าส่ง' }, book: { ic: 'heart', t: 'สมุดคนยืม 9 คน ชื่อแรกคือบีม' },
+    guar: { ic: 'doc', t: 'สัญญาค้ำประกัน นัดเซ็นวันศุกร์', rev: ['sign'] }, jam: { ic: 'rain', t: 'ยายแจ่มมาทุกเช้า แต่หน้าฝนซอยเงียบ', rev: ['slow'] },
+    free: { ic: 'tag', t: 'ไม่กล้าบอกราคากาแฟ แม้กับกระจก', rev: ['give'] }, slip: { ic: 'chat', t: '“พอใครเดือดร้อนมาก็… อุ๊ย เปล่าค่ะ”' },
+    gone: { ic: 'user', t: 'บีมหายหน้าไป ตั้งแต่ยืมเงิน' }, than: { ic: 'phone', t: '“ธัน” ทักว่าคุณแม่คนสวย ทานข้าวหรือยัง' },
+    env1: { ic: 'mail', t: 'บีมมีซอง “คืนน้าอ้อย” เก็บไว้ในลิ้นชัก', from: 'บีม' } },
+  carry: [['beam', 'env', 'env1']],
+  ins: [
+    { id: 'saver', t: 'ครูเก็บเก่งมาก และไม่ได้ใช้เปลือง', s: 'เงินต้องออกไปทางอื่น และก้อนนี้คือทั้งชีวิตของครู ไม่ควรวางเดิมพันทีเดียว', p: ['cups+jar'], rev: ['load'] },
+    { id: 'lend', t: 'เงินไปอยู่กับคนที่มาขอยืม', s: 'ใครเดือดร้อนก็มาหาครู และจะมีคนมาอีกแน่ๆ', p: ['book+jar', 'slip+jar', 'book+slip', 'book+gone', 'slip+gone', 'book+cups', 'gone+jar'], rev: ['ask'] },
+    { id: 'sorry', t: 'ครูกลัวคนอื่นผิดหวัง มากกว่ากลัวจน', s: 'ทวงก็ไม่กล้า ปฏิเสธก็ไม่กล้า แม้แต่บอกราคาก็ไม่กล้า', p: ['draft+free', 'draft+book', 'draft+slip', 'free+slip', 'free+jam', 'draft+gone', 'free+book', 'free+than'], rev: ['mute', 'give'] },
+    { id: 'trap', t: '“เซ็นเป็นพิธี” ไม่มีอยู่จริง', s: 'เซ็นค้ำแล้ว ถ้าเขาไม่จ่าย ครูต้องจ่ายแทน เรื่องนี้ครูไม่กล้าปฏิเสธเหมือนเดิม', p: ['guar+slip', 'guar+draft', 'guar+book', 'guar+free', 'guar+jar'], rev: ['sign', 'ask'] },
+    { id: 'back', t: 'บีมไม่ได้หนี เขาแค่อาย', s: 'น้ารอหลาน หลานก็รอความกล้า มีเส้นทางใหม่เปิดบนแผนที่', p: ['env1+gone', 'env1+book', 'env1+slip', 'env1+draft'], rev: ['mute'], open: 1 }],
+  causes: [
+    { t: 'ครูเก็บเงินไม่เป็น', m: 'sad', say: 'นั่นสิคะ ครูก็ว่าอย่างนั้น ขอโทษนะคะ (ครูปิดสมุดฝากเงินที่ฝากครบยี่สิบปีลงเบาๆ)' },
+    { t: 'ครูหมดเงินไปกับของชงกาแฟ', m: 'ok', say: 'เอ๊ะ ครูไม่เคยซื้อเลยนะคะ แต่… ถ้าคุณว่าอย่างนั้นก็คงใช่ค่ะ เกรงใจ' },
+    { t: 'ครูยังไม่มั่นใจในรสกาแฟตัวเอง', m: 'shy', say: 'กาแฟครูอร่อยค่ะ (หยุดไปนิด) อุ๊ย ขอโทษค่ะ ครูมั่นใจไปหน่อย' },
+    { t: 'ครูปฏิเสธใครไม่เป็น', ok: 1, m: 'sad', say: 'ไม่ใช่นะคะ ครูแค่… (เงียบไปนาน) เมื่อกี้ครูจะปฏิเสธคุณ ยังทำไม่ได้เลยค่ะ' }],
+  haz: {
+    ask: { n: 'คนมาขอยืมอีก', d: '“ครูครับ ผมลำบากจริงๆ” ดังมาจากหน้าบ้าน', p: 'มีคนมาขอยืม ครูยิ้มแล้วคุยอย่างใจดีโดยไม่แตะเงินร้าน เขากลับไปพร้อมกาแฟหนึ่งแก้ว และยังยกมือไหว้ครูเหมือนเดิม', h: 'มีคนมาขอยืม ครูบอกตัวเองว่า “ครั้งสุดท้าย” เป็นครั้งที่สิบ' },
+    sign: { n: 'นัดเซ็นวันศุกร์', d: 'คนรู้จักยื่นปากกามาพร้อมรอยยิ้ม', p: 'ปากกายื่นมา ครูพูดว่า “ขอคิดดูก่อนนะคะ” เสียงสั่นนิดเดียว พอไม่ได้เซ็น คนคนนั้นก็ไปหาคนอื่น', h: 'ปากกายื่นมา ครูเกรงใจปากกา เลยเซ็น สองเดือนต่อมา จดหมายทวงหนี้มาถึงบ้านครู' },
+    mute: { n: 'พูดไม่ออก', d: 'อ้าปากแล้ว แต่คำที่ออกมาคือ “ไม่เป็นไร”', p: 'ครูสูดหายใจ แล้วพูดตามบทที่ซ้อมไว้จนจบ อีกฝ่ายตอบว่า “ผมรอให้ครูพูดอยู่เลยครับ ผมไม่รู้จะเริ่มยังไง”', h: 'ครูตั้งใจจะพูด แต่ประโยคที่ออกมาคือ “ทานข้าวหรือยังจ๊ะ” แล้วก็ตักข้าวให้เขา' },
+    give: { n: 'แก้วนี้ครูให้', d: 'ลูกค้ายื่นเงิน แต่มือครูดันกลับ', p: 'ลูกศิษย์เก่ายืนคุมกล่องเงิน พอครูจะพูดว่า “ไม่เป็นไร” เขาก็ร้อง “สี่สิบบาทคร้าบ!” ทันทุกแก้ว', h: 'วันแรกมีลูกค้าหกสิบคน รายได้คือคำขอบคุณหกสิบครั้ง' },
+    slow: { n: 'หน้าฝนซอยเงียบ', d: 'ฝนตกติดกัน ไม่มีใครเดินผ่านหน้าบ้าน', p: 'ฝนตกสิบเก้าวันติด ร้านเงียบ แต่เงินสำรองทำให้ครูนั่งอ่านนิยายได้อย่างสงบ พอฟ้าเปิด คนก็กลับมา', h: 'ฝนตกสิบเก้าวันติด ครูเปิดร้านรอทุกวัน จนเงินหมุนหมดก่อนฝน' },
+    load: { n: 'เดิมพันทั้งชีวิต', d: 'เงินเก็บยี่สิบปี วางลงไปในครั้งเดียว', p: '', h: 'ค่าเช่ามาถึงก่อนลูกค้าเสมอ ครูเริ่มฝันถึงใบแจ้งหนี้แทนกาแฟ' } },
+  nodes: {
+    a1: { ic: 'chat', n: 'คุยขอคืนทีละคน', d: 'เริ่มจากคนที่คุยง่าย ให้ผ่อนคืนได้ ไม่ต้องครบทันที', st: 2, hz: ['mute'], say: 'ทีละคนเหรอคะ… ถ้าคนแรกเป็นคนใจดี ครูอาจจะไหวค่ะ' },
+    b1: { ic: 'horn', n: 'ทวงทั้งเก้าคนพรุ่งนี้', d: 'ส่งข้อความรวดเดียว จบในวันเดียว', st: 4, hz: ['mute'], say: 'ค่ะ… ได้ค่ะ… (ครูยิ้ม แต่มือครูบีบผ้าเช็ดหน้าจนยับ)' },
+    c1: { ic: 'split', n: 'แยกเงินร้านออกมา', d: 'ตั้งกอง “ร้านของครู” ที่ไม่เอาไปช่วยใคร', st: 1, hz: ['sign'], say: 'ถ้ามันมีชื่อว่าเงินร้าน ครูคงกล้าบอกคนอื่นว่ามันไม่ใช่ของครูนะคะ' },
+    a2: { ic: 'cup', n: 'ซุ้มกาแฟวันเสาร์', d: 'ลองขายเล็กๆ หน้าบ้านก่อน ดูว่าชอบจริงไหม', st: 1, hz: ['give'], say: 'หน้าบ้านก็ได้เหรอคะ! ครูมีผ้าปูโต๊ะลายวัวด้วยค่ะ' },
+    b2: { ic: 'user', n: 'ชวนบีมมากินข้าว', d: 'ไม่ทวง แค่บอกว่าน้ารู้แล้ว และคิดถึง', st: 1, hz: ['mute'], secret: 1, alt: { mute: { p: 'บีมยืนหน้าประตู ครูอ้อยพูดตามที่ซ้อมไว้ “น้ารู้เรื่องซองแล้ว น้าไม่โกรธ น้าคิดถึง” บีมร้องไห้ใส่จานข้าว แต่กินหมด', h: 'บีมมาจริง แต่ครูพูดไม่ออก บีมก็พูดไม่ออก ทั้งคู่กินแกงเงียบๆ จนหมดหม้อ แล้วต่างคนต่างขอโทษกันเรื่องแกงเผ็ด' } }, say: 'ครูจะทำแกงที่เขาชอบ… ขอบคุณที่บอกครูนะคะ' },
+    c2: { ic: 'door', n: 'เช่าตึกเปิดร้านเลย', d: 'ทำเลดี ป้ายใหญ่ เซ็นสัญญายาว', st: 2, hz: ['give'], say: 'ใหญ่จังเลยค่ะ… คุณว่าดี ครูก็ว่าดีค่ะ (เสียงเบามาก)' },
+    a3: { ic: 'house', n: 'ร้านเล็กหน้าบ้าน', d: 'ค่อยๆ โตจากโต๊ะตัวเดียว ไม่มีค่าเช่า', st: 1, hz: ['slow'], say: 'ร้านชื่อ “อ้อยหวาน” ดีไหมคะ ครูคิดไว้สิบเอ็ดปีแล้ว' },
+    b3: { ic: 'tower', n: 'ร้านใหญ่ในห้าง', d: 'แอร์เย็น คนเดินเยอะ ค่าที่ก็เยอะ', st: 2, hz: ['load'], say: 'ครูต้องใส่หูฟังแบบพนักงานด้วยไหมคะ' },
+    c3: { ic: 'book', n: 'ห้องเรียนชงกาแฟ', d: 'สอนคนชงกาแฟที่บ้าน รับทีละห้าคน', st: 0, hz: ['ask'], say: 'ได้สอนต่อ… แล้วได้กลิ่นกาแฟด้วย ครูไม่เคยคิดเลยค่ะ' } },
+  edges: { s: ['a1', 'b1', 'c1'], a1: ['a2', 'b2'], b1: ['a2', 'c2'], c1: ['a2', 'b2', 'c2'], a2: ['a3', 'c3'], b2: ['a3', 'c3'], c2: ['b3', 'c3'] },
+  items: {
+    think: { ic: 'clock', n: '“ขอคิดดูก่อนนะคะ”', d: 'หกพยางค์ที่ซื้อเวลาให้ครูหนึ่งคืน ก่อนรับปากหรือเซ็นอะไร', c: ['ask', 'sign'], safe: 1 },
+    say: { ic: 'pen', n: 'บทพูดที่ซ้อมแล้ว', d: 'เขียนไว้บนกระดาษ ซ้อมกับยายแจ่มมาแล้วสามรอบ', c: ['mute'] },
+    kid: { ic: 'user', n: 'ลูกศิษย์คุมกล่องเงิน', d: 'อดีตหัวหน้าห้องเสียงดัง ผู้ไม่เคยเกรงใจใครเรื่องตัวเลข', c: ['give'] },
+    save: { ic: 'shield', n: 'เงินสำรองหน้าฝน', d: 'กันไว้สำหรับเดือนที่ไม่มีใครเดินผ่าน', c: ['slow'], safe: 1 },
+    rule: { ic: 'book', n: 'สมุดยืมเล่มใหม่', d: 'ช่วยคนได้เท่าที่ไหว ทุกชื่อต้องมีวันคืน ครูสบายใจขึ้นด้วย', c: ['ask'], st: -1 },
+    fun: { ic: 'star', n: 'ผ้ากันเปื้อนปักชื่อร้าน', d: 'ไม่ได้ช่วยเรื่องเงิน แต่ครูใส่แล้วกล้าขึ้นอย่างน่าประหลาด', c: [], st: -1 } },
+  slip: 'ครูตอบ “ได้ค่ะ” กับทุกข้อในแผน ซึ่งคุณควรจะเอะใจ เพราะครูตอบ “ได้ค่ะ” กับทุกคน สุดท้ายครูไม่ได้ทำ แล้วส่งขนมมาขอโทษคุณ แผนฝืนครูมากไป',
+  ends: [
+    { t: 'ร้านอ้อยหวาน', s: 'โต๊ะสี่ตัวใต้ต้นมะม่วง ป้ายราคาเขียนด้วยลายมือครู เช้าวันแรกครูพูดว่า “สี่สิบบาทค่ะ” ได้โดยไม่ขอโทษ ลูกค้าคนแรกคือเด็ก ม.3/2 รุ่นที่ให้เครื่องบด ตอนนี้ตัวสูงกว่าครูไปแล้ว', l: 'ใจดีกับทุกคนได้ เมื่อเริ่มใจดีกับตัวเองด้วย' },
+    { t: 'แก้วที่บีมล้าง', s: 'บีมมาพร้อมซองบางๆ กับคำขอโทษยาวๆ ครูตักข้าวให้จานที่สาม แล้วบอกว่า “ส่วนที่เหลือ มาล้างแก้วให้น้าทุกเสาร์ได้ไหม” ร้านอ้อยหวานเลยมีพนักงานคนแรกที่ใส่เจลผมล้างจาน', l: 'บางครั้งคนที่หายไป แค่รอให้มีใครเปิดประตู' },
+    { t: 'เจ้าของร้านที่ไม่เคยได้นั่ง', s: 'ร้านในห้างสวยมาก คนต่อแถวยาวมาก ครูเดินวันละสองหมื่นก้าว ไม่มีเวลาถามใครเลยว่าทานข้าวหรือยัง เย็นวันหนึ่งครูแอบไปนั่งกินกาแฟร้านคู่แข่ง เพราะร้านนั้นมีเก้าอี้ว่าง', l: 'ฝันที่ใหญ่ขึ้น อาจไม่ใช่ฝันเดิม' },
+    { t: 'ครูอ้อยยังเป็นครู', s: 'นักเรียนรุ่นใหม่มีห้าคน อายุรวมกันเกินสามร้อยปี คนที่โดนดุบ่อยสุดคือยายแจ่ม เพราะแอบใส่กะทิลงในทุกแก้ว ครูตรวจการบ้านด้วยปากกาแดงด้ามเดิม แล้วทุกคนจ่ายค่าเรียนตรงเวลา', l: 'เส้นทางที่ไม่ได้ฝันไว้ ก็พาไปถึงได้' },
+    { t: 'เลี้ยงฟรีทั้งซอย', s: 'ทุกคนในซอยรักกาแฟครู ไม่มีใครรู้เลยว่าครูกำลังเก็บร้าน ครูเอาแก้วใบสุดท้ายมาให้คุณ “ขอโทษนะคะ” แล้วก็ชะงัก “…ไม่สิ ครูไม่อยากขอโทษแล้ว ครูอยากลองใหม่ค่ะ”', l: '' }]
+},
+{
+  id: 'jam', name: 'ยายแจ่ม', job: 'ตำนานขนมชั้นประจำซอย', dream: 'อยากเก็บเงินก้อนไว้ให้หลาน', bg: '#ffc928', bg2: '#ffe27a', ac: '#6d2b8f', trust: 2,
+  intro: [['joy', 'เอ้า มาแล้วเหรอ นั่งๆ กินขนมชั้นก่อน ลอกกินทีละชั้นนะ ใครกัดรวดเดียวยายไม่คุยด้วย'], ['ok', 'ยายมีเงินก้อนหนึ่ง จะให้ขวัญ หลานยายเรียนพยาบาล พอดียายมีเพื่อนใหม่ในมือถือ เขาจะช่วยให้มันงอก'], ['joy', 'ยายเรียกหนูมาแค่ให้ช่วยกดโอนให้หน่อย ตายายไม่ค่อยดี เรื่องอื่นไม่ต้องห่วงจ้ะ เพื่อนยายเขาเก่ง']],
+  obj: [
+    { id: 'prof', t: 'กรอบรูป', say: 'ยายปรินต์รูปโปรไฟล์ “ธัน” ใส่กรอบไว้ข้างรูปหลาน หนุ่มผมตั้ง ยิ้มมั่นใจ ยืนพิงรถหรู “หล่อเนอะ คุณธันน่ะ”', m: 'joy' },
+    { id: 'cal', t: 'ปฏิทิน', say: 'ทุกวันอาทิตย์วงไว้ว่า “ขวัญโทรมา” แล้วถูกขีดฆ่าไปห้าอาทิตย์ติดกัน ยายบอก “หลานมันยุ่ง ยายเข้าใจ”', m: 'sad' },
+    { id: 'morn', t: 'มือถือยาย', say: 'แชตจากธัน หกโมงเช้าตรงเป๊ะทุกวัน “อรุณสวัสดิ์ครับคุณแม่คนสวย ทานข้าวหรือยังครับ” ไม่เคยขาดแม้แต่วันเดียว ยายกดหัวใจทุกข้อความ', m: 'joy' },
+    { id: 'plate', t: 'สำรับข้าว', say: 'จานข้าวสองที่ ทั้งที่ยายอยู่คนเดียว ข้างจานมีซองยาความดันของเมื่อวาน ยังไม่ได้แกะ', m: 'shy' },
+    { id: 'pass', t: 'ถุงผ้าใต้หมอน', need: 3, lock: 'ยายตีมือคุณเบาๆ “อันนั้นถุงผ้าเช็ดหน้า!” ผ้าเช็ดหน้าดังกรอบแกรบเหมือนสมุดบัญชี', say: 'ยายเคยโอนให้ธันก้อนเล็กๆ แล้วได้คืนมาเกินนิดหน่อยจริงๆ “เห็นไหม เขาไม่โกง” ตอนนี้เขาชวนโอนก้อนใหญ่', m: 'ok' }],
+  talk: [
+    { q: 'เพื่อนใหม่', o: [
+      { t: 'เขาชอบคุยเรื่องอะไรกับยายครับ', k: 'h', tr: 1, clue: 'care', m: 'shy', say: 'ก็ถามว่ายายกินข้าวหรือยัง… ฟังดูไม่มีอะไรเนอะ แต่ไม่มีใครถามยายมานานแล้วลูก' },
+      { t: 'เขาขอให้ยายเก็บเรื่องนี้เป็นความลับไหม', k: 'd', tr: 0, clue: 'hush', m: 'shock', say: 'เอ๊ะ รู้ได้ยังไง! เขาว่าอย่าเพิ่งบอกหลาน เดี๋ยวไม่เซอร์ไพรส์' },
+      { t: 'ยายกำลังโดนหลอกนะครับ!', k: 'b', tr: -2, m: 'sad', say: 'หนูไม่รู้จักเขาสักหน่อย เขาคุยกับยายทุกวัน แล้วหนูล่ะ เพิ่งมาวันนี้วันแรก' }] },
+    { q: 'น้องขวัญ', o: [
+      { t: 'ขวัญเป็นเด็กยังไงครับ', k: 'h', tr: 1, clue: 'shift', m: 'joy', say: 'ตอนเล็กๆ มันพันแผลให้ตุ๊กตาทุกตัวเลย ตอนนี้ฝึกงานเวรดึก ยายอยากโทรหาใจจะขาด แต่กลัวไปปลุกมันน่ะ' },
+      { t: 'ขวัญรู้ไหมครับว่ายายจะให้เงินก้อนนี้', k: 'd', tr: 0, clue: 'never', m: 'shy', say: 'ยังไม่เคยบอก ไม่เคยถามด้วยว่ามันอยากได้อะไร… เออ จริงของหนูแฮะ' },
+      { t: 'หลานไม่ค่อยดูแลยายเลยนะครับ', k: 'b', tr: -1, m: 'worry', say: 'อย่ามาว่าหลานยายนะ! เอาขนมชั้นคืนมา!' }] },
+    { q: 'เงินก้อนนี้', o: [
+      { t: 'กว่าจะได้เงินก้อนนี้มา ยายทำอะไรบ้าง', k: 'h', tr: 1, clue: 'khanom', m: 'joy', say: 'ขายขนมชั้นสามสิบปีลูก ใครๆ ก็อยากได้สูตร ขวัญมันเคยขอให้สอน ยายบอกเดี๋ยวก่อน จนตอนนี้มันโตแล้ว' },
+      { t: 'เขาบอกว่าต้องโอนภายในเมื่อไรครับ', k: 'd', tr: 0, clue: 'rush', m: 'worry', say: 'วันอาทิตย์นี้วันสุดท้าย เขาว่าถ้าช้าจะหมดสิทธิ์ ยายเลยรีบเรียกหนูมานี่ไง' },
+      { t: 'ฝากธนาคารก็จบแล้วครับยาย', k: 's', tr: 0, m: 'ok', say: 'พูดเหมือนเจ้าหน้าที่เลยหนู ถูกน่ะมันถูก แต่ธนาคารเขาไม่ทักยายตอนเช้านี่' }] },
+    { q: 'คนในซอย', o: [
+      { t: 'ธันรู้จักคนอื่นในซอยอีกไหมครับ', k: 'd', tr: 0, clue: 'lane', m: 'ok', say: 'รู้จักสิ ทักครูอ้อยข้างบ้านด้วย ป้าศรีร้านชำก็ด้วย คนอะไรอัธยาศัยดี๊ดี' },
+      { t: 'ตอนเช้าๆ ยายชอบไปไหนครับ', k: 'h', tr: 1, m: 'joy', say: 'ไปกินกาแฟบ้านครูอ้อย ยายแอบใส่กะทิทุกที ครูแกไม่กล้าว่าหรอก แกขี้เกรงใจ' },
+      { t: 'ยายปรึกษาใครเรื่องนี้หรือยังครับ', k: 's', tr: 0, clue: 'hush', m: 'shy', say: 'ยังเลยลูก คุณธันเขาขอไว้ บอกว่าให้รู้กันแค่สองคน' }] }],
+  clues: {
+    prof: { ic: 'photo', t: 'รูปธัน หนุ่มผมตั้ง ยืนพิงรถหรู' }, cal: { ic: 'cal', t: 'ขวัญไม่ได้โทรมา 5 อาทิตย์' },
+    morn: { ic: 'phone', t: 'ธันทักหกโมงเช้าเป๊ะ ไม่เคยขาด' }, plate: { ic: 'plate', t: 'จานข้าวสองที่ กับยาที่ลืมกิน', rev: ['sick'] },
+    pass: { ic: 'coin', t: 'ให้ได้คืนนิดหนึ่งก่อน แล้วชวนโอนก้อนใหญ่' }, care: { ic: 'heart', t: '“ไม่มีใครถามยายมานานแล้ว”' },
+    hush: { ic: 'lock', t: 'ธันขอให้เป็นความลับ ห้ามบอกหลาน' }, shift: { ic: 'moon', t: 'ขวัญเข้าเวรดึก ยายไม่กล้าโทรไปกวน' },
+    never: { ic: 'ask', t: 'ไม่เคยถามขวัญเลยว่าอยากได้อะไร', rev: ['fog'] }, khanom: { ic: 'layers', t: 'ขวัญเคยขอเรียนสูตรขนมชั้น' },
+    rush: { ic: 'clock', t: 'ต้องโอนภายในวันอาทิตย์นี้' }, lane: { ic: 'chat', t: 'ธันทักคนอื่นในซอยด้วยหลายคน' },
+    car1: { ic: 'photo', t: 'รูปบีมคู่รถหรู ที่ยืมเขามาถ่าย', from: 'บีม' }, than2: { ic: 'phone', t: 'ครูอ้อยก็ได้ “คุณแม่คนสวย ทานข้าวหรือยัง”', from: 'ครูอ้อย' } },
+  carry: [['beam', 'photo', 'car1'], ['oi', 'than', 'than2']],
+  ins: [
+    { id: 'alone', t: 'ยายไม่ได้อยากได้กำไร', s: 'ยายอยากมีคนทักตอนเช้า ถ้าตัดธันออกไปเฉยๆ เช้าของยายจะว่างเปล่า', p: ['cal+plate', 'cal+care', 'plate+care', 'morn+care', 'morn+cal', 'morn+plate'], rev: ['miss'] },
+    { id: 'trick', t: 'รีบ ลับ และให้ชิมกำไรก่อน', s: 'สามอย่างนี้มาด้วยกันเมื่อไร คือสูตรของมิจฉาชีพ', p: ['rush+hush', 'hush+pass', 'rush+pass'], rev: ['bait', 'loss'] },
+    { id: 'shy', t: 'ยายกับหลานต่างเกรงใจกัน', s: 'ขวัญไม่ได้ลืม ยายก็ไม่ได้อยากให้ลืม แค่ไม่มีใครโทรก่อน', p: ['shift+cal', 'shift+plate', 'never+cal', 'shift+never', 'shift+care'], rev: ['burden'] },
+    { id: 'taste', t: 'ของที่ขวัญอยากได้ อาจไม่ใช่เงิน', s: 'หลานเคยขอสูตรขนมตั้งแต่เด็ก แต่ยายยังไม่เคยถามอีกเลย', p: ['khanom+never', 'khanom+shift', 'khanom+cal'], rev: ['fog'] },
+    { id: 'copy', t: 'ข้อความเดียวกัน ส่งทั้งซอย', s: 'คำหวานของธันเป็นข้อความสำเร็จรูป ยายไม่ได้เจอเรื่องนี้คนเดียว มีเส้นทางใหม่เปิดบนแผนที่', p: ['than2+morn', 'than2+care', 'than2+lane', 'lane+morn', 'lane+care'], rev: ['bait', 'loss'], open: 1 },
+    { id: 'face', t: '“ธัน” ไม่มีตัวตน!', s: 'หนุ่มในรูปคือบีม! รถคันนั้นเขายืมถ่ายด้วยซ้ำ มีคนขโมยรูปบีมมาใช้ มีเส้นทางใหม่เปิดบนแผนที่', p: ['prof+car1'], rev: ['bait', 'loss'], open: 1 }],
+  causes: [
+    { t: 'ยายอยากได้กำไรเยอะๆ', m: 'sad', say: 'ยายจะเอาไปทำอะไรลูก ปีหน้าก็แปดสิบแล้ว (ยายเลื่อนจานที่สองไปเก็บเงียบๆ)' },
+    { t: 'ยายเหงา แต่ไม่อยากเป็นภาระใคร', ok: 1, m: 'sad', say: '…หนูนี่ ตาดีกว่ายายเยอะเลยนะ (ยายจับมือคุณไว้) ยายรู้ว่ามันแปลกๆ ลูก แต่ถ้าเลิกคุยกับเขา ตอนเช้าก็ไม่เหลือใครแล้ว' },
+    { t: 'ยายใช้มือถือไม่คล่อง', m: 'smug', say: 'ใครว่า! ยายส่งสติกเกอร์ชนะทั้งซอยนะ' },
+    { t: 'หลานทิ้งยายไปแล้ว', m: 'worry', say: 'ไม่จริง มันแค่เหนื่อย… (ยายหันไปมองปฏิทิน)' }],
+  haz: {
+    bait: { n: 'คำหวานเร่งรัด', d: '“วันนี้วันสุดท้ายแล้วครับคุณแม่”', p: '“วันสุดท้ายแล้วครับคุณแม่” ยายตอบว่า “เดี๋ยวแม่ถามครูอ้อยกับขวัญก่อนนะลูก” แล้วธันก็พิมพ์… หยุด… แล้วก็หายไป', h: '“วันสุดท้ายแล้วครับคุณแม่” ยายกลัวเขาเสียใจ เลยกดโอนไปก้อนหนึ่ง แล้วแชตก็เงียบ' },
+    loss: { n: 'ครึ่งเดียวก็หายได้', d: 'แบ่งเงินให้คนที่ไม่เคยเห็นหน้า', p: 'ก่อนโอน ยายทำตามกฎ ถามสองคน ทั้งสองคนวิ่งมาถึงบ้านพร้อมกัน เงินเลยยังอยู่ครบ', h: 'ครึ่งที่โอนไปไม่กลับมา ธันบอกว่าถ้าอยากได้คืน ต้องโอนอีกครึ่ง' },
+    miss: { n: 'หกโมงเช้าที่เงียบ', d: 'ไม่มีข้อความทัก ยายนั่งมองจอ', p: 'หกโมงเช้า กลุ่มซอยเด้งรัวๆ รูปดอกไม้ยี่สิบสองรูป ครูอ้อยพิมพ์ว่า “ยายคะ กาแฟเสร็จแล้วค่ะ ห้ามเอากะทิมานะคะ”', h: 'หกโมงเช้าไม่มีใครทัก วันที่สาม ยายเลยทักหาเบอร์แปลกเบอร์ใหม่' },
+    burden: { n: 'กลัวเป็นภาระ', d: 'กดเบอร์หลานแล้ววาง กดแล้ววาง', p: 'ถึงเวลานัด โทรศัพท์ดังตรงเวลา ขวัญพูดก่อนเลยว่า “ยาย หนูนับวันรออยู่” ยายทำเป็นบ่นว่าโทรมาทำไม แต่ไม่ยอมวาง', h: 'ยายกดเบอร์หลานแล้ววางก่อนมันจะดัง แล้วบอกคุณว่า “มันไม่รับน่ะลูก”' },
+    sick: { n: 'ยายหน้ามืด', d: 'ลืมกินยาความดัน ต้องหาหมอกะทันหัน', p: 'ยายหน้ามืดต้องหาหมอ แต่มีกระปุกยามป่วยรออยู่ เงินหลานเลยอยู่ครบ ยายบ่นว่าหมอหน้าเด็กเกินไป', h: 'ยายหน้ามืดต้องหาหมอ เงินที่จะให้หลานเลยต้องดึงออกมาก่อน ยายเสียใจกว่าเจ็บอีก' },
+    fog: { n: 'ให้ในสิ่งที่ไม่ได้ขอ', d: 'ยังไม่มีใครรู้เลยว่าหลานอยากได้อะไร', p: 'ขวัญตอบใบถามใจมาว่า “อยากให้ยายอยู่นานๆ กับอยากทำขนมชั้นเป็น” ยายอ่านสามรอบ แล้วบอกว่าฝุ่นเข้าตา', h: 'ยายเตรียมของให้เสร็จสรรพ แต่ขวัญงงว่าคืออะไร เพราะไม่มีใครบอกหลานสักคำ' } },
+  nodes: {
+    a1: { ic: 'phone', n: 'โทรหาขวัญด้วยกัน', d: 'เล่าทุกอย่างให้หลานฟัง โดยมีเรานั่งอยู่ข้างๆ', st: 1, hz: ['burden'], say: 'หนูนั่งข้างยายนะ ห้ามลุกไปไหน' },
+    b1: { ic: 'stop', n: 'บล็อกธันเดี๋ยวนี้', d: 'ตัดขาดทันที ปลอดภัยไว้ก่อน', st: 4, hz: ['miss'], say: 'เดี๋ยวนี้เลยเหรอ… เขายังไม่ได้บอกราตรีสวัสดิ์ยายเลยนะ' },
+    c1: { ic: 'eye', n: 'ขอธันเปิดกล้องคุย', d: 'ให้ยายลองถามเอง แล้วดูว่าเขาตอบยังไง', st: 1, hz: ['bait'], say: 'ได้สิ ยายจะได้เห็นหน้าชัดๆ ขอทาแป้งก่อนนะ' },
+    a2: { ic: 'pot', n: 'เปิดครัวขนมกับคนในซอย', d: 'ทุกเช้ามีคนมานวดแป้ง มีคนมาทักจริงๆ', st: 1, hz: ['miss'], alt: { miss: { p: 'เช้าแรกไม่มีใครมา ยายเกือบเก็บแป้ง แล้วกลุ่มซอยก็เด้ง “เปิดประตูหน่อยค่ะยาย หน้าบ้านมีหกคนแล้ว”', h: 'เช้าแรกไม่มีใครรู้ว่ายายเปิดครัว ยายนั่งรอกับแป้งสามกะละมัง แล้วหยิบมือถือไปทักคุณธัน' } }, say: 'ใครมาสายยายให้ล้างลังถึงนะ' },
+    b2: { ic: 'people', n: 'รวมหลักฐานกันทั้งซอย', d: 'เก็บแชตของทุกคน แจ้งธนาคารกับตำรวจด้วยกัน', st: 1, hz: ['bait'], secret: 1, alt: { bait: { p: 'ธันทักมาเร่งกลางวงประชุมซอย มือถือสามเครื่องดังพร้อมกัน ข้อความเดียวกันเป๊ะ ทุกคนถามกันก่อนตอบ แล้วยายก็หัวเราะลั่นเป็นคนแรก', h: 'ธันทักมาเร่งกลางวงประชุมซอย ป้าศรีเผลอกดโอนไปก่อนใครจะห้ามทัน หลักฐานเลยเพิ่มมาอีกหนึ่ง แบบที่ไม่มีใครอยากได้' } }, say: 'ยายไม่ได้โดนคนเดียวเหรอ… งั้นยายไม่อายแล้ว ไป!' },
+    c2: { ic: 'coin', n: 'ลองลงกับธันแค่ครึ่งเดียว', d: 'แบ่งเสี่ยงครึ่ง เก็บครึ่ง ฟังดูประนีประนอม', st: 0, hz: ['bait', 'loss'], say: 'นั่นไง หนูเริ่มเข้าใจเพื่อนยายแล้ว' },
+    a3: { ic: 'split', n: 'แบ่งเป็นสามกอง', d: 'กองยาย กองเรียนของขวัญ และกองที่ไม่แตะ', st: 1, hz: ['sick'], say: 'กองยายนี่ซื้อผ้าถุงใหม่ได้ไหม… ได้เนอะ' },
+    b3: { ic: 'gift', n: 'ยกให้หลานหมดวันนี้', d: 'ให้ไปเลย จะได้หมดห่วง ไม่ต้องเหลือไว้กับตัว', st: 0, hz: ['sick', 'fog'], say: 'ดี! ยายจะได้ตายตาหลับ (หัวเราะเสียงดัง)' },
+    c3: { ic: 'layers', n: 'สูตรขนมชั้นถึงมือหลาน', d: 'ส่งต่อทั้งเงินและวิชา ด้วยการทำด้วยกัน', st: 1, hz: ['fog'], say: 'สูตรนี้ยายไม่เคยบอกใครนะ แม้แต่ตา' } },
+  edges: { s: ['a1', 'b1', 'c1'], a1: ['a2', 'b2'], b1: ['a2', 'c2'], c1: ['a2', 'b2', 'c2'], a2: ['a3', 'b3', 'c3'], b2: ['a3', 'c3'], c2: ['a3', 'b3'] },
+  items: {
+    two: { ic: 'people', n: 'กฎถามสองคนก่อนโอน', d: 'จะโอนให้ใคร ต้องถามคนที่ไว้ใจสองคนก่อนเสมอ', c: ['bait', 'loss'], safe: 1 },
+    grp: { ic: 'sun', n: 'กลุ่ม “ซอยเราตื่นเช้า”', d: 'แชตของคนในซอย รูปดอกไม้วันละยี่สิบรูป', c: ['miss'] },
+    call: { ic: 'cal', n: 'เวลาโทรประจำ', d: 'นัดวันกับเวลาที่ขวัญไม่ติดเวร จะได้ไม่ต้องเดา', c: ['burden'] },
+    save: { ic: 'shield', n: 'กระปุกยามป่วย', d: 'เงินที่เป็นของยายเอง ไว้หาหมอโดยไม่ต้องแตะเงินหลาน', c: ['sick'], safe: 1 },
+    ask: { ic: 'ask', n: 'ใบถามใจหลาน', d: 'กระดาษแผ่นเดียว คำถามเดียว “หนูอยากได้อะไรจากยาย”', c: ['fog'] },
+    fun: { ic: 'star', n: 'เสื้อทีม “ยายใครไม่รู้”', d: 'ไม่ช่วยเรื่องเงิน แต่ยายใส่แล้วคึก ยอมทำตามง่ายขึ้น', c: [], st: -1 } },
+  slip: 'ยายรับปากหมดทุกข้อ แต่กลางดึกคุณเห็นไฟมือถือสว่างอยู่ใต้ผ้าห่ม ยายพิมพ์หาธันว่า “หนูคนนั้นเขาดุน่ะลูก” แผนฝืนใจยายมากไป',
+  ends: [
+    { t: 'อรุณสวัสดิ์ทั้งซอย', s: 'หกโมงเช้า บ้านยายมีคนมานวดแป้งห้าคน เงินแบ่งเป็นสามกองชัดเจน ขวัญโทรมาวันอาทิตย์ตรงเวลา ยายวางจานสองที่เหมือนเดิม แต่คราวนี้มีคนนั่งทั้งสองที่', l: 'ความเหงามีราคา และมิจฉาชีพรู้ราคานั้น' },
+    { t: 'ธันหน้าเหมือนใคร', s: 'หลักฐานจากทั้งซอยวางเต็มโต๊ะ บีมเห็นรูปธันแล้วร้องลั่น “นี่มันผม!!” ตำรวจรับเรื่อง ธนาคารช่วยเตือนลูกค้าคนอื่นทัน ยายแจ่มตบไหล่บีม “ตัวจริงหล่อน้อยกว่าในรูปนะลูก แต่กินข้าวด้วยกันได้ อันนี้ดีกว่า”', l: 'คนที่โดนหลอกไม่ใช่คนผิด และไม่จำเป็นต้องสู้คนเดียว' },
+    { t: 'หลานส่งคืน', s: 'ยายโอนให้ขวัญหมดตัวแบบไม่บอกอะไร สิบนาทีต่อมาเงินเด้งกลับมาครบ พร้อมข้อความ “ยายโดนแฮกเหรอ!!!” ขวัญนั่งรถเที่ยวแรกมาหาทั้งชุดฝึกงาน ยายบอกว่า “รู้งี้โอนตั้งนานแล้ว”', l: 'บางทีก็แค่ต้องบอกว่าคิดถึง' },
+    { t: 'ชั้นที่สิบ', s: 'ขวัญทำขนมชั้นได้เก้าชั้นเบี้ยวๆ ยายเลยเติมชั้นที่สิบให้ บอกว่าชั้นนี้ชื่อ “เดี๋ยวก็เก่ง” เงินก้อนนั้นเข้ากองทุนเรียน ส่วนสูตรอยู่ในสมุดเปื้อนแป้ง หน้าแรกเขียนว่า “ของขวัญ” อ่านได้สองแบบ', l: 'มรดกบางอย่างต้องส่งต่อตอนยังหัวเราะด้วยกันได้' },
+    { t: 'เช้าที่ไม่มีใครทัก', s: 'แชตของธันหายไปพร้อมเงินส่วนหนึ่ง ยายไม่ได้ร้องไห้เรื่องเงิน “ยายไม่ได้โง่นะลูก ยายแค่อยากมีเพื่อน” คุณนั่งลงข้างๆ แล้วทักยายว่า “ยายกินข้าวหรือยังครับ” ยายยิ้มออก “มา เอาใหม่”', l: '' }]
+}];
+const FINAL = { t: 'เช้าวันเสาร์ หน้าบ้านครูอ้อย', s: 'บีมหิ้วเก้าอี้ ครูอ้อยชงกาแฟ ยายแจ่มแอบเติมกะทิ ทั้งสามคนเพิ่งรู้ว่าเคยมาหานักวางแผนคนเดียวกัน แล้วก็หันมามองคุณ “มานั่งด้วยกันสิ” มีเก้าอี้ว่างอยู่ตัวหนึ่งพอดี ไกลออกไป ลุงเจ้าของอู่ตะโกนข้ามรั้วมาว่า “ปรึกษาอะไรกัน! ผมแข็งแรง ไม่ต้องเผื่ออะไรทั้งนั้น!” ทุกคนมองหน้ากัน… ลูกค้าคนต่อไปมาแล้ว', l: 'ไม่มีใครต้องวางแผนฝันอยู่คนเดียว' };
+const STYLES = {
+  d: { n: 'สายนักสืบ', c: '#2447d6', s: 'เห็นรองเท้าผิดเบอร์ก็รู้แล้วว่ามีเรื่อง คุณไม่เชื่อคำตอบแรก และมักจะถูก', w: 'พกติดตัว: คำถามที่ดี' },
+  h: { n: 'สายใจดี', c: '#e0457b', s: 'คนยอมเล่าความลับให้คุณ เพราะคุณฟังก่อนแก้ แผนของคุณเลยเป็นแผนที่เขาทำไหว', w: 'พกติดตัว: ขนมชั้นหนึ่งชิ้น' },
+  s: { n: 'สายกันไว้ก่อน', c: '#12694c', s: 'ตู้เย็นยังไม่พัง คุณก็เตรียมเงินไว้แล้ว ฝนยังไม่ตก คุณก็ถือร่มอยู่ ใครไปกับคุณก็อุ่นใจ', w: 'พกติดตัว: ร่มสองคัน' },
+  b: { n: 'สายกล้าลอง', c: '#e2571b', s: 'คุณถามตรง ลองทางที่คนอื่นไม่กล้า ล้มก็ลุกมาวางแผนใหม่ แล้วได้เรื่องเล่ากลับมาทุกครั้ง', w: 'พกติดตัว: รองเท้าพื้นหนา' } };
+/* ---------- เคสโกเมธ และพลอยกับนัท ---------- */
+CASES.push({
+  id: 'met', name: 'โกเมธ', job: 'เจ้าของอู่ผู้แข็งแรงมาก (บอกเอง)', dream: 'อยากส่งต่ออู่ให้ลูก', bg: '#54bde6', bg2: '#9ddcf4', ac: '#b02a1c', trust: 2,
+  intro: [['smug', 'ผมโกเมธ เจ้าของอู่ ผมไม่ได้มีปัญหาอะไรนะ แค่ยายแจ่มแกบังคับให้มา'], ['joy', 'ผมจะยกอู่นี้ให้อาร์มลูกชายผม แค่ยังไม่ใช่ตอนนี้ ตอนนี้ผมแข็งแรง ไม่ต้องเผื่ออะไรทั้งนั้น!'], ['ok', 'นั่งสิ เก้าอี้นั่นแหละ เบาะรถกระบะปี 38 นุ่มกว่าโซฟาอีก อย่าไปแตะของบนโต๊ะผมก็พอ']],
+  obj: [
+    { id: 'wall', t: 'ผนังเครื่องมือ', say: 'เครื่องมือทุกชิ้นมีที่ของมัน แต่ไม่มีบัญชี ไม่มีรายชื่อลูกหนี้ ไม่มีรหัสตู้เซฟ คุณถามว่าจดไว้ที่ไหน โกเมธเคาะขมับ “อยู่ในนี้หมด ไม่มีใครขโมยได้”', m: 'smug' },
+    { id: 'sign', t: 'ป้ายห่อกระดาษ', say: 'ป้ายใหม่เอี่ยมเขียนว่า “โกเมธและลูก” วันที่บนใบส่งของคือสามปีก่อน โกเมธบอกว่า “ยังหาตะปูเหมาะๆ ไม่ได้” ในอู่ที่มีตะปูสี่พันตัว', m: 'shy' },
+    { id: 'bike', t: 'มอเตอร์ไซค์', say: 'มอเตอร์ไซค์ขัดเงาวับ ติดป้ายว่าขายแล้ว โกเมธกระซิบ (ดังมาก) ว่า “ของไอ้นัท มันรักคันนี้ที่สุด แต่เอามาขาย บอกว่ามีเรื่องสำคัญกว่า ห้ามบอกแฟนมันนะ!”', m: 'ok' },
+    { id: 'nut', t: 'กระป๋องน็อต', say: 'ใต้น็อตมีกระดาษพับรองก้นกระป๋อง คลี่ออกมาเป็นใบนัดหมอ สามใบ เลยวันนัดมาแล้วทั้งสามใบ โกเมธบอกว่า “กระดาษมันหนาดี”', m: 'shy' },
+    { id: 'er', t: 'หลังปฏิทิน', need: 4, lock: 'โกเมธเอาหลังพิงปฏิทินไว้ “ตรงนี้ลมเย็นดี ผมชอบยืนตรงนี้” ปฏิทินอยู่ตรงข้ามกับพัดลม', say: 'บัตรคิวห้องฉุกเฉิน เวลาตีสอง เดือนที่แล้ว โกเมธพูดเสียงเบาเป็นครั้งแรก “ขับรถไปเองนะ… แขนข้างซ้ายมันชาไปหมด อย่าบอกอาร์ม”', m: 'sad' }],
+  talk: [
+    { q: 'งานในอู่', o: [
+      { t: 'อู่ใหญ่ขนาดนี้ เฮียดูแลคนเดียวไหวได้ยังไง', k: 'h', tr: 1, clue: 'rest', m: 'shy', say: 'ก็ใจล้วนๆ! …มีนั่งพักบ้าง ช่วงนี้บ่อยหน่อย มือมันชาๆ น่ะ อากาศร้อน (วันนี้ฝนตก)' },
+      { t: 'เฮียหยุดงานครั้งสุดท้ายเมื่อไรครับ', k: 'd', tr: 0, clue: 'six', m: 'worry', say: 'ยี่สิบสองปีไม่เคยหยุด หยุดแล้วใครจะจ่ายค่าแรงลูกน้องหกคน ลูกเมียเขาอีกล่ะ นับดูสิ' },
+      { t: 'เฮียดูไม่ค่อยแข็งแรงเลยนะครับ', k: 'b', tr: -2, m: 'shock', say: 'ใครไม่แข็งแรง! มางัดข้อกันเดี๋ยวนี้เลย! …แขนขวานะ แขนซ้ายไม่เอา' }] },
+    { q: 'อาร์มลูกชาย', o: [
+      { t: 'อาร์มเก่งเรื่องอะไรครับ', k: 'h', tr: 1, clue: 'paint', m: 'joy', say: 'ทำสีรถ! พ่นมังกรลงกระบะยายแจ่ม คนมาถ่ายรูปกันทั้งซอย ส่วนเรื่องเครื่องนะ… มันเคยเติมน้ำมันเครื่องลงถังน้ำมัน' },
+      { t: 'อาร์มเคยบอกไหมว่าอยากรับช่วงอู่', k: 'd', tr: 0, clue: 'noask', m: 'worry', say: 'ต้องถามด้วยเหรอ ก็อู่พ่อมันนี่ …มันก็ไม่เคยพูดนะ แต่ผมก็ไม่เคยถามเหมือนกัน' },
+      { t: 'ลูกอาจจะไม่อยากได้ก็ได้นะครับ', k: 'b', tr: -1, m: 'sad', say: 'พูดแบบนี้ได้ไง ผมสร้างมาทั้งชีวิต (โกเมธหันไปขันน็อตตัวที่แน่นอยู่แล้ว)' }] },
+    { q: 'ถ้าเกิดอะไรขึ้น', o: [
+      { t: 'ใครสอนให้เฮียอดทนขนาดนี้ครับ', k: 'h', tr: 1, clue: 'dad', m: 'sad', say: 'พ่อผม เปิดอู่ตรงนี้แหละ แกล้มไปตอนผมสิบเก้า ก่อนหน้านั้นไม่บอกใครสักคำว่าป่วย …แกก็พูดว่าแกแข็งแรงเหมือนกัน' },
+      { t: 'ถ้าอู่ต้องปิดสักหนึ่งเดือน จะเป็นยังไง', k: 'd', tr: 0, clue: 'month', m: 'worry', say: 'ปิดไม่ได้! ค่าเช่า ค่าแรง ค่าอะไหล่ เดือนเดียวก็หมดหน้าตักแล้ว ผมเลยไม่ปิดไง' },
+      { t: 'มีอะไรคุ้มครองเรื่องเจ็บป่วยไว้ไหมครับ', k: 's', tr: 0, m: 'smug', say: 'แช่งกันเหรอ! …แล้วมันเริ่มยังไงล่ะ เปล่า ถามเฉยๆ ถามแทนเพื่อน' }] },
+    { q: 'ลูกค้าในซอย', o: [
+      { t: 'คนในซอยบอกว่าเฮียซ่อมดีที่สุดเลย', k: 'h', tr: 1, m: 'joy', say: 'แน่นอน! รถยายแจ่มผมซ่อมแลกขนมชั้น ตู้เย็นไอ้บีมมันก็จะให้ผมดู ผมบอกว่าผมซ่อมรถ! …แต่เดี๋ยวไปดูให้' },
+      { t: 'มีลูกค้าแปลกๆ มาบ้างไหมครับ', k: 'd', tr: 0, clue: 'wreck', m: 'worry', say: 'มีพวกหนึ่งเอารถซากมาให้ทาสี จะเอาไปขายผ่อนแล้วหาคนใจดีเซ็นค้ำให้ ผมไล่ไปเลย คนแบบนั้นไม่ต้องมาอู่ผม' },
+      { t: 'ลูกค้าติดเงินเฮียเยอะไหม บอกตรงๆ เลย', k: 'b', tr: -1, m: 'smug', say: 'ใครติดผมจำได้หมด! …เอ่อ คนที่ขับคันสีฟ้า ชื่ออะไรนะ' }] }],
+  clues: {
+    wall: { ic: 'lock', t: 'บัญชีกับรหัสทั้งอู่ อยู่ในหัวโกเมธคนเดียว', rev: ['mess'] }, sign: { ic: 'tag', t: 'ป้าย “โกเมธและลูก” ห่อไว้ 3 ปี ไม่ได้แขวน' },
+    bike: { ic: 'bike', t: 'นัทขายมอเตอร์ไซค์คันรัก ห้ามบอกแฟน' }, nut: { ic: 'cal', t: 'ใบนัดหมอ 3 ใบ เอามารองกระป๋องน็อต' },
+    er: { ic: 'doc', t: 'บัตรคิวห้องฉุกเฉิน ตีสอง เดือนก่อน', rev: ['faint'] }, rest: { ic: 'hand', t: 'มือชา ต้องนั่งพักบ่อย อ้างว่าอากาศร้อน' },
+    six: { ic: 'people', t: 'ลูกน้อง 6 ครอบครัว พึ่งเขาคนเดียว' }, paint: { ic: 'brush', t: 'อาร์มเก่งทำสีรถ แต่ไม่ถนัดเครื่อง' },
+    noask: { ic: 'ask', t: 'ไม่เคยถามอาร์มว่าอยากรับอู่ไหม' }, dad: { ic: 'heart', t: 'พ่อเขาป่วยแล้วไม่บอกใคร จนล้มไป' },
+    month: { ic: 'clock', t: 'อู่ปิดเดือนเดียวก็หมดหน้าตัก', rev: ['shut'] }, wreck: { ic: 'stop', t: 'มีคนเอารถซากมาทาสี แล้วหาคนใจดีเซ็นค้ำ' },
+    shift1: { ic: 'moon', t: 'ขวัญหลานยายแจ่ม เข้าเวรดึกที่โรงพยาบาล', from: 'ยายแจ่ม' }, guar1: { ic: 'doc', t: 'ครูอ้อยเกือบเซ็นค้ำประกันรถให้คนรู้จัก', from: 'ครูอ้อย' } },
+  carry: [['jam', 'shift', 'shift1'], ['oi', 'guar', 'guar1']],
+  ins: [
+    { id: 'hide', t: 'โกเมธรู้ตัวว่าไม่แข็งแรง', s: 'ร่างกายเตือนมาหลายครั้งแล้ว เขาไม่ได้ไม่รู้ เขาแค่ซ่อนมันไว้ใต้น็อต', p: ['nut+rest', 'er+rest', 'er+nut', 'nut+six'], rev: ['faint'] },
+    { id: 'one', t: 'ทั้งอู่ยืนอยู่บนคนคนเดียว', s: 'ถ้าเขาหายไปหนึ่งเดือน เงินก็หยุด และไม่มีใครรู้แม้แต่รหัสตู้เซฟ', p: ['wall+six', 'wall+month', 'six+month', 'wall+rest', 'six+rest', 'er+month'], rev: ['shut', 'mess', 'load'] },
+    { id: 'echo', t: 'เขากำลังทำเหมือนพ่อของเขา', s: 'พ่อปิดไว้จนล้ม ลูกก็กำลังปิดไว้เหมือนกัน เพราะกลัวว่าถ้าพูดออกมา ทุกคนจะล้มตาม', p: ['dad+nut', 'dad+er', 'dad+rest', 'dad+six'], rev: ['proud', 'faint'] },
+    { id: 'son', t: 'ยังไม่มีใครถามอาร์มเลย', s: 'ป้ายสั่งไว้แล้ว แต่ไม่กล้าแขวน เพราะไม่รู้ว่าลูกจะรับแบบไหน', p: ['paint+noask', 'sign+noask', 'sign+paint', 'dad+sign'], rev: ['fit'] },
+    { id: 'seen', t: 'คืนนั้น ขวัญเป็นคนวัดความดันให้เขา', s: 'มีคนที่โกเมธยอมฟังอยู่แล้วหนึ่งคน มีเส้นทางใหม่เปิดบนแผนที่', p: ['er+shift1', 'nut+shift1', 'rest+shift1'], rev: ['proud'], open: 1 },
+    { id: 'gang', t: 'รถที่ครูอ้อยเกือบค้ำ คือรถซากคันนั้น', s: 'โกเมธช่วยคนในซอยไว้โดยไม่รู้ตัว คนที่ดูแลทุกคนขนาดนี้ จะยอมรับยากเวลามีใครมาดูแลเขา', p: ['wreck+guar1'], rev: ['proud'] }],
+  causes: [
+    { t: 'โกเมธงก ไม่อยากจ่ายค่าหมอ', m: 'shock', say: 'ผมไม่ได้งก! เดือนก่อนลูกน้องคลอดลูก ผมออกค่าโรงพยาบาลให้ทั้งหมด! …แล้วทำไมคุณทำหน้าแบบนั้น' },
+    { t: 'อาร์มยังไม่เอาไหน', m: 'sad', say: 'อย่าว่าลูกผม มันแค่… ไม่เหมือนผม (โกเมธมองป้ายที่ห่อไว้นานกว่าปกติ)' },
+    { t: 'โกเมธกลัวว่าถ้าตัวเองล้ม ทุกคนจะล้มตาม', ok: 1, m: 'sad', say: '…คุณรู้ไหม ผมไม่กลัวเจ็บนะ ผมกลัววันที่อาร์มต้องมายืนตรงนี้ตอนไม่พร้อม แบบที่ผมเคยยืน' },
+    { t: 'อู่กำลังขาดทุน', m: 'smug', say: 'ขาดทุน? คิวรถยาวไปถึงเดือนหน้า! ผมนี่แหละทำเองทุกคัน! …ใช่ ทุกคัน' }],
+  haz: {
+    proud: { n: '“ผมไหว!”', d: 'ถึงเวลาต้องยอมรับ แต่ปากไวกว่าใจ', p: 'โกเมธกำลังจะพูดว่า “ผมไหว” แล้วเหลือบเห็นรูปพ่อ เขาเงียบไปพักหนึ่ง “…เอ้า ตรวจก็ตรวจ”', h: '“ผมไหว!” โกเมธประกาศกลางห้องตรวจ แล้วเดินออกมาซ่อมรถหมอที่ลานจอดแทน' },
+    faint: { n: 'หน้ามืดกลางอู่', d: 'แขนซ้ายชา ประแจหลุดมือ ต้องรักษาจริงจัง', p: 'โกเมธหน้ามืดกลางอู่ แต่ค่ารักษามีแผนคุ้มครองดูแล เขาเลยได้นอนบ่นเรื่องข้าวต้มโรงพยาบาลอย่างสบายใจ', h: 'โกเมธหน้ามืดกลางอู่ ค่ารักษากินเงินที่เก็บไว้ส่งต่อให้อาร์มไปเกือบหมด' },
+    shut: { n: 'อู่ต้องปิดยาว', d: 'ประตูเหล็กเลื่อนลง แต่ค่าแรงไม่ได้หยุดตาม', p: 'อู่ปิดไปหลายสัปดาห์ แต่เงินสำรองจ่ายค่าแรงครบทุกคน ลูกน้องทั้งหกคนเอาส้มมาฝาก จนต้องเปิดแผงขายส้ม', h: 'อู่ปิดไปสองสัปดาห์ เงินหมุนไม่พอจ่ายค่าแรง โกเมธเลยแอบกลับมาเปิดอู่ตอนกลางคืน ทั้งที่ยังใส่สายรัดข้อมือคนไข้' },
+    mess: { n: 'ไม่มีใครอ่านออก', d: 'บัญชีจดด้วยลายมือที่แม้แต่เจ้าของก็ลังเล', p: 'อาร์มถ่ายรูปสมุดแล้วพิมพ์ใหม่ทั้งเล่ม ตอนนี้ทุกคนรู้แล้วว่า “ฟ้า 3 ล้อหาย” แปลว่าคันสีฟ้าค้างค่ายางสามเส้น', h: 'โกเมธจดไว้ครบ แต่ไม่มีใครอ่านออก “นี่เลขหรือรูปงูพ่อ” เจ้าตัวมองอยู่นาน แล้วตอบว่า “งูมั้ง”' },
+    fit: { n: 'ให้ในแบบที่ลูกไม่ใช่', d: 'ลูกรับไว้เพราะเกรงใจ ไม่ใช่เพราะอยากได้', p: 'โกเมธถามอาร์มตรงๆ เป็นครั้งแรก อาร์มตอบว่า “อยากทำอู่ครับพ่อ แต่อยากทำแบบที่มีสี” แล้วทั้งคู่ก็คุยกันถึงสี่ทุ่ม', h: 'อาร์มพยักหน้ารับทุกอย่าง แล้วคืนนั้นก็นั่งเติมน้ำมันเครื่องลงถังน้ำมันอีกคัน ไม่มีใครกล้าพูดอะไร' },
+    load: { n: 'แบกไว้คนเดียว', d: 'ทุกอย่างยังอยู่บนไหล่คู่เดิม', p: '', h: 'โกเมธยังทำเองทุกคัน เขาพิงรถพักบ่อยขึ้น จนลูกค้านึกว่าเป็นท่าประจำตัว' } },
+  nodes: {
+    a1: { ic: 'heart', n: 'ไปตรวจสุขภาพ', d: 'รู้ก่อนว่าร่างกายไหวแค่ไหน จะได้วางแผนจากความจริง', st: 2, hz: ['proud'], say: 'ไปเงียบๆ นะ ถ้าใครถาม บอกว่าผมไปซ่อมแอมบูแลนซ์' },
+    b1: { ic: 'stop', n: 'สั่งหยุดงานหนึ่งเดือน', d: 'ปิดประตูอู่ พักให้เต็มที่ เริ่มพรุ่งนี้', st: 4, hz: ['shut'], say: 'หนึ่งเดือน?! คุณรู้ไหมว่าหนึ่งเดือนมีรถกี่คัน!' },
+    c1: { ic: 'book', n: 'จดทุกอย่างในหัวลงสมุด', d: 'บัญชี รหัส ลูกหนี้ เจ้าหนี้ เผื่อวันที่เขาไม่อยู่ตรงนี้', st: 1, hz: ['mess'], say: 'จดก็ได้ ผมลายมือสวยนะ ครูเคยชม ตอนปอสอง' },
+    a2: { ic: 'key', n: 'ให้อาร์มคุมอู่วันเสาร์', d: 'ลองส่งกุญแจให้ทีละวัน พ่อยังอยู่ใกล้ๆ', st: 1, hz: ['fit'], say: 'ผมจะนั่งดูเฉยๆ ไม่พูดสักคำ …สองคำได้ไหม' },
+    b2: { ic: 'moon', n: 'กลับไปหาพยาบาลขวัญ', d: 'คนที่เคยเห็นเขาตอนตีสอง และไม่เคยบอกใคร', st: 1, hz: ['proud'], secret: 1, say: 'หลานยายแจ่มเหรอ… เด็กคนนั้นดุนะ ดุกว่าผมอีก' },
+    c2: { ic: 'tower', n: 'ขยายอู่ก่อน ค่อยพัก', d: 'อีกแค่โครงการเดียว แล้วจะพักจริงๆ', st: 0, hz: ['faint'], say: 'เห็นไหม! คุณเริ่มพูดรู้เรื่องแล้ว!' },
+    a3: { ic: 'house', n: 'ค่อยๆ ส่งต่อทีละส่วน', d: 'วันนี้ลูกค้า เดือนหน้าบัญชี ปีหน้ากุญแจตู้เซฟ', st: 1, hz: ['faint'], say: 'ทีละส่วนก็ดี ผมจะได้มีเวลาหาตะปูแขวนป้าย' },
+    b3: { ic: 'star', n: 'ทำเองต่ออีกสิบปี', d: 'ก็ยังแข็งแรงอยู่นี่นา', st: 0, hz: ['load'], say: 'นี่สิแผน! คุณนี่ตาถึง!' },
+    c3: { ic: 'brush', n: 'แบ่งอู่เป็นสองฝั่ง', d: 'ฝั่งเครื่องของพ่อ ฝั่งสีของลูก ปิดปรับปรุงสักพัก', st: 1, hz: ['shut'], say: 'ฝั่งสี… งั้นมังกรบนกระบะก็เป็นป้ายโฆษณาได้สิ' } },
+  edges: { s: ['a1', 'b1', 'c1'], a1: ['a2', 'b2'], b1: ['a2', 'c2'], c1: ['a2', 'b2', 'c2'], a2: ['a3', 'c3'], b2: ['a3', 'c3'], c2: ['b3', 'c3'] },
+  items: {
+    pic: { ic: 'photo', n: 'รูปพ่อใบเก่า', d: 'อยู่ในกระเป๋าสตางค์มาตลอด เขาเห็นทีไร เสียงเบาลงทุกที', c: ['proud'] },
+    care: { ic: 'shield', n: 'แผนคุ้มครองค่ารักษา', d: 'ทำไว้ตอนยังเดินไหว สำหรับวันที่ประแจหลุดมือ', c: ['faint'], safe: 1 },
+    save: { ic: 'coin', n: 'เงินสำรองของอู่', d: 'กันไว้จ่ายค่าแรงและค่าเช่า ในเดือนที่ประตูเหล็กไม่ได้เปิด', c: ['shut'], safe: 1 },
+    ask: { ic: 'ask', n: 'คำถามที่ไม่เคยถาม', d: '“อาร์ม แกอยากทำอะไรกับอู่นี้” ห้าวินาทีที่ยากที่สุดของโกเมธ', c: ['fit'] },
+    typ: { ic: 'pen', n: 'ผู้ช่วยแกะลายมือ', d: 'คนที่อ่านตัวหนังสือโกเมธออก และพิมพ์ใหม่ให้ทุกคนเข้าใจ', c: ['mess'] },
+    fun: { ic: 'star', n: 'เสื้อช่างปัก “แข็งแรงมาก”', d: 'ไม่ได้ทำให้แข็งแรงขึ้น แต่ใส่แล้วเขายอมทำตามแผนโดยไม่เสียฟอร์ม', c: [], st: -1 } },
+  slip: 'โกเมธตอบว่า “เออ รู้แล้ว” กับทุกข้อในแผน ตีห้าวันรุ่งขึ้น คุณเดินผ่านอู่ เห็นขาคู่หนึ่งโผล่ออกมาจากใต้รถ “ผมแค่มาหาของ!” แผนฝืนเขามากไป',
+  ends: [
+    { t: 'ป้ายที่แขวนแล้ว', s: 'โกเมธหาตะปูเจอจนได้ ป้าย “โกเมธและลูก” แขวนเอียงนิดหน่อย อาร์มจะแก้ให้ตรง แต่พ่อบอกว่า “ปล่อยไว้ จะได้มีคนทัก” วันจันทร์โกเมธไปหาหมอตามนัด วันอังคารมานั่งดูลูกทำงานโดยไม่พูดสักคำ เขาพูดสิบเจ็ดคำ', l: 'ส่งต่อตอนยังอยู่ด้วยกัน คือช่วงเวลาที่ดีที่สุด' },
+    { t: 'เวรดึกของขวัญ', s: 'ขวัญวางเครื่องวัดความดันลงบนโต๊ะ “ลุงบอกอาร์มเอง หรือจะให้หนูบอก” โกเมธเงียบ แล้วโทรหาลูกตอนตีสอง อาร์มมาถึงทั้งชุดนอน ไม่พูดอะไร แค่นั่งลงข้างๆ เก้าอี้พลาสติกตัวนั้นนุ่มกว่าเบาะกระบะปี 38 เสียอีก', l: 'คนแข็งแรง คือคนที่ยอมให้คนอื่นช่วยถือ' },
+    { t: 'แข็งแรงมาก', s: 'โกเมธสั่งเสื้อ “แข็งแรงมาก” มาแจกทั้งอู่ ลูกน้องหกคนใส่กันครบ แล้วช่วยกันยืนล้อมเขาไว้เนียนๆ เผื่อล้ม อาร์มแอบติดล้อที่เก้าอี้พ่อ ตอนนี้โกเมธตรวจงานได้ทั่วอู่โดยไม่ต้องลุก และคิดว่าเป็นไอเดียตัวเอง', l: 'ไม่ยอมมีแผนสำรอง คนรอบตัวเลยต้องเป็นแผนสำรองให้' },
+    { t: 'ฝั่งเหล็ก ฝั่งสี', s: 'เส้นสีเหลืองเส้นเดียวแบ่งอู่เป็นสองฝั่ง ฝั่งพ่อเสียงค้อน ฝั่งลูกเสียงพ่นสี ลูกค้าคนแรกของอาร์มคือยายแจ่ม อยากได้มังกรอีกตัว “ตัวเดียวมันเหงา” โกเมธข้ามเส้นมาแอบดูวันละแปดรอบ', l: 'ส่งต่อกิจการ ไม่ได้แปลว่าต้องส่งต่อแบบเดิมทุกอย่าง' },
+    { t: 'ประตูเหล็กปิดอยู่', s: 'ป้ายกระดาษหน้าอู่เขียนว่า “ปิดชั่วคราว” ลายมืออ่านไม่ออก โกเมธนอนอยู่โรงพยาบาล ปลอดภัยดี แต่เงียบผิดปกติ พอเห็นคุณเดินเข้ามา เขาพูดว่า “…ผมไม่ค่อยแข็งแรงเท่าไร” แล้วยิ้มแห้งๆ “ช่วยผมวางแผนใหม่ที”', l: '' }]
+}, {
+  id: 'duo', name: 'พลอยกับนัท', job: 'คู่รักที่เล่าไม่ตรงกันสักเรื่อง', dream: 'อยากแต่งงาน', bg: '#b9a2f2', bg2: '#d8caff', ac: '#c0264f', trust: 2,
+  intro: [['joy|ok', 'พลอย: สวัสดีค่ะ! เราจะแต่งงานกันค่ะ! ครูอ้อยแนะนำมา หนูเคยเป็นหัวหน้าห้อง ม.3/2 ค่ะ!'], ['ok|shy', 'นัท: เจอกันตอนฝนตกครับ… พลอย: ตอนแดดออกค่ะ! นัท: …ครับ ตอนแดดออก'], ['shy|shy', 'พลอย: งานในโรงแรมสี่ร้อยที่ค่ะ เป็นฝันของ… (มองหน้ากัน) เป็นฝันของเราค่ะ แต่เงินมันไม่ลงตัวสักที']],
+  obj: [
+    { id: 'hotel', t: 'ใบจองโรงแรม', say: 'ห้องจัดเลี้ยงสี่ร้อยที่ มีโน้ตลายมือพลอยแปะด้านหน้า “สู้! เพื่อนัท!” พลิกดูด้านหลัง มีลายมือนัทตัวเล็กๆ “อดทน เพื่อพลอย”', m: 'shy|shy' },
+    { id: 'helmet', t: 'หมวกกันน็อก', say: 'หมวกกันน็อกแขวนอยู่ มีฝุ่นบางๆ พลอยบอกว่ามอเตอร์ไซค์นัทส่งซ่อมมาสองเดือนแล้ว นัทไอเสียงดังมาก', m: 'ok|shy' },
+    { id: 'yoga', t: 'เสื่อโยคะ', say: 'พลอยบอกนัทว่าไปเรียนโยคะทุกคืน แต่เสื่อยังอยู่ในพลาสติก มีบัตรพนักงานกะดึกคั่นอยู่ข้างใน พลอยส่ายหน้าให้คุณเบาๆ เป็นเชิงขอร้อง', m: 'shy|ok' },
+    { id: 'cat', t: 'แมว', say: 'แมวชื่อ “มัดจำ” นอนทับโบรชัวร์บ้านหลังเล็ก ชั้นเดียว มีต้นไม้หนึ่งต้น มีคนใช้ปากกาแดงวงบ้านหลังนั้นไว้ และมีคนใช้ปากกาน้ำเงินวงทับอีกที', m: 'joy|joy' },
+    { id: 'ring', t: 'หลังตู้ปลา', need: 4, lock: 'นัทก้าวมายืนบังตู้ปลา “ปลามันขี้อายครับ” ในตู้ไม่มีปลา', say: 'พลอยเดินไปรับพัสดุพอดี นัทรีบกระซิบ ในกล่องเล็กมีแหวนกับใบเสร็จจ่ายสด “ผมอยากให้เขามีอะไรดีๆ สักอย่างครับ อย่าเพิ่งบอกนะ”', m: 'ok|joy' }],
+  talk: [
+    { q: 'งานแต่งในฝัน', o: [
+      { t: 'ถ้าไม่ต้องคิดถึงใครเลย อยากแต่งแบบไหน', k: 'h', tr: 1, clue: 'small', m: 'shock|shock', say: 'พลอยกับนัท (พร้อมกัน): เล็กๆ (เงียบ แล้วหันมามองหน้ากัน) พลอย: เอ๊ะ? นัท: หือ? พลอย: เมื่อกี้นัทว่าอะไรนะ' },
+      { t: 'ใครเป็นคนเสนอเรื่องโรงแรมครับ', k: 'd', tr: 0, clue: 'point', m: 'ok|ok', say: 'พลอยชี้นัท นัทชี้พลอย พร้อมกันเป๊ะ แล้วทั้งคู่ก็ค่อยๆ เอานิ้วลง' },
+      { t: 'สี่ร้อยคน รู้จักครบไหมครับเนี่ย', k: 'b', tr: -1, m: 'worry|worry', say: 'พลอย: นัทน่าจะรู้จัก… นัท: เราเหรอ เรามีเพื่อนสี่คนนะ' }] },
+    { q: 'เงินของสองคน', o: [
+      { t: 'แต่ละคนรู้ไหมว่าอีกคนมีเงินเท่าไร', k: 'd', tr: 0, clue: 'dunno', m: 'shy|shy', say: 'พลอย: ไม่เคยถามค่ะ กลัวเขาคิดว่าหนูเห็นแก่เงิน นัท: ผมก็ไม่เคยบอกครับ กลัวเขาคิดว่าผมจน' },
+      { t: 'เรื่องเงินคุยยากเนอะ คู่ไหนก็เป็น', k: 'h', tr: 1, m: 'joy|joy', say: 'พลอย: ใช่เลยค่ะ! หนูคุยได้ทุกเรื่อง ยกเว้นเรื่องนี้ นัท: ผมคุยไม่ได้สักเรื่องเลยครับ แต่เรื่องนี้หนักสุด' },
+      { t: 'ใครใช้เงินเก่งกว่ากันครับ', k: 'b', tr: -1, m: 'smug|worry', say: 'พลอย: นัท! ซื้ออาหารแมวเกรดดีกว่าข้าวเราอีก! นัท: ก็… มัดจำมันท้องอืด (บรรยากาศเริ่มไม่ดี)' }] },
+    { q: 'ที่บ้านว่ายังไง', o: [
+      { t: 'พ่อแม่พูดถึงงานนี้ว่ายังไงบ้างครับ', k: 'h', tr: 1, clue: 'mom', m: 'ok|joy', say: 'พลอย: แม่บอกว่าขอแค่เห็นหนูยิ้มค่ะ แล้วแม่ก็ถามว่าช่วงนี้ทำไมไม่ค่อยยิ้ม นัท: แม่ผมถามว่าโรงแรมนี่มีที่จอดรถไถไหม' },
+      { t: 'แขกฝั่งใครเยอะกว่ากันครับ', k: 'd', tr: 0, clue: 'list', m: 'worry|worry', say: 'นัท: เชิญป้าก็ต้องเชิญเพื่อนป้า เชิญเพื่อนป้าก็ต้องเชิญวงแอโรบิกของเพื่อนป้า… พลอย: ตอนนี้มีคนชื่อ “พี่ชุดม่วง” อยู่ในลิสต์ค่ะ ไม่มีใครรู้ว่าใคร' },
+      { t: 'เผื่อเงินไว้ใช้หลังแต่งหรือยังครับ', k: 's', tr: 0, clue: 'after', m: 'shock|worry', say: 'พลอย: หลังแต่ง? นัท: มีหลังแต่งด้วยเหรอครับ… พลอย: เราคิดถึงแค่วันนั้นวันเดียวเลยอะ' }] },
+    { q: 'คนจัดงาน', o: [
+      { t: 'ใครช่วยจัดงานให้ครับ', k: 'd', tr: 0, clue: 'plan', m: 'joy|ok', say: 'พลอย: เจอในแชตค่ะ “ธัน รับจัดงานแต่งใจดี” ทักมาว่า “คุณเจ้าสาวคนสวย ทานข้าวหรือยังครับ” ให้โอนมัดจำก่อนวันอาทิตย์ค่ะ จะได้ราคาพิเศษ' },
+      { t: 'เตรียมงานกันสองคน เหนื่อยไหมครับ', k: 'h', tr: 1, m: 'sad|sad', say: 'พลอย: …เหนื่อยค่ะ นัท: เหนื่อยเหรอ? พลอย: นัทล่ะ? นัท: …เหนื่อยเหมือนกัน (สองคนนี้เพิ่งรู้เรื่องนี้พร้อมคุณ)' },
+      { t: 'คนจัดงานมีสัญญาหรือหน้าร้านไหมครับ', k: 's', tr: 0, clue: 'paper', m: 'worry|worry', say: 'นัท: เขาบอกว่าไม่ต้องมีสัญญาครับ เพราะ “เราเป็นครอบครัวเดียวกันแล้ว” พลอย: ฟังดูอบอุ่นดี… ใช่ไหมคะ? ใช่ไหม?' }] }],
+  clues: {
+    hotel: { ic: 'tower', t: 'โน้ตบนใบจอง “เพื่อนัท” กับ “เพื่อพลอย”' }, helmet: { ic: 'hand', t: 'มีหมวกกันน็อก แต่ไม่มีมอเตอร์ไซค์' },
+    yoga: { ic: 'moon', t: 'พลอยแอบทำกะดึก บอกว่าไปโยคะ' }, cat: { ic: 'house', t: 'บ้านหลังเล็กหลังเดียวกัน ถูกวงด้วยปากกาสองสี' },
+    ring: { ic: 'ring', t: 'แหวนที่นัทซ่อนไว้ จ่ายสดทั้งวง' }, small: { ic: 'heart', t: 'ตอบพร้อมกันว่าอยากแต่ง “เล็กๆ”' },
+    point: { ic: 'chat', t: 'พลอยชี้นัท นัทชี้พลอย ไม่มีใครเสนอโรงแรม' }, dunno: { ic: 'lock', t: 'ไม่เคยบอกกันว่ามีเงินเท่าไร' },
+    mom: { ic: 'user', t: 'แม่ขอแค่เห็นลูกยิ้ม ไม่ได้ขอโรงแรม' }, list: { ic: 'people', t: 'รายชื่อแขกงอกไม่หยุด มี “พี่ชุดม่วง”', rev: ['guest'] },
+    after: { ic: 'cal', t: 'ไม่มีใครคิดถึงวันหลังงานแต่ง', rev: ['empty'] }, plan: { ic: 'phone', t: '“ธัน” รับจัดงานแต่ง ให้โอนก่อนวันอาทิตย์' },
+    paper: { ic: 'doc', t: 'คนจัดงานไม่มีสัญญา ไม่มีหน้าร้าน', rev: ['fake'] },
+    bike1: { ic: 'bike', t: 'นัทขายมอเตอร์ไซค์ที่อู่ ห้ามบอกแฟน', from: 'โกเมธ' }, than3: { ic: 'phone', t: '“ธัน” ทักครูอ้อยว่าทานข้าวหรือยัง', from: 'ครูอ้อย' }, rush1: { ic: 'clock', t: '“ธัน” เร่งยายแจ่มให้โอนก่อนวันอาทิตย์', from: 'ยายแจ่ม' } },
+  carry: [['met', 'bike', 'bike1'], ['oi', 'than', 'than3'], ['jam', 'rush', 'rush1']],
+  ins: [
+    { id: 'none', t: 'ไม่มีใครอยากได้งานใหญ่เลย', s: 'พลอยทำเพื่อนัท นัททำเพื่อพลอย ส่วนแม่ก็แค่อยากเห็นลูกยิ้ม แล้วงานนี้ของใครกัน', p: ['hotel+small', 'point+small', 'point+hotel', 'small+mom', 'hotel+mom', 'point+mom'], rev: ['guess', 'guest'] },
+    { id: 'give', t: 'ต่างคนต่างแอบเสียสละ', s: 'คนหนึ่งขายของรัก อีกคนอดนอนทำงาน แล้วต่างก็กลัวอีกฝ่ายจับได้ วันหนึ่งความลับต้องแตก', p: ['helmet+ring', 'yoga+ring', 'helmet+yoga', 'bike1+ring', 'bike1+helmet', 'bike1+yoga'], rev: ['secret'] },
+    { id: 'home', t: 'ฝันจริงของทั้งคู่คือบ้านหลังเดียวกัน', s: 'ปากกาคนละสี บ้านหลังเดียว แต่ถ้าเงินหมดไปกับงานวันเดียว บ้านก็หายไปด้วย', p: ['cat+small', 'cat+hotel', 'cat+yoga', 'cat+mom', 'cat+ring', 'cat+after'], rev: ['empty', 'debt'] },
+    { id: 'purse', t: 'ไม่เคยเปิดกระเป๋าให้กันดู', s: 'ที่เงินไม่ลงตัว เพราะไม่มีใครรู้ว่ามีอยู่เท่าไรจริงๆ', p: ['dunno+yoga', 'dunno+ring', 'dunno+helmet', 'dunno+hotel', 'dunno+after', 'dunno+bike1'], rev: ['secret'] },
+    { id: 'day', t: 'งานวันเดียว แต่จ่ายไปอีกนาน', s: 'สี่ร้อยที่ ถ้ายืมเขามาจัด วันรุ่งขึ้นทั้งคู่จะเริ่มชีวิตคู่ด้วยหนี้', p: ['after+hotel', 'after+list'], rev: ['empty', 'debt'] },
+    { id: 'than', t: '“ธัน” อีกแล้ว!', s: 'ทักด้วยคำเดิม เร่งด้วยวันเดิม ไม่มีสัญญา เคยหลอกคนในซอยมาแล้ว ครูอ้อยรู้เรื่องนี้ดี มีเส้นทางใหม่เปิดบนแผนที่', p: ['plan+than3', 'plan+rush1', 'plan+paper', 'paper+rush1', 'paper+than3'], rev: ['fake'], open: 1 }],
+  causes: [
+    { t: 'ทั้งคู่ใช้เงินเกินตัว', m: 'shock|worry', say: 'พลอย: เกินตัว?! เรากินไข่ต้มกันมาสามเดือนแล้วค่ะ! นัท: ไข่ของผมสุกไม่เท่ากันด้วยครับ' },
+    { t: 'ครอบครัวกดดันให้จัดงานใหญ่', m: 'worry|ok', say: 'นัท: แม่ผมถามแค่เรื่องที่จอดรถไถครับ พลอย: แม่หนูก็ไม่เคยขออะไรเลย… เอ๊ะ แล้วใครขอ' },
+    { t: 'ทั้งคู่อาจจะยังไม่เหมาะกัน', m: 'sad|shock', say: 'พลอยน้ำตาคลอ นัทจับมือพลอยไว้แน่น แมวหันก้นให้คุณ นัท: ผมว่า… ไม่ใช่ข้อนี้ครับ' },
+    { t: 'ต่างคนต่างเดาใจ แล้วไม่กล้าพูดตรงๆ', ok: 1, m: 'sad|sad', say: 'พลอย: …นัทไม่ได้อยากได้โรงแรมเหรอ นัท: เราคิดว่าพลอยอยากได้… พลอย: เราเกลียดโรงแรม! นัท: เราก็กลัวลิฟต์! (ทั้งคู่หัวเราะทั้งน้ำตา)' }],
+  haz: {
+    secret: { n: 'ความลับแตก', d: 'มอเตอร์ไซค์ที่ “ส่งซ่อม” กับโยคะที่ไม่มีอยู่จริง', p: 'คืนวันพฤหัส ทั้งคู่กางทุกอย่างลงบนโต๊ะ มอเตอร์ไซค์ แหวน กะดึก พลอยร้องไห้ นัทร้องไห้ แมวกินบะหมี่ไปครึ่งชาม แต่ไม่มีใครโกรธใคร', h: 'พลอยเดินผ่านอู่โกเมธ แล้วเห็นมอเตอร์ไซค์นัทติดป้ายขายแล้ว ส่วนนัทไปรับพลอยที่โยคะ ซึ่งปิดกิจการไปตั้งแต่ปีก่อน' },
+    guess: { n: 'เดาใจผิด', d: '“แล้วแต่เธอเลย” คำที่แปลได้สี่สิบความหมาย', p: 'พลอยเปิดไพ่ “จริงๆ แล้ว… เราอยากมีบ้านที่มีต้นไม้” นัทเปิดของตัวเอง มันเขียนว่าต้นไม้เหมือนกัน แต่สะกดผิด', h: 'พลอยถามว่าเสียใจไหม นัทบอกว่า “ไม่เป็นไร” พลอยเลยแอบเสียใจแทน นัทเห็นเลยเสียใจตาม ทั้งวันไม่มีใครรู้ว่าเสียใจเรื่องอะไร' },
+    fake: { n: 'มัดจำวันสุดท้าย', d: '“โอนก่อนวันอาทิตย์นะครับ คุณเจ้าสาวคนสวย”', p: 'ก่อนโอน ทั้งคู่ขอดูสัญญา ขอไปหน้าร้าน และขอโทรคุย ธันตอบว่า “สัญญาณไม่ดีครับ” แล้วหายไป พร้อมสัญญาณ', h: 'โอนมัดจำไปแล้ว ธันส่งสติกเกอร์ชนแก้วมาหนึ่งอัน และนั่นคือสิ่งเดียวที่ได้จากเงินก้อนนั้น' },
+    guest: { n: 'แขกงอก', d: 'เชิญหนึ่งคน งอกมาอีกเจ็ด', p: 'กฎง่ายๆ “ชวนเฉพาะคนที่เคยกินข้าวด้วยกัน” รายชื่อเหลือสามสิบเอ็ดคน พี่ชุดม่วงส่งพวงมาลัยมาแสดงความยินดี ยังไม่มีใครรู้ว่าใคร', h: 'แขกงอกจนเก้าอี้ไม่พอ วงแอโรบิกมากันครบวง พี่ชุดม่วงพาเพื่อนมาอีกสาม ทุกคนใส่ชุดม่วง' },
+    empty: { n: 'เช้าวันหลังแต่ง', d: 'ท่อน้ำแตก แมวป่วย และในบัญชีเหลือเลขน่ารักๆ', p: 'เช้าวันที่สองหลังแต่ง มัดจำกลืนริบบิ้นช่อดอกไม้ ค่าหมอแมวแพงกว่าเค้ก แต่เงินก้อนหลังวันแต่งรอรับอยู่แล้ว แมวปลอดภัยและไม่สำนึก', h: 'เช้าวันที่สองหลังแต่ง มัดจำกลืนริบบิ้นช่อดอกไม้ ต้องเปิดซองแขกมาจ่ายค่าหมอแมวทีละซอง' },
+    debt: { n: 'หนี้ของวันเดียว', d: 'งานจบในสี่ชั่วโมง ส่วนงวดผ่อนอยู่ยาวกว่านั้น', p: '', h: 'เงินกู้เข้าแล้ว งานจะสมบูรณ์แบบแน่นอน ใบแจ้งหนี้ใบแรกมาถึงก่อนรูปแต่งงานเสียอีก' } },
+  nodes: {
+    a1: { ic: 'coin', n: 'เปิดกระเป๋าเงินให้กันดู', d: 'มีเท่าไร ติดใครอยู่ ซ่อนอะไรไว้ เล่าให้หมดในคืนเดียว', st: 2, hz: ['secret'], say: 'พลอย: หมดเลยเหรอคะ… นัท: หมดเลยเหรอครับ…' },
+    b1: { ic: 'stop', n: 'ยกเลิกโรงแรมวันนี้', d: 'หยุดก่อนที่จะจ่ายไปมากกว่านี้', st: 3, hz: ['guess'], say: 'พลอย: ได้ค่ะ ถ้านัทโอเค นัท: ได้ครับ ถ้าพลอยโอเค (ไม่มีใครดูโอเค)' },
+    c1: { ic: 'phone', n: 'รีบจ่ายมัดจำให้จบ', d: 'ราคาพิเศษถึงวันอาทิตย์ จ่ายแล้วจะได้เลิกกังวล', st: 0, hz: ['fake'], say: 'พลอย: ดีค่ะ จะได้จบๆ! นัท: เขาส่งสติกเกอร์หัวใจมาด้วย น่ารักดี' },
+    a2: { ic: 'pen', n: 'เขียนฝันคนละใบ', d: 'ต่างคนต่างเขียน ห้ามแอบดู แล้วค่อยเปิดพร้อมกัน', st: 1, hz: ['guess'], say: 'พลอย: เหมือนสอบเลย! นัท: ลอกกันได้ไหมครับ' },
+    b2: { ic: 'cup', n: 'ไปปรึกษาครูอ้อย', d: 'ลานหน้าบ้านครู คนทั้งซอยช่วยกันได้ และทุกคนรู้จักธันแล้ว', st: 1, hz: ['guest'], secret: 1, say: 'พลอย: ครูต้องร้องไห้แน่ๆ เลย! นัท: ผมร้องก่อนครูอีกครับ' },
+    c2: { ic: 'bill', n: 'กู้มาเติมให้งานสมบูรณ์', d: 'ครั้งเดียวในชีวิต เอาให้สุด แล้วค่อยว่ากัน', st: 0, hz: ['debt'], say: 'พลอย: ถ้านัทมีความสุข… นัท: ถ้าพลอยมีความสุข… (ทั้งคู่ไม่ดูมีความสุข)' },
+    a3: { ic: 'house', n: 'บ้านหลังเล็กของสองคน', d: 'แต่งเรียบๆ แล้วเอาเงินไปวางดาวน์บ้านที่วงไว้สองสี', st: 1, hz: ['empty'], say: 'พลอย: หลังที่มีต้นไม้! นัท: หลังที่มีต้นไม้! แมว: (หลับ)' },
+    b3: { ic: 'tower', n: 'งานใหญ่สี่ร้อยที่', d: 'แสงสีเสียงครบ ซุ้มดอกไม้สูงสามเมตร', st: 1, hz: ['guest'], say: 'นัท: ต้องขึ้นลิฟต์ไหมครับ… พลอย: ชั้นยี่สิบสอง นัท: …ครับ' },
+    c3: { ic: 'ring', n: 'จดทะเบียน แล้วไปเที่ยว', d: 'เช้าที่ว่าการเขต บ่ายขึ้นรถไฟไปทะเล มีกันแค่สองคน', st: 0, hz: ['empty'], say: 'พลอย: ชุดเจ้าสาวกับรองเท้าแตะ! นัท: เราฝันแบบนี้เลย แต่ไม่กล้าบอก' } },
+  edges: { s: ['a1', 'b1', 'c1'], a1: ['a2', 'b2'], b1: ['a2', 'b2'], c1: ['a2', 'c2'], a2: ['a3', 'b3', 'c3'], b2: ['a3', 'c3'], c2: ['b3', 'c3'] },
+  items: {
+    thu: { ic: 'cal', n: 'คืนวันพฤหัสคุยเรื่องเงิน', d: 'สัปดาห์ละครั้ง มีบะหมี่ มีสมุด ห้ามโกรธก่อนฟังจบ', c: ['secret'] },
+    deck: { ic: 'layers', n: 'ไพ่ “จริงๆ แล้ว…”', d: 'หยิบได้คนละใบ ต้องพูดต่อให้จบประโยค ห้ามตอบว่าแล้วแต่', c: ['guess'] },
+    rule: { ic: 'people', n: 'กฎรายชื่อแขก', d: 'ชวนเฉพาะคนที่เคยกินข้าวด้วยกันจริงๆ', c: ['guest'] },
+    save: { ic: 'shield', n: 'เงินก้อนหลังวันแต่ง', d: 'แยกไว้ตั้งแต่ก่อนแต่ง ให้เช้าวันรุ่งขึ้นเริ่มแบบไม่ติดลบ', c: ['empty'], safe: 1 },
+    chk: { ic: 'eye', n: 'สามข้อก่อนโอน', d: 'ขอดูสัญญา ขอไปหน้าร้าน ขอโทรคุย ถ้าขาดข้อไหน ยังไม่โอน', c: ['fake'], safe: 1 },
+    fun: { ic: 'star', n: 'แมวชื่อมัดจำ', d: 'ไม่ช่วยอะไรเลยนอกจากกรน แต่อุ้มแล้วทั้งคู่ใจเย็นลงทันที', c: [], st: -1 } },
+  slip: 'ทั้งคู่บอกคุณว่า “โอเคค่ะ โอเคครับ” แล้วคืนนั้นต่างคนต่างส่งข้อความมาหาคุณ “หนูทำเพื่อนัทได้ค่ะ” “ผมทำเพื่อพลอยได้ครับ” ไม่มีใครทำตามแผนเลย แผนฝืนเขามากไป',
+  ends: [
+    { t: 'บ้านที่วงไว้สองสี', s: 'งานแต่งเล็กมากจนเค้กเป็นคัปเค้ก เงินที่เหลือไปวางดาวน์บ้านหลังเล็ก วันย้ายเข้า นัทเจอโบรชัวร์แผ่นเดิม พลอยเอาไปใส่กรอบแล้วเขียนใต้รูปว่า “ใครวงก่อน” ทั้งคู่ยังเถียงกันอยู่ แมวเลือกห้องนอนใหญ่ไปแล้ว', l: 'พอกล้าพูดความฝันออกมา ก็เจอว่าฝันเดียวกัน' },
+    { t: 'ทั้งซอยเป็นเจ้าภาพ', s: 'โต๊ะยืมจากอู่โกเมธ ขนมชั้นเก้าชั้นแทนเค้ก กาแฟไม่อั้นจากครูอ้อย บีมเป็นพิธีกรที่พูดเรื่องตัวเองเยอะไปนิด ครูอ้อยร้องไห้ตั้งแต่ตั้งเก้าอี้ ตอนส่งตัว โกเมธเข็นมอเตอร์ไซค์คันเดิมออกมา “ยังไม่ได้ขายต่อให้ใครหรอก ป้ายนั่นแขวนไว้กันคนมาซื้อ”', l: 'งานที่จำไปทั้งชีวิต ไม่ได้วัดกันที่จำนวนโต๊ะ' },
+    { t: 'คนที่ไม่รู้จักสี่ร้อยคน', s: 'งานสวยมาก ซุ้มดอกไม้สูงมาก พลอยยิ้มจนแก้มค้าง นัทเดินขึ้นบันไดยี่สิบสองชั้น ทั้งคู่ถ่ายรูปกับพี่ชุดม่วงสิบเอ็ดรูป แต่ไม่มีรูปคู่กันสองคนเลย เที่ยงคืนพวกเขานั่งกินมาม่าในชุดแต่งงาน แล้วพูดพร้อมกันว่า “อันนี้อร่อยสุดของวันนี้”', l: 'งานเพื่อทุกคน ระวังลืมคนสองคน' },
+    { t: 'รองเท้าแตะกับทะเบียนสมรส', s: 'เจ้าหน้าที่ถามว่ามีพยานไหม พลอยอุ้มแมวขึ้นมา ลุงคิวถัดไปเลยเซ็นให้แทน บ่ายวันนั้นพวกเขานั่งรถไฟไปทะเล ถ่ายรูปแต่งงานด้วยไม้เซลฟี่ แม่พลอยเห็นรูปแล้วตอบมาคำเดียวว่า “ยิ้มแล้ว”', l: 'แบบที่ใช่ของเรา อาจไม่เหมือนแบบที่คนอื่นคิดไว้' },
+    { t: 'แล้วแต่เธอเลย', s: '“แล้วแต่เธอเลย” “ไม่ แล้วแต่เธอเลย” เงินหมดไปกับเรื่องที่ไม่มีใครอยากได้ ทั้งคู่นั่งหันหลังชนกัน แต่ยังจับมือกันอยู่ แมวเดินมานั่งตรงกลาง แล้วสองคนก็หันมาหาคุณพร้อมกัน “ขอเริ่มใหม่ได้ไหม” พร้อมกันเป๊ะ เป็นครั้งแรก', l: '' }]
+});
+Object.assign(FINAL, { t: 'เก้าอี้ตัวที่เจ็ด', s: 'เย็นวันเสาร์หน้าบ้านครูอ้อย บีมทอดไข่ ยายแจ่มแจกขนมชั้น โกเมธคุมเตาโดยนั่งเก้าอี้ (ยอมนั่งแล้ว) พลอยกับนัทพูดพร้อมกันได้ครบทั้งประโยค ทุกคนเพิ่งรู้ว่ามีนักวางแผนคนเดียวกัน แล้วหันมาหาคุณ “มานั่งด้วยกันสิ”', s2: 'แล้วมือถือทุกเครื่องก็ดังพร้อมกัน “ทานข้าวหรือยังครับ” ทั้งวงหัวเราะลั่น แต่คราวนี้ คนส่งยืนอยู่ตรงรั้ว เด็กหนุ่มผอมๆ ก้มหน้า “ผม… เคยชื่อธันครับ ผมอยากไปมอบตัว แต่ไม่รู้จะเริ่มยังไง” ยายแจ่มมองอยู่นาน แล้วเลื่อนเก้าอี้ออกมา “กินข้าวหรือยังล่ะลูก”', l: 'ทุกคนมีเรื่องที่ยังไม่ได้เล่า และเริ่มวางแผนใหม่ได้เสมอ' });
+
+/* ---------- ไอคอนเส้น 24x24 ---------- */
+const IC = {
+  gift: 'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-5-7-4-5-1 1 1 5 1 5 1s4 0 5-1c2-3-3-4-5 1', photo: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M16 9h.01', fridge: 'M6 2h12v19H6zM6 10h12M9 5v2M9 13v4', bill: 'M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2zM9 7h6M9 11h6M9 15h3', mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  horn: 'M3 10v4h4l9 5V5l-9 5zM19 9c1 2 1 4 0 6M7 14l1 6h3l-1-5', chat: 'M4 4h16v12h-9l-5 4v-4H4zM8 9h8M8 12h5', sun: 'M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2', tower: 'M7 22V5l5-3 5 3v17zM10 8h4M10 12h4M10 16h4M3 22h18', user: 'M12 3a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 4-7 8-7s8 2 8 7',
+  cup: 'M4 8h13v7a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h2a2 2 0 010 5h-2M8 2c-1 2 1 2 0 4M12 2c-1 2 1 2 0 4', book: 'M4 4h7v16H4zM11 4h9v16h-9M14 8h3M14 12h3', pen: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4', heart: 'M12 20C2 13 3 5 8 5c3 0 4 3 4 3s1-3 4-3c5 0 6 8-4 15z', doc: 'M5 2h10l4 4v16H5zM15 2v4h4M8 18c2-4 3 0 4-2s2 2 4 0M8 11h8', rain: 'M6 13a4 4 0 010-8 6 6 0 0111 1 4 4 0 011 7zM8 16l-1 4M13 16l-1 4M18 16l-1 4', tag: 'M3 3h9l9 9-9 9-9-9zM8 8h.01', phone: 'M7 2h10v20H7zM11 19h2',
+  cal: 'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5M9 14l6 4M15 14l-6 4', plate: 'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8a4 4 0 100 8 4 4 0 000-8M2 4v16M22 4v16', coin: 'M12 3a9 9 0 100 18 9 9 0 000-18zM15 9c-1-2-6-2-6 0 0 3 6 2 6 5 0 2-5 2-6 0M12 6v12', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4M12 15v2', moon: 'M19 15A8 8 0 119 4a7 7 0 0010 11zM17 4v3M20 7h-3', ask: 'M8 9c0-5 8-5 8 0 0 3-4 3-4 6M12 19h.01', layers: 'M3 6h18v4H3zM3 10h18v4H3zM3 14h18v4H3z', clock: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l4 2',
+  split: 'M12 21v-7M12 14c0-4-7-3-7-9M12 14c0-4 7-3 7-9M2 8l3-4 3 4M16 8l3-4 3 4', stop: 'M8 3h8l5 5v8l-5 5H8l-5-5V8zM8 12h8', bag: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', pot: 'M4 10h16v7a3 3 0 01-3 3H7a3 3 0 01-3-3zM2 11h2M20 11h2M7 10c0-4 10-4 10 0M12 5V4', key: 'M8 11a4 4 0 100 8 4 4 0 000-8zM11 12l9-9M16 7l3 3M14 9l2 2', house: 'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6', door: 'M6 2h12v20H6zM15 12h.01M3 22h18', eye: 'M2 12c5-8 15-8 20 0-5 8-15 8-20 0zM12 9a3 3 0 100 6 3 3 0 000-6z', people: 'M8 5a3 3 0 100 6 3 3 0 000-6zM2 20c0-8 12-8 12 0M16 7a3 3 0 110 5M17 15c3 0 5 2 5 5',
+  shield: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM8 12l3 3 5-6', star: 'M12 2l3 7 7 .6-5.4 4.700L18 22l-6-4-6 4 1.4-7.700L2 9.6 9 9z', back: 'M15 4l-8 8 8 8', on: 'M4 9v6h4l5 4V5L8 9zM17 9c1 2 1 4 0 6M20 6c2 4 2 8 0 12', off: 'M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6', check: 'M4 12l6 6L20 6', album: 'M3 4h8v8H3zM13 4h8v8h-8zM3 14h8v7H3zM13 14h8v7h-8z', card: 'M5 2h14v20H5zM12 7a3 3 0 100 6 3 3 0 000-6zM8 17h8' };
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n] || IC.ask}"/></svg>`;
+
+/* ---------- ตัวละคร: กระดาษตัด ไม่มีเส้นขอบ แสงมาจากซ้ายบน ---------- */
+const E = (x, y, rx, ry, f, o = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}/>`, P = (d, f, o = '') => `<path d="${d}" fill="${f}" ${o}/>`, L = (d, c, w = 4, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`, R = (x, y, w, h, f, r = 0, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`, G = (x, y, s, c, o = '') => `<g transform="translate(${x} ${y}) scale(${s})" ${o}>${c}</g>`;
+const INK = '#2b1836';
+function face(m, o = {}) {
+  const y = o.y || 94, dx = 19, blush = o.blush || '#e8765f', brow = o.brow || INK, side = m === 'shy' ? 4 : 0, up = m === 'shy' ? -2 : 0; let s = '';
+  s += E(72, y + 17, 9, 6, blush, `opacity="${m === 'shy' ? .75 : .38}"`) + E(128, y + 17, 9, 6, blush, `opacity="${m === 'shy' ? .75 : .38}"`);
+  if (m === 'joy') s += L(`M${100 - dx - 8} ${y + 2}q8 -10 16 0M${100 + dx - 8} ${y + 2}q8 -10 16 0`, INK, 4.5);
+  else {
+    const r = m === 'shock' ? 10.5 : 8.5; s += '<g class="eyes">';
+    for (const x of [100 - dx, 100 + dx]) s += E(x, y, r, r + 1, '#fff') + E(x + side, y + up + (m === 'sad' ? 2 : 0), m === 'shock' ? 4 : 5.6, m === 'shock' ? 4 : 6, INK) + E(x + side - 1.8, y + up - 2, 1.7, 1.7, '#fff');
+    if (m === 'smug') s += P(`M70 ${y - 11}h60v9H70z`, o.skin);
+    s += '</g>';
+  }
+  const b = { ok: [0, 0], joy: [-3, 0], smug: [1, -7], shy: [-3, 4], sad: [0, 7], worry: [-3, 6], shock: [-8, 0] }[m] || [0, 0], by = y - 17 + b[0];
+  if (m === 'smug') s += L(`M71 ${by + 2}q9 -2 17 1M112 ${by - 6}q9 -5 17 1`, brow, 4.5); else s += L(`M71 ${by + b[1] / 1.5}q8 ${-4 + b[1] / 3} 17 ${-b[1]}M129 ${by + b[1] / 1.5}q-8 ${-4 + b[1] / 3} -17 ${-b[1]}`, brow, 4.5);
+  s += L(`M97 ${y + 13}q4 4 7 0`, o.nose || '#b5613f', 3.5);
+  const my = y + 25;
+  s += { ok: L(`M90 ${my}q10 8 20 0`, INK, 4), joy: P(`M84 ${my - 3}h32q-2 19 -16 19t-16 -19z`, '#7d1f35') + P(`M87 ${my - 3}h26v5q-13 3 -26 0z`, '#fff') + E(100, my + 12, 8, 4, '#ff7b7b'), smug: L(`M88 ${my}q13 8 24 -5`, INK, 4), shy: L(`M92 ${my + 1}q4 -4 8 0t8 0`, INK, 4), sad: L(`M90 ${my + 4}q10 -9 20 0`, INK, 4), worry: L(`M89 ${my + 2}q5 -5 10 0t11 -1`, INK, 4), shock: E(100, my + 4, 7, 9, '#7d1f35') }[m] || '';
+  return s;
+}
+const who = {
+  beam: m => {
+    const sk = '#f4bd8f', sh = '#dd9668', h = '#33203f';
+    return P('M18 240q0 -66 52 -76h60q52 10 52 76z', '#2447d6') + P('M130 164q52 10 52 76h-34q4 -48 -18 -76z', '#1a35a8') + P('M78 160l22 34 22 -34z', '#fff') + P('M76 156l24 36 -18 18 -22 -48zM124 156l-24 36 18 18 22 -48z', '#3f63f2') + P('M84 130h32v26q-16 18 -32 0z', sh) +
+      E(52, 98, 9, 12, sh) + E(148, 98, 9, 12, sk) + P('M54 82q0 -42 46 -42t46 42q2 60 -46 62t-46 -62z', sk) + P('M128 52q18 12 18 34 2 56 -44 58 30 -12 30 -54 0 -26 -4 -38z', sh, 'opacity=".45"') +
+      P('M48 86q-8 -44 22 -58 10 -22 44 -18 40 2 40 40 2 20 -6 36 -2 -22 -14 -30 -28 6 -48 -8 -20 8 -28 12 -8 8 -10 26z', h) + P('M72 32q14 -16 40 -14 22 2 30 18 -22 -12 -40 -8 -16 6 -30 4z', '#5c3d6e') + face(m, { skin: sk }) +
+      `<g>${P('M56 44h38v10q-4 12 -18 12t-20 -12zM104 44h38v10q-6 12 -20 12t-18 -12z', '#ff4f7b')}${P('M62 47l12 0 -8 14q-5 -4 -4 -14zM110 47l12 0 -8 14q-5 -4 -4 -14z', '#ff9db5')}${L('M94 47h10', '#ff4f7b', 5)}</g>`;
+  },
+  oi: m => {
+    const sk = '#f7c9a4', sh = '#e09f7c', h = '#4a2a35';
+    return E(100, 26, 27, 23, h) + E(92, 19, 13, 7, '#75495a') + L('M66 14l70 22', '#ffc928', 6) + P('M136 33l12 7 -13 1z', '#f4bd8f') + E(100, 84, 54, 52, h) + P('M20 240q2 -66 50 -76h60q48 10 50 76z', '#12694c') + P('M130 164q48 10 50 76h-32q4 -50 -18 -76z', '#0c4f39') + P('M74 160h52l-10 80h-32z', '#fff6ea') + L('M84 170q16 14 32 0', '#f58fa9', 4) + E(100, 184, 5, 5, '#f58fa9') + E(100, 204, 3.5, 3.5, '#f58fa9') + E(100, 222, 3.5, 3.5, '#f58fa9') +
+      P('M84 128h32v26q-16 18 -32 0z', sh) + E(52, 100, 7, 10, sh) + E(148, 100, 7, 10, sk) + E(52, 113, 3.5, 3.5, '#ffc928') + E(148, 113, 3.5, 3.5, '#ffc928') + P('M55 86q0 -42 45 -42t45 42q0 58 -45 58t-45 -58z', sk) + P('M130 56q15 12 15 30 0 56 -43 58 28 -12 28 -52z', sh, 'opacity=".4"') +
+      P('M48 96q-6 -58 52 -60 58 2 52 60 -8 -30 -40 -40 -40 8 -52 14 -8 6 -12 26z', h) + P('M62 56q14 -14 36 -15 -16 6 -36 15z', '#75495a') + face(m, { skin: sk, brow: h }) + `<g fill="none" stroke="#c8323f" stroke-width="4"><circle cx="81" cy="95" r="15.5"/><circle cx="119" cy="95" r="15.5"/><path d="M96.5 93q3.5 -3 7 0M65.5 93l-10 -3M134.5 93l10 -3"/></g>`;
+  },
+  jam: m => {
+    const sk = '#eab38a', sh = '#cf8b64', h = '#f3e9f7', hs = '#cdb9d8'; let c = '';
+    for (const [x, y, r] of [[56, 100, 19], [144, 100, 19], [48, 76, 20], [152, 76, 20], [58, 50, 22], [142, 50, 22], [80, 34, 22], [120, 34, 22], [100, 30, 22]]) c += E(x, y, r, r, x > 110 ? hs : h);
+    let f = ''; for (const [x, y] of [[48, 206], [76, 226], [130, 224], [156, 204], [58, 182], [144, 184]]) { for (let a = 0; a < 5; a++) f += E(+(x + 5.5 * Math.cos(a * 1.257)).toFixed(1), +(y + 5.5 * Math.sin(a * 1.257)).toFixed(1), 4, 4, '#ff9db5'); f += E(x, y, 3, 3, '#ffc928'); }
+    return c + P('M16 240q0 -64 54 -76h60q54 12 54 76z', '#6d2b8f') + P('M130 164q54 12 54 76h-34q2 -50 -20 -76z', '#521d6e') + f + P('M78 160q22 26 44 0l4 8q-26 30 -52 0z', '#fff') + P('M86 130h28v24q-14 16 -28 0z', sh) + P('M56 88q0 -40 44 -40t44 40q4 58 -44 58t-44 -58z', sk) + P('M130 58q14 12 14 30 4 56 -42 58 28 -12 28 -52z', sh, 'opacity=".4"') +
+      E(70, 58, 15, 13, h) + E(92, 51, 16, 13, h) + E(114, 51, 15, 12, h) + E(132, 60, 13, 12, hs) + L('M60 88l-7 -3M60 95l-7 2M140 88l7 -3M140 95l7 2', sh, 2.5) + face(m, { skin: sk, brow: '#b79fc4', y: 96, nose: '#a35a3a' }) + (() => { let q = ''; for (let a = 0; a < 7; a++) q += E(+(142 + 9 * Math.cos(a * .9)).toFixed(1), +(44 + 9 * Math.sin(a * .9)).toFixed(1), 7, 7, '#ff8b1f'); return q + E(142, 44, 6, 6, '#ffb84a'); })();
+  },
+  kwan: m => {
+    const sk = '#f4c39c', h = '#2f2230';
+    return P('M136 60q44 10 30 78 -18 -10 -26 -40z', h) + P('M20 240q2 -66 50 -76h60q48 10 50 76z', '#fff') + P('M130 164q48 10 50 76h-32q4 -50 -18 -76z', '#dfe6f5') + P('M76 160l24 30 24 -30z', '#7fd0e8') + R(124, 196, 24, 14, '#e0457b', 3) + P('M84 128h32v26q-16 18 -32 0z', '#dd9c74') + P('M55 86q0 -42 45 -42t45 42q0 58 -45 58t-45 -58z', sk) + P('M50 92q-6 -56 50 -58 56 2 50 58 -6 -26 -34 -36 -22 14 -54 16 -8 6 -12 20z', h) + R(136, 54, 14, 10, '#ff8b1f', 4) + face(m, { skin: sk, brow: h });
+  } };
+const person = (id, m = 'ok') => who[id](m);
+const head = (id, m = 'ok') => `<svg viewBox="28 0 144 152" aria-hidden="true">${person(id, m)}</svg>`;
+
+/* ---------- ของในฉาก ---------- */
+const steam = (x, y) => `<g class="steam">${L(`M${x} ${y}q-5 -7 0 -13t0 -13M${x + 10} ${y}q-5 -7 0 -13t0 -13`, '#fff', 3, 'opacity=".75"')}</g>`;
+const cup = (x, y, c = '#fff', s = 1, st = 1) => G(x, y, s, P('M0 0h30l-3 20q-1 6 -12 6t-12 -6z', c) + P('M20 0h10l-3 20q-1 6 -9 6 4 -8 2 -26z', '#000', 'opacity=".12"') + L('M30 5q11 0 9 7t-12 6', c, 4)) + (st ? steam(x + 9 * s, y - 5) : '');
+const plant = (x, y, s = 1, pot = '#c8323f') => G(x, y, s, L('M20 40V6M20 30q-14 -4 -18 -20M20 26q12 -4 18 -20', '#12694c', 5) + E(20, 4, 8, 13, '#2f9e6b') + E(4, 10, 7, 13, '#1f8558', 'transform="rotate(-30 4 10)"') + E(36, 8, 7, 13, '#3fb37e', 'transform="rotate(30 36 8)"') + P('M4 38h32l-5 28H9z', pot) + P('M24 38h12l-5 28h-9z', '#000', 'opacity=".15"'));
+const carPic = (x, y, s, bm = 1) => G(x, y, s, R(0, 0, 76, 56, '#fff', 3) + R(5, 5, 66, 46, '#8fd6f0') + P('M5 40h66v11H5z', '#7a7488') + P('M24 42q0 -9 12 -10l7 -9h14l9 10q5 1 5 9z', '#e02645') + P('M40 31l5 -6h10l5 6z', '#c9f2ff') + E(36, 43, 5, 5, INK) + E(61, 43, 5, 5, INK) + (bm ? G(4, 12, .19, person('beam', 'smug')) : ''));
+const khanom = (x, y, s = 1) => G(x, y, s, E(35, 32, 42, 9, '#fff') + E(35, 34, 36, 6, '#e8dff0') + ['#3aa66a', '#eafbe6', '#3aa66a', '#eafbe6', '#3aa66a'].map((c, i) => P(`M12 ${24 - i * 5}h34l10 -4v5l-10 4H12z`, c)).join('') + P('M12 4l10 -4h34l-10 4z', '#6fd097'));
+const windowS = (x, y, w, h, sky, fr = '#fff', ex = '') => R(x, y, w, h, fr, 4) + `<svg x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" viewBox="0 0 ${w - 12} ${h - 12}">${R(0, 0, w, h, sky)}${ex}</svg>` + R(x + w / 2 - 2, y + 4, 4, h - 8, fr) + R(x - 4, y + h - 3, w + 8, 7, fr, 3);
+
+/* ห้องของแต่ละคน กรอบ 360x420 ส่วนที่เห็นเสมอคือ y 130 ลงไป */
+const ROOM = {
+  beam: { back: () => R(0, 0, 360, 420, '#ff8b45') + P('M0 0h360v330H0z', '#ff9d5e') + P('M232 0h128v330h-60z', '#ffae78', 'opacity=".7"') + windowS(136, 60, 88, 90, '#b9643a', '#ffd9bd', Array.from({ length: 5 }, (_, i) => R((i % 2) * 20 - 20, i * 17, 90, 14, '#a5552f')).join('')) + R(0, 326, 360, 94, '#c8532a') + R(0, 326, 360, 7, '#e87443'),
+    o: {
+      photo: [20, 178, 84, 64, () => R(20, 178, 84, 64, '#2447d6', 3) + carPic(24, 182, 1)],
+      shoes: [6, 262, 92, 82, () => [['#fff', '#e02645', 262], ['#2447d6', '#fff', 288], ['#ffc928', INK, 314]].map(([a, b, y], i) => R(10 + i * 5, y, 74, 26, a, 2) + R(7 + i * 5, y, 80, 8, b, 2) + R(16 + i * 5, y + 12, 18, 9, b, 1, 'opacity=".8"')).join('') + P('M22 258q4 -14 14 -12 6 10 22 10 8 2 8 6H22z', '#e02645') + R(20, 259, 48, 5, '#fff', 2)],
+      fridge: [272, 176, 80, 156, () => R(276, 176, 72, 154, '#d9f0ea', 8) + P('M326 176h14q8 0 8 8v138q0 8 -8 8h-14z', '#a9d3c9') + R(276, 226, 72, 4, '#8bbdb1') + R(284, 192, 5, 24, '#5b8c81', 2) + R(284, 240, 5, 34, '#5b8c81', 2) + R(302, 190, 18, 18, '#ffc928', 1) + R(300, 246, 16, 20, '#ff4f7b', 1) + L('M272 186l-7 -4M272 196h-8M272 206l-7 4', '#fff', 3, 'class="buzz"')],
+      bill: [24, 362, 88, 54, () => P('M34 366l64 -8 8 46 -64 8z', '#fff') + L('M44 374l40 -5M46 383l44 -6M47 391l28 -4', '#b8aebf', 3) + P('M82 390q-6 -8 -1 -9 3 0 3 3 1 -4 4 -4 5 1 -6 10z', '#e02645')],
+      env: [262, 352, 86, 62, () => R(264, 356, 84, 60, '#8f3a1d', 4) + R(270, 362, 72, 40, '#b04c28', 3) + R(296, 376, 20, 7, '#ffc928', 3) + P('M282 362l3 -9h38l3 9z', '#fff')] } },
+  oi: { back: () => R(0, 0, 360, 420, '#f58fa9') + R(0, 0, 360, 330, '#ffa9bd') + windowS(128, 40, 104, 118, '#b7ecdf', '#fff', E(20, 100, 44, 40, '#2f9e6b') + E(70, 108, 40, 34, '#12694c') + E(76, 22, 12, 12, '#fff')) + P('M120 34h28q-2 70 -24 122h-4zM240 34h-28q2 70 24 122h4z', '#fff', 'opacity=".75"') + R(0, 326, 360, 94, '#b8425f') + R(0, 326, 360, 7, '#dd6883'),
+    o: {
+      cups: [10, 176, 104, 74, () => R(12, 206, 100, 7, '#8a2c46', 2) + R(12, 244, 100, 7, '#8a2c46', 2) + [['#fff', 18, 186], ['#ffc928', 48, 186], ['#7fd0e8', 78, 186], ['#12694c', 18, 224], ['#fff', 78, 224]].map(([c, x, y]) => cup(x, y, c, .76, 0)).join('') + R(47, 216, 22, 28, '#c8323f', 3) + R(44, 212, 28, 6, INK, 2) + P('M58 224l-9 -5v10zM58 224l9 -5v10z', '#fff')],
+      jar: [262, 184, 88, 60, () => R(262, 236, 90, 7, '#8a2c46', 2) + R(272, 190, 18, 46, '#12694c', 2) + R(291, 184, 15, 52, '#ffc928', 2) + P('M310 236l10 -48 17 4 -10 44z', '#2447d6') + R(276, 198, 10, 5, '#fff') + R(294, 194, 9, 5, '#fff')],
+      draft: [272, 268, 70, 76, () => R(264, 334, 90, 8, '#8a2c46', 3) + G(288, 268, 1, R(0, 0, 38, 66, INK, 6) + R(4, 6, 30, 52, '#fff', 2) + R(8, 12, 18, 9, '#e6dce9', 3) + R(12, 26, 18, 12, '#8fe0b9', 3) + L('M15 32h3M20 32h3M25 32h1', INK, 3))],
+      book: [12, 270, 82, 74, () => R(6, 336, 94, 8, '#8a2c46', 3) + G(20, 280, 1, R(4, 4, 58, 52, '#8a2c46', 3) + R(0, 0, 58, 52, '#fff', 3) + R(0, 0, 10, 52, '#c8323f', 3) + [[26, 16], [44, 22], [28, 36], [46, 40]].map(([x, y]) => [0, 1, 2, 3, 4].map(a => E(+(x + 5 * Math.cos(a * 1.257)).toFixed(1), +(y + 5 * Math.sin(a * 1.257)).toFixed(1), 3.6, 3.6, '#f58fa9')).join('') + E(x, y, 2.6, 2.6, '#ffc928')).join(''))],
+      guar: [246, 360, 100, 54, () => P('M250 376l44 -8 44 8v34l-44 -8 -44 8z', '#2f9e6b') + P('M254 372l40 -7v34l-40 7zM334 372l-40 -7v34l40 7z', '#fff') + P('M296 356l24 6 -2 26 -23 -4z', '#ffe27a') + E(312, 374, 4, 4, '#c8323f') + L('M262 380l24 -4M262 388l24 -4', '#cbbfd0', 2.5)] } },
+  jam: { back: () => R(0, 0, 360, 420, '#ffc928') + Array.from({ length: 9 }, (_, i) => R(i * 42, 0, 40, 330, i % 2 ? '#ffd44f' : '#ffce3a')).join('') + windowS(132, 44, 96, 108, '#ffeeb0', '#8d4a1c', E(48, 84, 30, 30, '#ff8b1f') + R(0, 78, 100, 30, '#6fbf73')) + R(0, 326, 360, 94, '#a8501d') + R(0, 326, 360, 7, '#c96a2c') + [0, 1, 2].map(i => L(`M${i * 130 - 20} 420l60 -90`, '#8d4116', 2)).join(''),
+    o: {
+      prof: [14, 176, 92, 72, () => R(14, 176, 92, 70, '#6d2b8f', 4) + R(18, 180, 84, 62, '#ffe27a', 2) + carPic(22, 183, 1)],
+      cal: [270, 176, 74, 82, () => R(272, 178, 72, 78, '#fff', 3) + R(272, 178, 72, 18, '#e02645', 3) + L('M290 174v8M326 174v8', INK, 4) + [0, 1, 2, 3, 4].map(i => `<circle cx="${286 + (i % 3) * 22}" cy="${213 + (i / 3 | 0) * 24}" r="8" fill="none" stroke="#6d2b8f" stroke-width="2.5"/>` + L(`M${280 + (i % 3) * 22} ${219 + (i / 3 | 0) * 24}l12 -12`, '#e02645', 3)).join('')],
+      morn: [286, 276, 60, 66, () => R(276, 336, 76, 8, '#8d4116', 3) + R(296, 270, 38, 66, INK, 6) + R(300, 276, 30, 52, '#c6f5d8', 2) + E(315, 292, 9, 9, '#ff8b1f') + R(302, 306, 22, 7, '#fff', 3) + R(302, 316, 18, 7, '#fff', 3) + P('M334 268q-7 -9 -1 -10 4 0 4 4 1 -5 5 -5 6 2 -8 11z', '#e02645')],
+      pass: [8, 276, 88, 66, () => E(50, 334, 46, 12, '#6d2b8f') + P('M10 330q-4 -26 40 -26t40 26q-40 12 -80 0z', '#fff') + P('M60 305q32 4 30 25 -14 6 -32 6 10 -14 2 -31z', '#e3d5ea') + P('M24 306q2 -20 24 -22 22 2 24 20 -24 8 -48 2z', '#e0457b') + L('M34 290q14 8 28 -1', '#ffc928', 4) + P('M52 284l14 -10 12 16 -10 8z', '#2447d6')],
+      plate: [230, 362, 122, 54, () => E(262, 392, 32, 12, '#fff') + E(262, 390, 21, 7, '#dfeef7') + E(262, 386, 17, 7, '#fff') + E(322, 392, 30, 12, '#fff') + E(322, 390, 20, 7, '#dfeef7') + E(322, 386, 16, 7, '#fff') + R(283, 366, 20, 14, '#8fd6f0', 2) + E(289, 373, 3, 3, '#e02645') + E(297, 373, 3, 3, '#e02645')] } } };
+const front = { beam: '', oi: '', jam: '' };
+function roomSVG(c, m, hot) {
+  const r = ROOM[c.id], tbl = { beam: '#e02f5c', oi: '#fff0e2', jam: '#d96c1e', met: '#c98e50', duo: '#fff0e2' }[c.id], low = Object.entries(r.o), top = low.filter(([, v]) => v[1] < 345), bot = low.filter(([, v]) => v[1] >= 345);
+  const g = ([id, v]) => `<g ${hot ? `class="hot" data-o="${id}" role="button" tabindex="0" aria-label="ดู${c.obj.find(o => o.id === id).t}"` : ''}><rect x="${v[0] - 6}" y="${v[1] - 6}" width="${v[2] + 12}" height="${v[3] + 12}" fill="transparent"/>${v[4]()}<g class="dot" transform="translate(${v[0] + v[2] - 4} ${v[1] + 2})"><circle r="9" fill="#fff"/><circle r="5" fill="${c.ac}"/></g></g>`;
+  return `<svg class="art" viewBox="0 0 360 420" preserveAspectRatio="xMidYMax slice">${r.back()}${top.map(g).join('')}<g id="act" transform="translate(74 158) scale(1.06)">${person(c.id, m)}</g>${R(-10, 374, 380, 50, tbl)}${R(-10, 374, 380, 6, '#fff', 0, 'opacity=".35"')}${c.id === 'jam' ? khanom(122, 372) : cup(163, 372, '#fff', 1.1)}${bot.map(g).join('')}</svg>`;
+}
+
+/* ภาพฉากจบ */
+const cloth = (x, y, w, c1, c2) => Array.from({ length: Math.round(w / 24) }, (_, i) => P(`M${x + i * 24} ${y}h24v20a12 12 0 01-24 0z`, i % 2 ? c1 : c2)).join('');
+const ppl = (x, y, s, id, m) => G(x, y, s, person(id, m));
+const sil = (x, y, s, c) => G(x, y, s, P('M18 240q0 -66 52 -76h60q52 10 52 76z', c) + E(100, 92, 46, 52, c) + L('M78 96q6 -8 12 0M110 96q6 -8 12 0M86 114q14 12 28 0', '#fff', 5));
+const rain = Array.from({ length: 26 }, (_, i) => `M${(i * 53) % 370} ${(i * 97) % 400}l-6 18`).join('');
+const flower = (x, y, s, c) => G(x, y, s, [0, 1, 2, 3, 4, 5].map(a => E(+(9 * Math.cos(a * 1.047)).toFixed(1), +(9 * Math.sin(a * 1.047)).toFixed(1), 7, 7, c)).join('') + E(0, 0, 6, 6, '#fff'));
+const SC = {
+  beam0: () => R(0, 0, 360, 420, '#ffb27a') + windowS(150, 120, 190, 170, '#7fd6f2', '#fff', E(120, 60, 34, 34, '#fff3b0') + R(0, 120, 60, 60, '#5b8def') + R(70, 96, 40, 90, '#3f6fd6') + R(120, 128, 60, 60, '#6d9cf5')) + P('M156 284L20 420h230l84 -136z', '#fff3b0', 'opacity=".6"') + ppl(20, 178, 1.05, 'beam', 'joy') + P('M-10 372q180 -22 380 0v60H-10z', '#2447d6') + P('M-10 372q180 -22 380 0v14q-180 -22 -380 0z', '#5a7bff') + plant(300, 300, 1.1),
+  beam1: () => R(0, 0, 360, 420, '#ffa9bd') + R(0, 330, 360, 90, '#b8425f') + G(134, 140, 1.1, R(0, 0, 80, 60, '#fff', 3) + R(5, 5, 70, 50, '#c6f5d8') + G(8, 6, .2, person('oi', 'joy')) + G(36, 6, .2, person('beam', 'joy'))) + ppl(-8, 178, .98, 'beam', 'shy') + ppl(166, 178, .98, 'oi', 'joy') + R(-10, 372, 380, 50, '#fff0e2') + G(150, 344, 1, R(0, 0, 64, 42, '#fff', 3, 'stroke="#e3cfd6" stroke-width="2"') + P('M0 2l32 24 32 -24', 'none', 'stroke="#e0457b" stroke-width="3"') + E(32, 26, 7, 7, '#e02645')),
+  beam2: () => R(0, 0, 360, 420, '#3b1a63') + windowS(210, 120, 130, 130, '#170d3d', '#6b3aa0', [10, 34, 60, 88].map((x, i) => R(x, 60 + i % 3 * 16, 18, 90, '#4527a0') + R(x + 5, 70 + i % 3 * 16, 4, 5, '#ffe27a')).join('')) + ppl(66, 172, 1, 'beam', 'worry') + P('M20 310h320q-4 90 -50 100H70q-46 -10 -50 -100z', '#fff') + P('M250 310h90q-4 90 -50 100h-60q30 -30 20 -100z', '#d9c8f0') + R(8, 300, 344, 16, '#fff', 8) + ['#ff4f7b', '#ff8b45', '#ffc928', '#3fb37e', '#4cc9f0', '#5a7bff', '#c56bff'].map((c, i) => E(56 + i * 41, 354, 11, 11, c, 'class="disco" style="animation-delay:' + i * .15 + 's"')).join(''),
+  beam3: () => R(0, 0, 360, 420, '#ffb27a') + windowS(116, 112, 128, 110, '#ff7d9b', '#fff', E(60, 70, 24, 24, '#ffe27a')) + sil(-24, 176, .8, '#12694c') + sil(232, 176, .8, '#6d2b8f') + sil(190, 206, .7, '#e0457b') + ppl(66, 186, 1, 'beam', 'joy') + R(-10, 370, 380, 60, '#2447d6') + G(110, 340, 1, E(66, 38, 70, 14, INK) + E(66, 34, 60, 11, '#4a3a55') + E(66, 32, 44, 9, '#ffc928') + E(82, 33, 14, 5, '#7a4a1c')) + steam(160, 340) + steam(196, 342),
+  beam4: () => R(0, 0, 360, 420, '#5c2438') + E(180, 150, 220, 110, '#8a3047') + [[-20, '#a84a5e'], [60, '#933c52'], [170, '#a84a5e'], [240, '#933c52']].map(([x, c]) => sil(x, 150, .7, c)).join('') + ppl(72, 176, 1.06, 'beam', 'sad') + R(-10, 372, 380, 50, '#e02f5c') + P('M130 300h64v110l-8 -5 -8 5 -8 -5 -8 5 -8 -5 -8 5 -8 -5 -8 5z', '#fff', 'transform="rotate(5 160 350)"') + L('M142 318h38M142 330h40M142 342h30M142 354h40M142 366h36M142 378h24', '#b8aebf', 3.5, 'transform="rotate(5 160 350)"'),
+  oi0: () => R(0, 0, 360, 420, '#9be3d0') + E(180, 90, 230, 90, '#2f9e6b') + E(70, 110, 110, 60, '#12694c') + [[60, 130], [130, 120], [250, 126], [310, 112]].map(([x, y]) => E(x, y, 9, 13, '#ffc928')).join('') + R(40, 196, 10, 190, '#8a2c46') + R(310, 196, 10, 190, '#8a2c46') + ppl(78, 190, .98, 'oi', 'joy') + cloth(24, 176, 312, '#fff', '#e0457b') + R(24, 168, 312, 12, '#8a2c46', 3) + R(20, 360, 320, 70, '#fff0e2') + R(20, 360, 320, 8, '#8a2c46') + cup(60, 334, '#fff') + cup(262, 334, '#ffc928') + G(150, 372, 1, R(0, 0, 60, 36, '#12694c', 4) + `<text x="30" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Mali,Loma">40.-</text>`),
+  oi1: () => R(0, 0, 360, 420, '#ffc0cd') + windowS(120, 96, 120, 90, '#b7ecdf', '#fff', E(30, 70, 40, 30, '#2f9e6b')) + ppl(-10, 172, 1, 'oi', 'joy') + ppl(166, 172, 1, 'beam', 'joy') + R(-10, 366, 380, 60, '#7fd0e8') + R(-10, 366, 380, 8, '#fff') + [[180, 366, 20], [204, 360, 16], [228, 368, 22], [256, 362, 15], [160, 372, 14], [280, 370, 17]].map(([x, y, r]) => E(x, y, r, r, '#fff', 'opacity=".9"') + E(x - r / 3, y - r / 3, r / 4, r / 4, '#c9f2ff')).join('') + cup(206, 330, '#ffc928', 1.1, 0),
+  oi2: () => R(0, 0, 360, 420, '#dfe6f5') + R(0, 120, 360, 70, '#8a2c46') + `<text x="180" y="166" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Chonburi,Loma">อ้อยหวาน สาขา 1</text>` + [-30, 30, 210, 262].map((x, i) => sil(x, 206, .62, ['#b9c4de', '#a5b2d2', '#b9c4de', '#a5b2d2'][i])).join('') + ppl(78, 186, .98, 'oi', 'worry') + R(-10, 366, 380, 60, '#fff') + R(-10, 366, 380, 8, '#e0457b') + [20, 62, 104, 226, 268, 310].map((x, i) => cup(x, 344 - i % 2 * 6, i % 2 ? '#ffc928' : '#c8323f', .9, 0)).join(''),
+  oi3: () => R(0, 0, 360, 420, '#ffa9bd') + R(40, 108, 280, 130, '#8a2c46', 4) + R(48, 116, 264, 114, '#12694c', 2) + L('M66 146q20 -10 40 0t40 0M66 168h60M66 188h80', '#fff', 4, 'opacity=".8"') + G(236, 134, 1.5, L('M0 0h30l-3 20q-1 6 -12 6t-12 -6zM30 5q11 0 9 7t-12 6', '#fff', 2.5)) + ppl(-4, 184, .96, 'oi', 'smug') + ppl(182, 200, .88, 'jam', 'joy') + R(-10, 370, 380, 60, '#fff0e2') + cup(250, 342, '#fff') + G(296, 330, 1, R(0, 0, 32, 44, '#fff', 3) + R(4, 14, 24, 16, '#3aa66a', 2)) + cup(60, 346, '#ffc928'),
+  oi4: () => R(0, 0, 360, 420, '#7a5b78') + L(rain, '#b7a3bd', 3) + ppl(76, 176, 1.04, 'oi', 'sad') + cloth(24, 150, 312, '#b9a7bd', '#9d6a80') + R(-10, 370, 380, 60, '#5a3f57') + [40, 84, 240, 284].map((x, i) => G(x, 350 - i % 2 * 5, 1, P('M0 0h30l-3 20q-1 6 -12 6t-12 -6z', '#fff', 'opacity=".85"') + E(15, 1, 15, 3, '#e3d5ea'))).join('') + cup(160, 344, '#fff', 1.2),
+  jam0: () => R(0, 0, 360, 420, '#ffb84a') + E(180, 210, 120, 120, '#ffe27a') + P('M0 250l60 -46 60 46v90H0zM240 250l60 -46 70 46v90H240z', '#c8532a') + R(24, 262, 30, 34, '#ffe27a') + R(290, 262, 30, 34, '#ffe27a') + ppl(-20, 206, .8, 'oi', 'joy') + ppl(222, 206, .8, 'beam', 'joy') + ppl(76, 184, 1, 'jam', 'joy') + R(-10, 366, 380, 60, '#8d4116') + khanom(60, 346) + khanom(224, 346) + E(178, 372, 40, 10, '#fff') + E(178, 366, 30, 10, '#f3e9f7'),
+  jam1: () => R(0, 0, 360, 420, '#ffd44f') + G(112, 122, .86, R(0, 0, 156, 100, INK, 10) + R(6, 6, 144, 88, '#fff', 5) + carPic(14, 18, 1.05) + L('M12 14l84 66M96 14l-84 66', '#e02645', 7) + L('M108 28h32M108 44h32M108 60h20', '#cbbfd0', 5)) + ppl(-26, 190, .86, 'oi', 'shock') + ppl(212, 190, .86, 'beam', 'shock') + ppl(82, 196, .96, 'jam', 'smug') + R(-10, 372, 380, 60, '#a8501d') + [30, 80, 236, 290].map((x, i) => P(`M${x} ${366 + i % 2 * 6}l40 -6 6 34 -40 6z`, '#fff') + L(`M${x + 8} ${374 + i % 2 * 6}l24 -4M${x + 9} ${383 + i % 2 * 6}l24 -4`, '#cbbfd0', 3)).join(''),
+  jam2: () => R(0, 0, 360, 420, '#ffe27a') + R(120, 90, 120, 260, '#8d4a1c', 4) + R(130, 100, 100, 250, '#9be3d0') + ppl(-10, 184, 1, 'jam', 'joy') + ppl(168, 178, 1, 'kwan', 'shock') + G(146, 116, 1, R(0, 0, 70, 38, '#fff', 8) + P('M20 36l-8 14 22 -14z', '#fff') + `<text x="35" y="28" text-anchor="middle" font-size="26" font-weight="700" fill="#e02645" font-family="Mali,Loma">!!!</text>`) + R(-10, 372, 380, 60, '#6d2b8f') + G(120, 348, 1, R(0, 6, 118, 30, '#3fb37e', 4) + R(-6, 0, 118, 30, '#6fd097', 4) + E(53, 15, 11, 11, '#eafbe6')),
+  jam3: () => R(0, 0, 360, 420, '#ffc928') + Array.from({ length: 10 }, (_, i) => P(`M70 ${300 - i * 19}h180l40 -14v19l-40 14H70z`, i === 9 ? '#ff9db5' : i % 2 ? '#eafbe6' : '#3aa66a')).join('') + P('M70 129l40 -14h180l-40 14z', '#ffc0cd') + ppl(-26, 196, .92, 'jam', 'joy') + ppl(202, 196, .92, 'kwan', 'joy') + R(-10, 370, 380, 60, '#6d2b8f') + G(130, 350, 1, R(4, 4, 96, 50, '#3d1454', 3) + R(0, 0, 96, 50, '#fff', 3) + R(46, 0, 4, 50, '#e3d5ea') + L('M10 14h28M10 24h28M10 34h18M58 14h28M58 24h20', '#b79fc4', 3) + E(78, 38, 9, 6, '#f3e9f7')),
+  jam4: () => R(0, 0, 360, 420, '#8a7a9c') + windowS(210, 116, 120, 130, '#c5bdd3', '#6b5b80', E(56, 100, 22, 22, '#ffd9a0')) + ppl(66, 178, 1.04, 'jam', 'sad') + R(-10, 370, 380, 60, '#5b4670') + G(250, 330, 1, R(0, 0, 40, 64, INK, 6) + R(4, 6, 32, 50, '#4a3a55', 2)) + E(66, 392, 36, 12, '#fff') + E(66, 389, 24, 7, '#dfeef7') + khanom(120, 366),
+  fin: () => R(0, 0, 360, 420, '#8fe0ee') + E(290, 120, 36, 36, '#fff3b0') + E(60, 130, 150, 60, '#2f9e6b') + E(150, 110, 100, 46, '#12694c') + P('M180 210l90 -60 100 60v150H180z', '#fff0e2') + P('M170 214l100 -70 100 70v-18l-100 -70 -100 70z', '#e0457b') + R(214, 238, 44, 50, '#7fd0e8', 3) + ppl(-34, 196, .86, 'beam', 'joy') + ppl(94, 178, .92, 'oi', 'joy') + ppl(218, 200, .86, 'jam', 'joy') + R(-10, 366, 380, 60, '#fff') + cloth(-12, 366, 384, '#fff', '#ffc928') + cup(70, 340, '#c8323f') + cup(170, 338, '#fff') + khanom(224, 342) + [[30, 160], [330, 180], [200, 150]].map(([x, y], i) => flower(x, y, .8, ['#ff9db5', '#ffc928', '#fff'][i])).join('') };
+const sceneSVG = k => `<svg class="art" viewBox="0 0 360 420" preserveAspectRatio="xMidYMax slice">${SC[k]()}</svg>`;
+const HOME = o => `<svg class="art" viewBox="0 0 360 420" preserveAspectRatio="xMidYMax slice">${R(0, 0, 360, 420, '#17a598')}${E(180, 250, 190, 190, '#3fc4b4')}${E(180, 260, 130, 130, '#ffe27a')}
+ ${P('M-20 330q60 -60 130 -20 60 -50 130 0 60 -36 140 10v110H-20z', '#0f7f78')}${L('M180 420q-60 -40 10 -70t-10 -60 20 -46 -10 -34', '#fff', 5, 'stroke-dasharray="2 13"')}
+ ${CASES.map((c, i) => `<g class="cl" data-c="${i}" role="button" tabindex="0" aria-label="${c.name}">${G([-26, 86, 204][i], [196, 168, 196][i], [.9, .96, .9][i], o[i] ? person(c.id, ['smug', 'ok', 'joy'][i]) : `<g class="lk">${person(c.id, 'ok')}</g>`)}</g>`).join('')}
+ ${R(-10, 384, 380, 50, '#e2445c')}${R(-10, 384, 380, 6, '#ff7d8f')}${cup(50, 362, '#fff', 1)}${khanom(248, 362, .9)}${G(140, 356, 1, P('M0 8l28 -8 28 8 28 -8v44l-28 8 -28 -8 -28 8z', '#fff') + P('M28 0l28 8v44l-28 -8zM84 0v44l-28 8V8z', '#e9f7f4') + L('M8 42q14 -14 24 -8t18 -14 24 -6', '#e2445c', 3.5, 'stroke-dasharray="5 5"') + P('M74 12q-8 -11 0 -13 8 2 0 13z', '#e2445c'))}</svg>`;
+/* ---------- ภาพของเคสโกเมธ พลอยกับนัท และตอนพิเศษ ---------- */
+Object.assign(IC, { bike: 'M5 12a4 4 0 100 8 4 4 0 000-8zM19 12a4 4 0 100 8 4 4 0 000-8zM5 16l5-7h6l3 7M9 16h5l2-7M14 5h3l1 4', hand: 'M7 12V6a1.5 1.5 0 013 0v5M10 10V4a1.5 1.5 0 013 0v6M13 10V5a1.5 1.5 0 013 0v7M16 9a1.5 1.5 0 013 0v6c0 4-3 7-7 7-3 0-5-2-7-6l-2-3c0-2 2-2 3 0l1 1', brush: 'M13 11l7-8 1 1-8 8zM12 11c-4 0-5 3-5 5s-2 3-4 3c4 3 11 2 11-4 0-2-1-3-2-4z', ring: 'M12 9a6 6 0 100 12 6 6 0 000-12zM9 3h6l2 3-5 3-5-3z' });
+Object.assign(who, {
+  met: m => {
+    const sk = '#c98556', sh = '#a3633a', h = '#4b4550', hs = '#837c8c';
+    return P('M10 240q0 -70 58 -80h64q58 10 58 80z', '#e9eef2') + P('M134 160q56 10 56 80h-32q0 -54 -24 -80z', '#c3ced8') + P('M58 162l14 78h56l14 -78 -16 -2 -6 34H80l-6 -34z', '#b02a1c') + R(76, 192, 48, 48, '#b02a1c', 6) + R(86, 206, 28, 18, '#8a1d12', 3) + E(74, 192, 5, 5, '#ffc928') + E(126, 192, 5, 5, '#ffc928') + P('M80 128h40v26q-20 20 -40 0z', sh) + E(48, 98, 9, 13, sh) + E(152, 98, 9, 13, sk) +
+      P('M50 74q0 -34 50 -34t50 34q6 72 -50 74 -56 -2 -50 -74z', sk) + P('M134 48q16 10 16 26 6 70 -46 74 30 -14 32 -60z', sh, 'opacity=".45"') + P('M48 78q-4 -44 20 -52h64q24 8 20 52l-8 -20H56z', h) + P('M68 26h64q8 3 13 9H55q5 -6 13 -9z', hs) + P('M47 58q53 -14 106 0v14q-53 -14 -106 0z', '#fff') + P('M47 58q53 -14 106 0v5q-53 -14 -106 0z', '#ffc928') + P('M152 60l16 -6 -2 12 6 10 -20 -4z', '#fff') + face(m, { skin: sk, y: 92, brow: h, blush: '#d9583a', nose: '#8a4a28' }) +
+      P('M74 112q12 -10 26 -4 14 -6 26 4 4 8 -4 9 -12 -6 -22 -2 -10 -4 -22 2 -8 -1 -4 -9z', h) + L('M80 113q9 -5 16 -2', hs, 2.5);
+  },
+  ploy: m => {
+    const sk = '#fbd0ac', sh = '#e3a27e', h = '#7a2d3c';
+    return P('M44 90q-4 -58 56 -60 60 2 56 60l4 58q-14 10 -28 6H68q-14 4 -28 -6z', h) + P('M20 240q2 -66 50 -76h60q48 10 50 76z', '#ffc928') + P('M130 164q48 10 50 76h-32q4 -50 -18 -76z', '#e3a90c') + P('M76 160q24 24 48 0l3 8q-26 26 -54 0z', '#fff') + P('M84 128h32v26q-16 18 -32 0z', sh) + P('M55 86q0 -42 45 -42t45 42q0 58 -45 58t-45 -58z', sk) + P('M50 100q-8 -62 50 -64 58 2 50 64 -4 -22 -12 -32 -40 4 -62 -14 -4 26 -26 46z', h) + P('M66 48q16 -10 34 -8 -14 6 -34 8z', '#a8485a') + L('M126 50l20 12M130 44l18 14', '#36c5b0', 5) + E(54, 118, 4, 4, '#36c5b0') + E(146, 118, 4, 4, '#36c5b0') + face(m, { skin: sk, brow: h });
+  },
+  nat: m => {
+    const sk = '#e8b088', sh = '#c98a62', h = '#2d3350'; let c = '';
+    for (const [x, y, r] of [[60, 62, 17], [72, 42, 19], [96, 32, 20], [120, 36, 19], [138, 52, 18], [146, 72, 13], [54, 78, 13]]) c += E(x, y, r, r, h);
+    return P('M42 176q58 -46 116 0l-10 30H52z', '#17655f') + P('M20 240q2 -66 50 -76h60q48 10 50 76z', '#239a8f') + P('M130 164q48 10 50 76h-32q4 -50 -18 -76z', '#17766f') + P('M76 160q24 34 48 0l4 8q-28 40 -56 0z', '#17655f') + L('M86 182v26M114 182v20', '#fff', 4) + P('M84 128h32v26q-16 18 -32 0z', sh) + E(53, 98, 8, 11, sh) + E(147, 98, 8, 11, sk) + c + P('M56 86q0 -38 44 -38t44 38q0 58 -44 58t-44 -58z', sk) + P('M130 58q14 12 14 28 0 56 -42 58 26 -12 28 -52z', sh, 'opacity=".4"') + E(76, 56, 14, 11, h) + E(98, 50, 16, 12, h) + E(122, 54, 15, 11, h) + E(84, 36, 7, 5, '#59628c') + E(110, 32, 8, 5, '#59628c') + face(m, { skin: sk, brow: h });
+  },
+  arm: m => {
+    const sk = '#d29262', h = '#33283a';
+    return P('M20 240q2 -66 50 -76h60q48 10 50 76z', '#7a4fd0') + P('M130 164q48 10 50 76h-32q4 -50 -18 -76z', '#5e38b0') + E(60, 206, 9, 7, '#ffc928') + E(76, 222, 6, 5, '#36c5b0') + E(138, 198, 8, 6, '#ff5d7a') + P('M84 128h32v26q-16 18 -32 0z', '#a86a40') + E(53, 100, 8, 11, '#a86a40') + E(147, 100, 8, 11, sk) + P('M55 86q0 -42 45 -42t45 42q0 58 -45 58t-45 -58z', sk) + P('M52 90V70h96v20l-8 -14H60z', h) + P('M50 74q-2 -46 50 -46t50 46q-50 -12 -100 0z', '#b02a1c') + P('M50 74q50 -14 100 0l26 6q-6 8 -24 4 -50 -12 -102 0z', '#8a1d12') + face(m, { skin: sk, brow: h });
+  },
+  duo: m => { const [a, b] = m.includes('|') ? m.split('|') : [m, m]; return G(82, 72, .7, who.nat(b)) + G(-20, 72, .7, who.ploy(a)); } });
+const headOld = head;
+const headD = (id, m = 'ok') => id === 'duo' ? `<svg viewBox="0 78 206 126" aria-hidden="true">${person(id, m)}</svg>` : headOld(id, m);
+
+const motor = (x, y, s = 1, c = '#e0267a') => G(x, y, s, E(18, 46, 17, 17, INK) + E(18, 46, 8, 8, '#cfd6e6') + E(82, 46, 17, 17, INK) + E(82, 46, 8, 8, '#cfd6e6') + L('M18 46l22 -22h26l16 22M40 24l8 22h20', '#8a93a8', 5) + P('M30 22q12 -12 34 -8l6 12q-18 8 -36 4z', c) + P('M12 20q10 -8 24 0l-4 7H14z', INK) + L('M68 16l6 -14 -9 -2', INK, 5) + E(77, 12, 6, 6, '#ffe27a'));
+const catS = (x, y, s = 1, c = '#ff9f43') => G(x, y, s, E(40, 34, 38, 20, c) + P('M8 24l-2 -18 13 8q7 -3 14 0l12 -8 -1 18q-2 14 -18 14t-18 -14z', c) + P('M52 18q10 -4 16 2M56 26q12 -5 20 1', 'none', 'stroke="#d9761c" stroke-width="4" stroke-linecap="round"') + L('M76 40q16 2 10 -14', c, 8) + L('M14 25q4 3 7 0M29 25q4 3 7 0M23 31q2 3 5 0', INK, 2.5) + E(25.5, 29, 2.5, 2, '#e0457b'));
+const houseS = (x, y, s = 1) => G(x, y, s, R(12, 40, 86, 54, '#fff6ea') + P('M0 44L54 4l56 40z', '#e0457b') + P('M54 4l56 40H84z', '#b32c5c') + R(44, 60, 20, 34, '#7a2d3c', 2) + R(20, 54, 17, 17, '#7fd0e8', 2) + R(72, 54, 17, 17, '#7fd0e8', 2) + R(122, 58, 7, 36, '#8a5a34') + E(126, 42, 22, 26, '#2f9e6b') + E(118, 34, 9, 10, '#57bf8d'));
+
+Object.assign(ROOM, {
+  met: { back: () => R(0, 0, 360, 420, '#54bde6') + Array.from({ length: 13 }, (_, i) => R(i * 30, 0, 27, 330, i % 2 ? '#6bc8ec' : '#62c4ea')).join('') + R(118, 40, 124, 116, '#37617a', 3) + Array.from({ length: 8 }, (_, i) => R(122, 44 + i * 14, 116, 10, '#4b7d99', 1)).join('') + R(0, 326, 360, 94, '#5b6673') + R(0, 326, 360, 7, '#7b8794'),
+    o: {
+      wall: [12, 172, 98, 80, () => R(12, 172, 98, 80, '#c98e50', 4) + R(12, 172, 98, 6, '#e3ad70', 3) + L('M28 192v44', '#dfe6ee', 7) + L('M22 190l6 7 6 -7', '#dfe6ee', 5) + R(44, 188, 22, 11, '#4a5561', 2) + R(52, 196, 6, 44, '#e02645', 2) + L('M82 190v24', '#dfe6ee', 4) + R(78, 212, 8, 24, '#ffc928', 3) + L('M99 190v46', '#8a93a8', 5) + E(99, 192, 6, 6, '#8a93a8')],
+      sign: [258, 172, 94, 62, () => R(258, 178, 94, 50, '#d9a86c', 3) + P('M258 178h94v14l-94 20z', '#e8bf8a') + R(300, 174, 8, 58, '#fff') + R(254, 200, 102, 7, '#fff') + `<text x="280" y="223" font-size="13" font-weight="700" fill="#7a4a1c" text-anchor="middle" font-family="Mali,Loma">…และลูก</text>`],
+      er: [14, 268, 70, 78, () => R(20, 274, 60, 66, '#fff', 3) + R(20, 274, 60, 20, '#b02a1c', 3) + `<text x="50" y="326" font-size="26" font-weight="700" fill="${INK}" text-anchor="middle" font-family="Mali,Loma">23</text>` + P('M66 330l24 -4 3 16 -24 4z', '#bfe8d0') + L('M73 336l12 -2', '#2f9e6b', 3)],
+      bike: [254, 262, 100, 74, () => motor(254, 272) + R(288, 290, 34, 17, '#ffc928', 2, 'transform="rotate(-8 305 298)"') + `<text x="305" y="303" font-size="12" font-weight="700" fill="${INK}" text-anchor="middle" font-family="Mali,Loma" transform="rotate(-8 305 298)">ขายแล้ว</text>`],
+      nut: [22, 356, 84, 58, () => R(30, 362, 48, 48, '#2f9e6b', 4) + E(54, 362, 24, 7, '#1c6b47') + R(30, 378, 48, 14, '#fff') + [[44, 358], [56, 355], [66, 360]].map(([x, y]) => E(x, y, 7, 6, '#b8c2cf') + E(x, y, 3, 2.5, '#5b6673')).join('') + E(92, 404, 8, 6, '#b8c2cf') + E(92, 404, 3.5, 2.5, '#5b6673') + P('M70 408l24 -14 6 10 -22 12z', '#fff', 'opacity=".0"')] } },
+  duo: { back: () => R(0, 0, 360, 420, '#b9a2f2') + R(180, 0, 180, 330, '#a7d9cf') + windowS(134, 40, 92, 100, '#ffd9e6', '#fff', E(24, 76, 30, 26, '#8fd6a0') + E(66, 82, 34, 28, '#6cc48a') + E(58, 22, 11, 11, '#ffc928')) + R(0, 326, 360, 94, '#7a5cc4') + R(0, 326, 360, 7, '#9a80dd'),
+    o: {
+      hotel: [12, 170, 84, 74, () => R(12, 172, 82, 70, '#fff', 3) + R(18, 178, 34, 58, '#c3b2ee', 2) + [0, 1, 2, 3].map(i => R(23, 184 + i * 12, 8, 7, '#fff', 1) + R(38, 184 + i * 12, 8, 7, '#fff', 1)).join('') + L('M60 186h26M60 196h20', '#cbbfd0', 4) + P('M56 206l40 -5 4 32 -40 5z', '#ffe27a') + P('M76 226q-8 -10 -1 -12 4 0 4 4 1 -5 5 -5 7 2 -8 13z', '#e0457b')],
+      helmet: [272, 168, 76, 72, () => L('M310 168v10', '#5b6673', 6) + P('M276 222q-4 -44 36 -44 36 0 34 38 0 14 -12 16l-24 2q-30 2 -34 -12z', '#e0267a') + P('M302 196h44q2 18 -8 22h-28q-10 -8 -8 -22z', '#2b3350') + P('M310 200h26l-14 14h-8q-5 -6 -4 -14z', '#6f7fae') + P('M286 192q6 -10 18 -11', 'none', 'stroke="#ff9cc6" stroke-width="5" stroke-linecap="round"')],
+      yoga: [8, 262, 60, 84, () => G(14, 266, 1, R(0, 6, 40, 72, '#36c5b0', 8) + E(20, 8, 20, 9, '#7ee0d1') + L('M20 8q-8 -4 -10 1t12 3 8 -7', '#17766f', 2.5) + R(-2, 28, 44, 7, '#fff') + R(-2, 56, 44, 7, '#fff') + P('M-3 2h46v78h-46z', '#fff', 'opacity=".28"') + R(24, 38, 22, 15, '#ffc928', 2))],
+      ring: [284, 262, 70, 84, () => R(286, 292, 66, 42, '#c9f2ff', 4) + R(286, 304, 66, 30, '#7fd0e8', 4) + E(300, 332, 14, 5, '#ffe27a') + L('M334 332q-8 -10 0 -18t-2 -12', '#2f9e6b', 4) + R(282, 334, 74, 9, '#5e42a6', 3) + P('M326 276h24v16h-24z', '#b02a4f') + P('M324 270h28v8h-28z', '#e0457b') + E(338, 270, 4, 4, '#ffc928')],
+      cat: [236, 354, 116, 60, () => P('M250 392l86 -8 6 26 -86 8z', '#fff') + G(300, 390, .22, houseS(0, 0)) + catS(244, 358, 1.05)] } } });
+
+Object.assign(SC, {
+  met0: () => R(0, 0, 360, 420, '#8fd9f5') + P('M0 170h360v220H0z', '#e9eef2') + R(30, 206, 300, 180, '#37617a') + `<g transform="rotate(-4 180 160)">${R(50, 132, 260, 52, '#ffc928', 6)}${R(56, 138, 248, 40, '#b02a1c', 4)}<text x="180" y="168" text-anchor="middle" font-size="28" fill="#fff" font-family="Chonburi,Loma">โกเมธและลูก</text></g>` + ppl(4, 190, .94, 'met', 'joy') + ppl(174, 190, .94, 'arm', 'joy') + R(-10, 372, 380, 60, '#5b6673') + G(150, 346, 1, L('M4 34L54 6', '#dfe6ee', 9) + E(56, 5, 10, 10, '#dfe6ee') + E(60, 2, 5, 5, '#5b6673')),
+  met1: () => R(0, 0, 360, 420, '#1c4a63') + windowS(130, 112, 100, 84, '#0c2436', '#cfeaf5', E(66, 24, 12, 12, '#fff3b0') + E(72, 20, 11, 11, '#0c2436')) + ppl(-26, 192, .84, 'arm', 'shy') + ppl(216, 192, .84, 'kwan', 'smug') + ppl(84, 184, .98, 'met', 'shy') + R(-10, 374, 380, 60, '#bfe8d0') + G(244, 346, 1, R(0, 0, 70, 46, '#fff', 6) + R(7, 7, 38, 32, '#8fe0b9', 3) + L('M10 24h8l4 -10 6 18 4 -8h10', '#12694c', 3) + E(57, 14, 5, 5, '#e02645') + E(57, 32, 5, 5, '#ffc928')) + L('M244 372q-40 -20 -60 10', INK, 5),
+  met2: () => R(0, 0, 360, 420, '#ffc928') + [[-24, '#2f9e6b'], [52, '#7a4fd0'], [160, '#e0457b'], [236, '#239a8f']].map(([x, c]) => sil(x, 150, .74, c)).join('') + ppl(72, 172, 1.08, 'met', 'smug') + R(96, 366, 168, 40, '#fff', 6) + `<text x="180" y="395" text-anchor="middle" font-size="25" font-weight="700" fill="#b02a1c" font-family="Mali,Loma">แข็งแรงมาก</text>` + R(-10, 408, 380, 20, '#5b6673'),
+  met3: () => R(0, 0, 180, 420, '#6fc7ea') + R(180, 0, 180, 420, '#ffb3d1') + [[210, 150, 24, '#ff5d7a'], [330, 140, 30, '#ffc928'], [300, 210, 18, '#36c5b0'], [246, 200, 14, '#7a4fd0']].map(([x, y, r, c]) => E(x, y, r, r * .8, c, 'opacity=".7"')).join('') + R(20, 150, 90, 60, '#c98e50', 4) + L('M38 164v32M60 164v32M84 164v32', '#fff', 6) + ppl(-10, 190, .92, 'met', 'smug') + ppl(184, 190, .92, 'arm', 'joy') + R(-10, 374, 190, 60, '#5b6673') + R(180, 374, 190, 60, '#7a4fd0') + R(172, 130, 16, 290, '#ffe27a') + G(226, 346, 1, P('M0 30q0 -14 16 -14l14 -14h40l14 14q18 2 18 14v10H0z', '#36c5b0') + P('M34 6h16v12H22zM54 6h14l10 12H54z', '#d7f7ff') + E(22, 40, 10, 10, INK) + E(80, 40, 10, 10, INK) + L('M10 28q12 -10 20 0t20 0 20 -2 10 -4', '#ff5d7a', 4)),
+  met4: () => R(0, 0, 360, 420, '#4a6b7c') + Array.from({ length: 9 }, (_, i) => R(20, 110 + i * 24, 320, 19, '#6d8d9e', 2)).join('') + G(214, 140, 1, P('M0 4l96 -6 4 58 -98 6z', '#fff') + `<text x="50" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="${INK}" font-family="Mali,Loma">ปิดชั่วคราว</text>` + L('M22 42q6 -8 12 0t12 0 12 -4 12 4', '#b02a1c', 3)) + ppl(40, 182, 1.02, 'met', 'sad') + P('M-10 350q180 -28 380 0v80H-10z', '#cfeaf5') + P('M-10 350q180 -28 380 0v14q-180 -28 -380 0z', '#fff') + R(196, 330, 34, 9, '#fff', 4) + R(206, 330, 12, 9, '#2f9e6b'),
+  duo0: () => R(0, 0, 360, 420, '#a9e4f0') + E(320, 130, 28, 28, '#fff3b0') + P('M-10 250q100 -60 200 -20t180 -20v210H-10z', '#8fd6a0') + houseS(96, 118, 1.35) + ppl(2, 198, .86, 'ploy', 'joy') + ppl(178, 198, .86, 'nat', 'joy') + R(-10, 376, 380, 60, '#c98e50') + catS(136, 338, 1.05) + R(26, 356, 58, 40, '#e3ad70', 3) + R(50, 356, 9, 40, '#fff') + R(286, 360, 50, 36, '#e3ad70', 3) + R(307, 360, 8, 36, '#fff'),
+  duo1: () => R(0, 0, 360, 420, '#ffb84a') + L('M-10 130q100 46 190 10t190 -4', '#8a2c46', 3) + Array.from({ length: 11 }, (_, i) => P(`M${i * 34 + 2} ${140 + 12 * Math.sin(i * .9) + 6}h22l-11 20z`, ['#e0457b', '#fff', '#36c5b0'][i % 3])).join('') + ppl(-40, 170, .66, 'met', 'joy') + ppl(56, 158, .6, 'oi', 'joy') + ppl(188, 158, .6, 'jam', 'joy') + ppl(268, 170, .66, 'beam', 'joy') + ppl(20, 216, .84, 'ploy', 'joy') + ppl(164, 216, .84, 'nat', 'joy') + R(-10, 382, 380, 50, '#fff') + cloth(-12, 382, 384, '#e0457b', '#fff') + G(146, 338, .96, khanom(0, 14)) + cup(40, 356, '#12694c', .9) + cup(290, 356, '#c8323f', .9),
+  duo2: () => R(0, 0, 360, 420, '#4a2f8f') + [40, 180, 320].map((x, i) => P(`M${x} 90l-50 200h100z`, '#fff', 'opacity=".1"')).join('') + Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return flower(180 - 150 * Math.cos(a), 300 - 176 * Math.sin(a), 1.15, ['#ff9db5', '#fff', '#c56bff'][i % 3]); }).join('') + [-24, 26, 244, 292].map((x, i) => sil(x, 232, .52, ['#7a5cc4', '#8d6fd6', '#8d6fd6', '#7a5cc4'][i])).join('') + ppl(40, 206, .82, 'ploy', 'worry') + ppl(150, 206, .82, 'nat', 'worry') + R(-10, 376, 380, 60, '#fff') + [90, 236].map(x => G(x, 338, 1, P('M0 16h44l-5 32q-1 6 -10 6H15q-9 0 -10 -6z', '#e02645') + L('M8 14q6 -10 12 0t12 0 6 -4', '#ffe27a', 5)) + steam(x + 16, 334)).join(''),
+  duo3: () => R(0, 0, 360, 420, '#8fe0ee') + E(180, 170, 60, 60, '#fff3b0') + R(0, 236, 360, 110, '#2ba6c6') + L('M20 262h60M120 278h50M240 258h70M280 290h60M40 300h40', '#8fe0ee', 5) + P('M-10 330q190 -34 380 0v100H-10z', '#ffe0a3') + ppl(10, 190, .94, 'ploy', 'joy') + ppl(160, 190, .94, 'nat', 'joy') + P('M-10 384q190 -20 380 0v50H-10z', '#ffd083') + G(120, 356, 1, `<g transform="rotate(-8 50 26)">${R(0, 0, 96, 52, '#fff', 3)}${L('M12 14h50M12 24h40', '#cbbfd0', 4)}${P('M74 38q-12 -14 -2 -17 5 0 5 5 2 -6 7 -6 9 3 -10 18z', '#e0457b')}</g>`) + [[262, 384], [292, 390]].map(([x, y]) => E(x, y, 11, 20, '#36c5b0', `transform="rotate(20 ${x} ${y})"`) + L(`M${x - 5} ${y}l6 -9 6 9`, '#fff', 3)).join(''),
+  duo4: () => R(0, 0, 360, 420, '#5c4c7d') + L(rain, '#8f7fb3', 3) + ppl(-6, 186, .98, 'ploy', 'sad') + ppl(166, 186, .98, 'nat', 'sad') + R(-10, 376, 380, 60, '#3f3360') + catS(140, 336, 1.1) + [[34, 380], [272, 382]].map(([x, y]) => P(`M${x} ${y}l50 -6 5 28 -50 6z`, '#fff') + L(`M${x + 9} ${y + 9}l30 -4M${x + 11} ${y + 18}l22 -3`, '#e02645', 3)).join(''),
+  fin: () => R(0, 0, 360, 420, '#ff9f6b') + E(180, 232, 150, 120, '#ffd27a') + P('M-10 210q60 -30 120 -6t120 -8 140 0v240H-10z', '#8a4a7a') + Array.from({ length: 9 }, (_, i) => R(i * 44 - 8, 196, 12, 90, '#fff0e2', 3)).join('') + R(-10, 214, 380, 9, '#fff0e2') + L('M-10 128q95 40 190 6t190 0', '#5c2438', 3) + Array.from({ length: 9 }, (_, i) => E(i * 44 + 6, 146 + 8 * Math.sin(i * 1.2), 8, 10, '#ffe27a')).join('') + G(250, 168, .56, P('M24 240q2 -70 48 -76h56q46 6 48 76z', '#5b6673') + E(100, 92, 46, 54, '#e8b088') + P('M50 96q-8 -66 50 -66t50 66q-10 -26 -22 -30 -40 14 -78 30z', '#3a3340') + face('shy', { skin: '#e8b088' })) + ppl(-34, 180, .6, 'met', 'joy') + ppl(50, 164, .58, 'ploy', 'joy') + ppl(124, 168, .58, 'nat', 'joy') + ppl(-24, 246, .68, 'beam', 'joy') + ppl(80, 238, .7, 'oi', 'joy') + ppl(186, 244, .7, 'jam', 'joy') + R(-10, 386, 380, 50, '#fff') + R(-10, 386, 380, 6, '#e0457b') + cup(66, 362, '#c8323f', .9) + khanom(160, 366, .8) + G(300, 316, 1, R(0, 0, 44, 8, '#b02a1c', 3) + R(2, 8, 6, 34, '#8a1d12') + R(36, 8, 6, 34, '#8a1d12') + R(0, 38, 46, 9, '#b02a1c', 3) + R(3, 46, 6, 28, '#8a1d12') + R(37, 46, 6, 28, '#8a1d12')) });
+const HOME5 = o => { const slot = [[-30, 222, .82], [98, 226, .8], [218, 222, .82], [14, 122, .74], [128, 88, .84]], ord = [3, 4, 0, 2, 1], md = ['smug', 'ok', 'joy', 'smug', 'joy|ok'];
+  return `<svg class="art" viewBox="0 0 360 420" preserveAspectRatio="xMidYMax slice">${R(0, 0, 360, 420, '#17a598')}${E(180, 250, 190, 190, '#3fc4b4')}${E(180, 250, 142, 142, '#ffe27a')}${P('M-20 330q60 -60 130 -20 60 -50 130 0 60 -36 140 10v110H-20z', '#0f7f78')}
+  ${ord.map(i => { const [x, y, s] = slot[i], id = CASES[i].id; return `<g class="cl" data-c="${i}" role="button" tabindex="0" aria-label="${CASES[i].name}">${G(x, y, s, o[i] ? person(id, md[i]) : `<g class="lk" opacity=".92">${SIL(id)}</g>`)}</g>`; }).join('')}
+  ${R(-10, 390, 380, 50, '#e2445c')}${R(-10, 390, 380, 6, '#ff7d8f')}${cup(40, 368, '#fff', .9)}${khanom(262, 370, .8)}${G(146, 370, .8, P('M0 8l28 -8 28 8 28 -8v44l-28 8 -28 -8 -28 8z', '#fff') + P('M28 0l28 8v44l-28 -8zM84 0v44l-28 8V8z', '#e9f7f4') + L('M8 42q14 -14 24 -8t18 -14 24 -6', '#e2445c', 3.5, 'stroke-dasharray="5 5"') + P('M74 12q-8 -11 0 -13 8 2 0 13z', '#e2445c'))}</svg>`; };
+/* เงาลูกค้าที่ยังไม่มา: เปลี่ยนทุกสีเป็นสีเดียว โดยไม่ใช้ฟิลเตอร์ เพราะบางเครื่องวาดช้า */
+const SIL = id => person(id, 'ok').replace(/<g class="eyes">.*?<\/g>/gs, '').replace(/(fill|stroke)="#[0-9a-f]+"/gi, '$1="#0b5f5a"');
+
+/* ---------- สถานะ ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], KEY = 'dreamplan1', URLP = 'https://vasuudomsub-stack.github.io/sangwian-dueat/dream/';
+let save = { c: {}, ends: {}, found: {}, sty: { d: 0, h: 0, s: 0, b: 0 }, fin: 0, tip: {} };
+try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let C, S, scr = 'home', mood = 'ok';
+const ALL = CASES.map((_, i) => i), TOTAL = CASES.length * 5 + 1, NTH = ['', '', 'สอง', 'สาม', 'สี่', 'ห้า'][CASES.length];
+const fresh = c => ({ cl: [], ins: [], tr: c.trust, tea: 6, rope: 4, used: {}, obj: [], cause: -1, ok: 0, known: [], route: [], bag: [], runs: 0, intro: 0 });
+const passed = i => [0, 1, 2, 3, 4].some(k => save.ends[CASES[i].id + k]), good = i => [0, 1, 2, 3].some(k => save.ends[CASES[i].id + k]), openC = i => i === 0 || passed(i - 1);
+const sty = (k, n = 1) => { save.sty[k] += n; };
+
+/* ---------- เสียง ---------- */
+let ac, mute = !!save.mute, master, silent, stuck = false, checking = 0, beatAt = 0, beat = 0;
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} // ให้ iPhone มีเสียงแม้เปิดโหมดเงียบ
+function clip() { const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0)); w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); return 'data:audio/wav;base64,' + btoa(String.fromCharCode(...b)); }
+function setup() {
+  ac = new (window.AudioContext || webkitAudioContext)(); const c = ac.createDynamicsCompressor(); c.connect(ac.destination); master = ac.createGain(); master.gain.value = mute ? 0 : 1; master.connect(c);
+  if (!silent && /Apple/.test(navigator.vendor) && navigator.maxTouchPoints > 1) { silent = new Audio(clip()); silent.loop = true; silent.setAttribute('playsinline', ''); }
+}
+function wake() { // iPhone ปลดล็อกเสียงเฉพาะตอนยกนิ้ว และบางครั้งค้าง จึงตรวจแล้วสร้างใหม่ได้
+  try {
+    if (ac && stuck) { ac.close().catch(() => {}); ac = null; beatAt = 0; }
+    if (!ac) { setup(); stuck = false; } if (ac.state !== 'running') ac.resume().catch(() => {});
+    if (silent?.paused && !mute) silent.play().catch(() => {});
+    if (!checking) { const t = ac.currentTime, me = ac; checking = setTimeout(() => { checking = 0; if (ac === me && !document.hidden && (ac.state !== 'running' || ac.currentTime === t)) stuck = true; }, 700); }
+  } catch { stuck = true; }
+}
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (ac?.state !== 'running' || stuck || (silent?.paused && !mute)) wake(); }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { ac?.suspend().catch(() => {}); silent?.pause(); } else { ac?.resume().catch(() => {}); beatAt = 0; } });
+function tone(f, at = 0, len = .3, v = .12, type = 'triangle') { if (mute || ac?.state !== 'running') return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0004, t + len); o.connect(g).connect(master); o.start(t); o.stop(t + len + .02); }
+const sfx = {
+  tap: () => tone(520, 0, .07, .07), clue: () => [784, 1047, 1319].forEach((f, i) => tone(f, i * .08, .35, .1)), link: () => [392, 587, 784, 1175].forEach((f, i) => tone(f, i * .09, .5, .11)), no: () => { tone(220, 0, .16, .12); tone(185, .12, .25, .12); },
+  ok: () => { tone(659, 0, .25, .11); tone(988, .1, .4, .11); }, hit: () => { tone(110, 0, .4, .22, 'sine'); tone(147, .05, .3, .12, 'sawtooth'); tone(98, .2, .5, .14); }, win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .13, .55, .11)), sad: () => [392, 349, 311, 262].forEach((f, i) => tone(f, i * .22, .6, .1)), step: () => tone(330 + Math.random() * 60, 0, .06, .06), blip: () => tone(({ beam: 210, oi: 330, jam: 270, met: 150, duo: 300 }[C?.id] || 260) * (.92 + Math.random() * .16), 0, .05, .035, 'square') };
+const TUNE = [0, 4, 2, 7, 4, 9, 7, 4, 2, 7, 4, 0, -3, 2, 4, 2], CH = [0, -3, 5, 7];
+setInterval(() => { // เพลงดีดเบาๆ
+  if (mute || ac?.state !== 'running' || document.hidden) return; if (beatAt < ac.currentTime) beatAt = ac.currentTime + .05;
+  while (beatAt < ac.currentTime + .5) { const at = beatAt - ac.currentTime, b = beat % 16, r = CH[(beat / 16 | 0) % 4], sad = mood === 'sad' ? .5 : 1, hz = n => 261.6 * 2 ** (n / 12); if (b % 8 === 0) tone(hz(r - 24), at, 1.6, .06, 'sine'); if (b % 2 === 0 || (beat * 7) % 5 === 0) tone(hz(TUNE[(b + (beat / 16 | 0) * 3) % 16] + (r === -3 ? 0 : r > 4 ? r - 12 : 0)), at, .7, .028 * sad); beat++; beatAt += .29; }
+}, 150);
+
+/* ---------- ส่วนประกอบหน้าจอ ---------- */
+const A = $('#art'), N = $('#panel'), app = $('#app');
+const on = (sel, f, root = app) => $$(sel, root).forEach(b => { b.onclick = e => { sfx.tap(); f(b, e); }; if (b.tagName === 'g') b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(b, e); } }; });
+function look(c) { app.style.setProperty('--bg', c?.bg || '#17a598'); app.style.setProperty('--ac', c?.ac || '#0f6e68'); document.body.style.background = c?.ac || '#0f7f78'; }
+const hearts = () => Array.from({ length: 5 }, (_, i) => `<span class="${i < S.tr ? 'f' : ''}">${ic('heart')}</span>`).join('');
+const hud = (mid = true, back = 'home') => `<div id="hud"><button class="rb" id="bk" aria-label="กลับ">${ic('back')}</button><div id="who">${mid && C ? `<div>${C.name}<small aria-label="ความไว้ใจ ${S.tr} จาก 5">ไว้ใจ ${hearts()}</small></div>` : ''}</div><button class="rb" id="snd" aria-label="เปิดปิดเสียง">${ic(mute ? 'off' : 'on')}</button></div>`;
+function bindHud(back = home) { on('#bk', () => { clearTimeout(typer); back(); }); on('#snd', () => { mute = !mute; save.mute = mute; keep(); if (ac) master.gain.setTargetAtTime(mute ? 0 : 1, ac.currentTime, .02); if (mute) silent?.pause(); $('#snd').innerHTML = ic(mute ? 'off' : 'on'); }); }
+function setMood(m) { mood = m; const a = $('#act'); if (a) a.innerHTML = person(C.id, m); }
+let typer = 0, typing = null;
+function type(el, txt) { // ค่อยๆ พิมพ์ แตะเพื่อข้าม
+  if (C?.id === 'duo') txt = lines(txt);
+  clearTimeout(typer); if (calm) { el.textContent = txt; typing = null; return; } let i = 0; el.innerHTML = '<span></span><span class="h"></span>'; const [a, b] = el.children;
+  const put = n => { a.textContent = txt.slice(0, n); b.textContent = txt.slice(n); }; typing = () => { clearTimeout(typer); put(txt.length); typing = null; };
+  (function go() { i = Math.min(txt.length, i + 2); put(i); if (i % 6 === 0) sfx.blip(); if (i < txt.length) typer = setTimeout(go, 26); else typing = null; })();
+}
+const lines = t => t.replace(/ (?=(?:พลอย|นัท|แมว): )/g, '\n');
+const sayBox = (name, nar, tap) => `<div class="say${nar ? ' nar' : ''}${tap ? ' big' : ''}" id="say">${name ? `<b>${name}</b>` : ''}<p></p>${tap ? '<span class="tap">แตะเพื่อไปต่อ</span>' : ''}</div>`;
+const tip = (k, t) => save.tip[k] ? '' : (save.tip[k] = 1, keep(), `<p class="hint">${t}</p>`);
+const shell = (cls = '') => { scr = cls; app.classList.toggle('full', cls === 'full'); N.className = ['end', 'plan'].includes(cls) ? cls : ''; N.scrollTop = 0; };
+
+/* ---------- หน้าแรก ---------- */
+function home() {
+  C = S = null; look(); shell('home'); mood = 'ok'; const o = ALL.map(openC), nx = ALL.find(i => openC(i) && !good(i)), n = Object.keys(save.ends).length + (save.fin ? 1 : 0);
+  A.innerHTML = HOME5(o) + hud(false); $('#bk').remove(); bindHud();
+  const c = CASES[nx ?? 0], st = nx == null ? null : save.c[c.id];
+  N.innerHTML = `<h1>นักวางแผนฝัน</h1><p>${NTH}คนมาหาคุณพร้อมความฝัน และเรื่องที่ไม่ยอมเล่า สืบให้เจอ วางแผนให้ถึง</p>
+  <div class="push"></div><div class="row"><button class="go" id="st">${nx == null ? (save.fin ? 'ดูตอนพิเศษอีกครั้ง' : 'ไปบ้านครูอ้อยเช้าวันเสาร์') : st ? `คุยกับ${c.name}ต่อ` : `พบ${c.name}`}</button></div>
+  ${nx == null || nx > 0 ? '<p class="hint">แตะที่ตัวลูกค้าในภาพ เพื่อกลับไปหาฉากจบอื่น</p>' : ''}
+  <div class="g2"><button class="gh" id="al">${ic('album')}อัลบั้ม ${n}/${TOTAL}</button><button class="gh" id="cd">${ic('card')}คุณสายไหน</button></div>`;
+  on('#st', () => nx == null ? finale() : enter(nx)); on('#al', () => album()); on('#cd', () => passed(0) ? card() : note('จบเคสแรกก่อน แล้วจะรู้ว่าคุณเป็นนักวางแผนสายไหน'));
+  on('.cl', b => { const i = +b.dataset.c; openC(i) ? enter(i) : note(`ช่วย${CASES[i - 1].name}ให้จบก่อน แล้วลูกค้าคนนี้จะมาหา`); });
+}
+function note(t, i = 'chat') { $('#got')?.remove(); A.insertAdjacentHTML('beforeend', `<div id="got"><div class="note pop">${ic(i)}<span>${t}</span></div></div>`); }
+function enter(i) {
+  C = CASES[i]; S = save.c[C.id] ||= fresh(C); look(C);
+  for (const [a, b, k] of C.carry || []) if (save.found[a + ':' + b] && !S.cl.includes(k)) S.cl.push(k); keep();
+  if (passed(i)) return again(); S.intro ? room() : intro(0);
+}
+function again() {
+  shell('room'); mood = 'ok'; A.innerHTML = roomSVG(C, 'ok') + hud(); bindHud(); const n = [0, 1, 2, 3, 4].filter(k => save.ends[C.id + k]).length;
+  N.innerHTML = `<h2>${C.name}</h2><p>${C.job} เจอแล้ว ${n} จาก 5 ฉากจบ เบาะแสที่เคยเจอยังอยู่ครบ</p><button class="op" id="a">${ic('split')}ลองวางแผนเส้นทางอื่น</button><button class="op" id="b">${ic('chat')}ชวนคุยและสืบต่อ</button><button class="op" id="c">${ic('clock')}เริ่มเคสนี้ใหม่ทั้งหมด</button>`;
+  on('#a', plan); on('#b', () => { S.tea = Math.max(S.tea, 3); room(); }); on('#c', () => { save.c[C.id] = null; delete save.c[C.id]; S = save.c[C.id] = fresh(C); for (const [a, b, k] of C.carry || []) if (save.found[a + ':' + b]) S.cl.push(k); keep(); intro(0); });
+}
+function intro(i) {
+  shell('room'); const [m, t] = C.intro[i]; if (!i) { A.innerHTML = roomSVG(C, m) + hud(); bindHud(); } setMood(m);
+  N.innerHTML = `<h2>${C.job}</h2>` + sayBox(C.name, 0, 1); type($('#say p'), t);
+  N.onclick = () => { if (typing) return typing(); sfx.tap(); N.onclick = null; if (C.intro[i + 1]) intro(i + 1); else { S.intro = 1; keep(); room(); } };
+}
+
+/* ---------- 1. สืบ ---------- */
+const teaUI = () => `<div class="tea" aria-label="น้ำชาเหลือ ${S.tea}">น้ำชา ${Array.from({ length: Math.max(6, S.tea) }, (_, i) => `<span class="${i < S.tea ? 'f' : ''}">${ic('cup')}</span>`).join('')}</div>`;
+const topicDone = (t, i) => { const u = S.used[i] || []; return u.length >= t.o.length || t.o.every((o, k) => u.includes(k) || (o.clue && S.cl.includes(o.clue)) || (!o.clue && t.o.some((x, j) => x.clue && u.includes(j)))); };
+function room(msg) {
+  shell('room'); N.onclick = null; A.innerHTML = roomSVG(C, msg?.m || 'ok', 1) + hud(); bindHud(); mood = msg?.m || 'ok';
+  $$('.hot').forEach(g => S.obj.includes(g.dataset.o) && g.classList.add('done'));
+  const t0 = S.tea ? (S.cl.length ? 'อยากรู้อะไรอีก ถามหรือแตะของในห้องได้เลย' : `${C.name}รินชาให้คุณ ทุกครั้งที่ถามหรือดูของ จะใช้ชาหนึ่งถ้วย`) : 'น้ำชาหมดกาแล้ว ได้เวลาเอาสิ่งที่รู้มาต่อกัน';
+  N.innerHTML = sayBox(msg ? (msg.nar ? '' : C.name) : '', !msg || msg.nar) + `<div class="g2">${C.talk.map((t, i) => `<button class="op tp" data-i="${i}" ${topicDone(t, i) || !S.tea ? 'disabled' : ''}>${ic(topicDone(t, i) ? 'check' : 'chat')}${t.q}</button>`).join('')}</div><div class="row push">${teaUI()}<button class="go" id="nx" ${S.cl.length < 2 ? 'disabled' : ''}>ต่อเบาะแส</button></div>`;
+  type($('#say p'), msg?.t || t0); on('#say', () => typing?.());
+  if (msg?.clue) got(msg.clue); else if (msg?.tr) note(msg.tr > 0 ? `${C.name}ไว้ใจคุณมากขึ้น` : `${C.name}ไว้ใจคุณน้อยลง`, 'heart');
+  on('.tp', b => ask(+b.dataset.i)); on('#nx', () => board()); on('.hot', b => peek(b.dataset.o));
+}
+function got(k) { const c = C.clues[k]; sfx.clue(); note(c.t, c.ic); }
+function add(k) { if (!k || S.cl.includes(k)) return false; S.cl.push(k); save.found[C.id + ':' + k] = 1; S.rope = Math.min(6, S.rope + 1); (C.clues[k].rev || []).forEach(know); return true; }
+const know = h => { if (!S.known.includes(h)) S.known.push(h); };
+function peek(id) {
+  const o = C.obj.find(x => x.id === id); if (S.obj.includes(id)) return room({ t: `ดูไปแล้ว: ${C.clues[id].t}`, nar: 1 });
+  if (o.need && S.tr < o.need) return room({ t: o.lock, nar: 1, m: 'shy' }); if (!S.tea) return room();
+  S.tea--; S.obj.push(id); add(id); sty('d', .4); keep(); room({ t: o.say, nar: 1, m: o.m, clue: id });
+}
+const mix = (i) => { const r = [[1, 0, 2], [2, 1, 0], [0, 2, 1], [1, 2, 0]][(i + C.id.length) % 4]; return r; };
+function ask(i) {
+  const t = C.talk[i], u = S.used[i] || []; $('#got')?.remove(); setMood('ok');
+  N.innerHTML = `<p class="hint">คุณจะพูดว่า…</p>` + mix(i).filter(k => !u.includes(k)).map(k => `<button class="op" data-k="${k}">${t.o[k].t}</button>`).join('') + `<div class="row push"><button class="gh" id="no">ยังไม่ถามดีกว่า</button></div>`;
+  on('#no', () => room()); on('.op', b => {
+    const k = +b.dataset.k, o = t.o[k]; let say = o.say, tr = o.tr, cl = o.clue; if (o.need) { if (S.tr >= o.need) tr = o.okTr; else { say = o.alt; cl = null; } }
+    S.tea--; (S.used[i] ||= []).push(k); const was = S.tr; S.tr = Math.max(0, Math.min(5, S.tr + tr)); const nw = add(cl); sty(o.k, { h: 1.1, b: 1.3 }[o.k] || 1); keep(); tr < 0 ? sfx.no() : 0;
+    room({ t: say, m: o.need && !cl ? 'worry' : o.m, clue: nw ? cl : null, tr: S.tr - was });
+  }, N);
+}
+
+/* ---------- 2. ต่อเบาะแสและชี้ต้นเหตุ ---------- */
+let pick = [];
+const pairOf = (a, b) => C.ins.find(i => i.p.some(p => { const q = p.split('+'); return q.includes(a) && q.includes(b); }));
+const canLink = () => C.ins.some(i => !S.ins.includes(i.id) && i.p.some(p => p.split('+').every(x => S.cl.includes(x))));
+function board(msg) {
+  shell('board'); mood = 'ok'; pick = []; A.innerHTML = `<div class="board">${S.cl.map(k => { const c = C.clues[k]; return `<button class="clue" data-k="${k}">${ic(c.ic)}<span>${c.from ? `<em>จากเคส${c.from}</em>` : ''}${c.t}</span></button>`; }).join('')}</div>` + hud(); bindHud(() => room());
+  drawN(msg); on('.clue', b => {
+    const k = b.dataset.k; if (pick.includes(k)) pick = pick.filter(x => x !== k); else pick.push(k); $$('.clue').forEach(x => x.classList.toggle('on', pick.includes(x.dataset.k))); if (pick.length < 2) return;
+    const it = pairOf(...pick), els = $$('.clue.on'); pick = [];
+    if (it && !S.ins.includes(it.id)) { S.ins.push(it.id); it.rev.forEach(know); sty('d', .5); keep(); sfx.link(); setTimeout(() => $$('.clue').forEach(x => x.classList.remove('on')), 500); drawN({ new: it.id }); }
+    else { if (it) drawN({ t: 'สองใบนี้ชี้ไปเรื่องเดิมที่รู้แล้ว ลองหาคู่ใหม่' }); else { S.rope--; keep(); sfx.no(); drawN({ t: 'ทั้งคู่จริง แต่ยังไม่บอกอะไรใหม่ด้วยกัน ลองหาใบที่ขัดกัน หรือใบที่อธิบายอีกใบได้' }); } els.forEach(x => { x.classList.add('shake'); setTimeout(() => x.classList.remove('on', 'shake'), 380); }); }
+    if (S.rope <= 0) $$('.clue').forEach(x => x.disabled = true);
+  });
+  if (S.rope <= 0) $$('.clue').forEach(x => x.disabled = true);
+}
+function drawN(msg) {
+  const more = canLink(), f = [...S.ins].reverse().map(id => C.ins.find(i => i.id === id));
+  N.innerHTML = `<h2>${f.length ? 'เรื่องเริ่มปะติดปะต่อ' : 'อะไรเกี่ยวกับอะไร'}</h2><p class="hint">${msg?.t || (S.rope <= 0 ? 'ด้ายหมดแล้ว หาเบาะแสใหม่เพื่อได้ด้ายเพิ่ม หรือไปต่อด้วยสิ่งที่รู้' : f.length ? (more ? 'ยังมีเบาะแสที่ต่อกันได้อีก' : S.tea ? 'ต่อครบแล้วเท่าที่มี ถ้าสืบเพิ่ม อาจเจอเรื่องใหม่' : 'ต่อครบแล้วเท่าที่มี') : more ? 'แตะเบาะแสสองใบที่ขัดกัน หรืออธิบายกันและกัน' : 'เบาะแสที่มียังต่อกันไม่ได้ ลองกลับไปสืบเพิ่ม')}</p>
+  ${f.map(i => `<div class="thr${msg?.new === i.id ? ' pop' : ''}">${ic('heart')}<div><b>${i.t}</b>${i.s}</div></div>`).join('')}
+  <div class="row push"><span class="tea" style="gap:5px">ด้ายแดง ${Math.max(0, S.rope)}</span>${S.tea ? '<button class="gh" id="bkr">สืบต่อ</button>' : ''}<button class="go" id="nx">${S.ok ? 'วางแผน' : 'บอก' + C.name}</button></div>`;
+  N.scrollTop = 0; on('#bkr', () => room()); on('#nx', () => S.ok ? plan() : cause());
+}
+function cause() {
+  shell('room'); A.innerHTML = roomSVG(C, 'ok') + hud(); bindHud(() => board()); mood = 'ok';
+  N.innerHTML = `<p><b>${C.name}มองหน้าคุณ</b> คุณคิดว่าต้นเหตุจริงๆ คืออะไร</p>` + C.causes.map((c, i) => `<button class="op" data-i="${i}">${c.t}</button>`).join('');
+  on('.op', b => {
+    const i = +b.dataset.i, c = C.causes[i]; S.cause = i; S.ok = c.ok ? 1 : 0; const w = S.tr; S.tr = Math.max(0, Math.min(5, S.tr + (c.ok ? 1 : -1))); keep(); c.ok ? sfx.link() : sfx.no();
+    A.innerHTML = roomSVG(C, c.m) + hud(); bindHud(() => board()); mood = c.m;
+    N.innerHTML = sayBox(C.name).replace('say"', 'say big"') + `<p class="hint">${c.ok ? `${C.name}เปิดใจแล้ว แผนที่ต้องฝืนตัวเองก็จะไหวมากขึ้น` : `${C.name}รับคำ แต่คุณรู้สึกว่ายังไม่ใช่ทั้งหมด`}</p><div class="row push">${c.ok ? '' : '<button class="gh" id="re">คิดใหม่</button>'}<button class="go" id="nx">วางแผนด้วยกัน</button></div>`;
+    type($('#say p'), c.say); on('#say', () => typing?.()); on('#re', () => board()); on('#nx', plan);
+  }, N);
+}
+
+/* ---------- 3. วางแผน ---------- */
+const X = { a: 17.5, b: 50, c: 82.5 }, Y = { 1: 71, 2: 44, 3: 17.5 }, pos = n => [X[n[0]], Y[n[1]]], START = [50, 99.5];
+const vis = id => !C.nodes[id].secret || C.ins.some(i => i.open && S.ins.includes(i.id));
+const nexts = r => (C.edges[r.length ? r[r.length - 1] : 's'] || []).filter(vis);
+let sel = null;
+const cover = h => S.bag.some(k => C.items[k].c.includes(h));
+function strain(r = S.route, b = S.bag) { return r.reduce((s, n) => s + C.nodes[n].st, 0) + b.reduce((s, k) => s + (C.items[k].st || 0), 0); }
+const room4 = () => S.tr + (S.ok ? 2 : 0);
+function mapHTML(edit) {
+  let s = ''; const ln = (a, b, on) => { const [x1, y1] = a, [x2, y2] = b, m = (y1 + y2) / 2; return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}" fill="none" stroke="${on ? C.ac : '#fff'}" stroke-width="${on ? 6 : 4}" vector-effect="non-scaling-stroke" ${on ? '' : 'stroke-dasharray="2 9"'} stroke-linecap="round"/>`; };
+  const seq = ['s', ...S.route], hot = (a, b) => seq.some((x, i) => x === a && seq[i + 1] === b);
+  for (const p of [0, 1]) for (const a in C.edges) for (const b of C.edges[a]) if (vis(b) && (a === 's' || vis(a)) && +hot(a, b) === p) s += ln(a === 's' ? START : pos(a), pos(b), p);
+  const nx = nexts(S.route), nd = Object.keys(C.nodes).filter(vis).map(id => {
+    const n = C.nodes[id], [x, y] = pos(id), row = +id[1], pre = S.route.slice(0, row - 1), can = pre.length === row - 1 && nexts(pre).includes(id), on = S.route.includes(id);
+    return `<button class="nd ${id === 'c3' ? 'tp' : id[0] === 'c' ? 'rt' : ''} ${on ? 'on' : can ? '' : 'far'} ${sel === id ? 'sel' : ''}" data-n="${id}" style="left:${x}%;top:${y}%"><i>${ic(n.ic)}</i><span>${n.n}</span><div class="cloud">${n.hz.map(h => S.known.includes(h) ? (cover(h) ? `<u class="c">${ic('check')}</u>` : `<u class="k">${ic('rain')}</u>`) : '<u>?</u>').join('')}</div></button>`; }).join('');
+  return `<div id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100V62q18 -9 40 -3t60 -7v48z" fill="#8fd6a0"/><path d="M0 100V80q30 -10 55 -2t45 -5v27z" fill="#6cc48a"/><path d="M0 40q12 -16 26 -8t30 -8 44 6v32H0z" fill="#a9e2d6" opacity=".8"/>${s}</svg>${nd}<div id="tok" class="${C.id}" style="left:${START[0]}%;top:${START[1]}%">${headD(C.id, 'ok')}</div></div>`;
+}
+function plan() {
+  shell('plan'); mood = 'ok'; N.onclick = null; S.route = S.route.filter(vis); S.route.forEach((n, i) => { if (!(C.edges[i ? S.route[i - 1] : 's'] || []).includes(n)) S.route.length = i; });
+  if (sel && !C.nodes[sel] && !C.items[sel]) sel = null; A.innerHTML = mapHTML(1) + hud(false); bindHud(() => board()); planN();
+  on('.nd', b => {
+    const id = b.dataset.n, row = +id[1], pre = S.route.slice(0, row - 1), can = pre.length === row - 1 && nexts(pre).includes(id); sel = id;
+    if (can) { if (S.route[row - 1] === id) S.route.length = row - 1; else { const rest = S.route.slice(row); S.route = [...pre, id]; for (const r of rest) if (nexts(S.route).includes(r)) S.route.push(r); else break; } keep(); }
+    plan();
+  });
+}
+function planN() {
+  const n = C.nodes[sel], it = C.items[sel]; let inf;
+  if (n) { const row = +sel[1], pre = S.route.slice(0, row - 1), can = pre.length === row - 1 && nexts(pre).includes(sel); inf = `<b>${n.n}</b> ${n.d}${can ? '' : ' (ยังไม่มีทางเชื่อมจากที่เลือกไว้)'}` + n.hz.map(h => S.known.includes(h) ? `<div class="hz ${cover(h) ? 'c' : ''}">${ic(cover(h) ? 'check' : 'rain')}<span><b>${C.haz[h].n}</b> ${C.haz[h].d}</span></div>` : `<div class="hz q">${ic('ask')}<span>มีเมฆ แต่ยังไม่รู้ว่าเป็นเรื่องอะไร เบาะแสอาจบอกได้</span></div>`).join(''); if (S.route.includes(sel)) inf += `<div class="hz" style="color:var(--ac);font-weight:600">${C.id === 'duo' ? lines(n.say).replace(/\n/g, '<br>') : `${C.name}: “${n.say}”`}</div>`; }
+  else if (it) inf = `<b>${it.n}</b> ${S.bag.includes(sel) ? '(อยู่ในกระเป๋าแล้ว)' : S.bag.length >= 3 ? '(กระเป๋าเต็ม เอาชิ้นอื่นออกก่อน)' : ''}<br>${it.d}`;
+  else inf = `<b>พา${C.name}ไปให้ถึงฝัน</b><br>แตะจุดบนแผนที่ทีละขั้นจากล่างขึ้นบน แล้วเลือกของติดตัว 3 ชิ้นให้ตรงกับเมฆที่รออยู่ สะดุดได้หนึ่งครั้ง ถ้าสองครั้งแผนจะล้ม`;
+  const gap = room4() - strain(), full = S.route.length === 3, mm = !S.route.length ? ['ok', 'รอดูแผนของคุณ'] : gap < 0 ? ['shy', 'พยักหน้า แต่ไม่ยอมสบตา'] : gap === 0 ? ['worry', 'ฝืนนิดๆ แต่น่าจะไหว'] : ['joy', 'ดูทำไหวสบาย'];
+  N.innerHTML = `<div class="inf">${inf}</div><div class="bag">${Object.entries(C.items).map(([k, i]) => `<button class="it ${S.bag.includes(k) ? 'on' : ''} ${sel === k ? 'sel' : ''}" data-k="${k}" aria-label="${i.n}" aria-pressed="${S.bag.includes(k)}">${ic(i.ic)}</button>`).join('')}</div>
+  <div class="row push"><div class="md">${headD(C.id, mm[0])}<span>${mm[1]}<br>กระเป๋า ${S.bag.length}/3</span></div><button class="go" id="nx" ${full ? '' : 'disabled'}>ออกเดินทาง</button></div>`;
+  on('.it', b => { const k = b.dataset.k; if (S.bag.includes(k)) { S.bag = S.bag.filter(x => x !== k); sel = k; } else if (S.bag.length < 3) { S.bag.push(k); sel = k; } else sel = k; keep(); plan(); });
+  on('#nx', () => { if (S.bag.length < 3 && !N.dataset.w) { N.dataset.w = 1; $('.inf').innerHTML = `<b>กระเป๋ายังว่างอยู่</b><br>หยิบของได้อีก ${3 - S.bag.length} ชิ้น จะไปทั้งอย่างนี้ก็กดออกเดินทางอีกครั้ง`; return; } delete N.dataset.w; walk(); });
+}
+
+/* ---------- 4. ลุ้นผล ---------- */
+function resolve(c, route, bag, cap) { // คืนเหตุการณ์ทั้งหมด จุดที่ล้ม และฉากจบ
+  const ev = []; let hit = 0, bad = {}; const st = route.reduce((s, n) => s + c.nodes[n].st, 0) + bag.reduce((s, k) => s + (c.items[k].st || 0), 0), hard = st > cap ? route.reduce((a, b) => c.nodes[b].st > c.nodes[a].st ? b : a) : null;
+  for (const id of route) { const n = c.nodes[id];
+    if (id === hard) { hit++; ev.push({ id, slip: 1, bad: 1, t: c.slip }); if (hit > 1) break; }
+    for (const h of n.hz) { const k = bag.find(x => c.items[x].c.includes(h)), tx = { ...c.haz[h], ...n.alt?.[h] }; if (!k) { hit++; bad[id] = 1; } ev.push({ id, h, k, bad: !k, t: k ? tx.p : tx.h }); if (hit > 1) break; }
+    if (hit > 1) break; }
+  const d = route[2], end = hit > 1 ? 4 : d === 'b3' ? 2 : d === 'c3' ? 3 : route[1] === 'b2' && !bad.b2 ? 1 : 0; return { ev, hit, end };
+}
+function walk() {
+  shell('plan'); sel = null; S.runs++; const r = resolve(C, S.route, S.bag, room4());
+  if (S.runs <= 3) { S.bag.forEach(k => C.items[k].safe && sty('s', .8)); S.route.forEach(n => (C.nodes[n].st >= 3 || ['b1', 'c2', 'b3'].includes(n)) && sty('b', .8)); if (S.route.includes('b2')) sty('b', .5); if (r.end === 4) sty('b', .4); } keep();
+  A.innerHTML = mapHTML() + hud(false); $('#bk').remove(); bindHud(); $$('.nd').forEach(b => { b.disabled = true; if (!S.route.includes(b.dataset.n)) b.style.opacity = .35; });
+  let i = -1, at = null; const wait = calm ? 0 : 1050, tok = $('#tok');
+  const next = () => { i++; $('.wx')?.remove(); if (i >= r.ev.length) return finish(r); const e = r.ev[i]; N.innerHTML = '<div class="say nar"><p>…</p></div>'; if (e.id !== at) { at = e.id; const [x, y] = pos(e.id); tok.innerHTML = headD(C.id, 'ok'); tok.classList.add('walk'); tok.style.left = x + '%'; tok.style.top = y + '%'; if (!calm) for (let q = 0; q < 5; q++) setTimeout(sfx.step, q * 190); setTimeout(() => show(e), wait); } else show(e); };
+  const show = e => {
+    tok.classList.remove('walk'); tok.innerHTML = headD(C.id, e.bad ? 'sad' : 'joy'); if (e.h) know(e.h); keep(); e.bad ? sfx.hit() : sfx.ok(); mood = e.bad ? 'sad' : 'ok';
+    $('#map').insertAdjacentHTML('beforeend', e.bad ? `<div class="wx"><svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><path d="${rain}"/></svg></div>` : '<div class="wx p"></div>'); if (e.bad) { $('#map').classList.add('shake'); setTimeout(() => $('#map')?.classList.remove('shake'), 400); }
+    N.innerHTML = `<h2>${e.slip ? 'แอบไม่ทำตามแผน' : e.bad ? 'สะดุด: ' + C.haz[e.h].n : C.haz[e.h].n}</h2>${e.k ? `<p class="hint row">${ic(C.items[e.k].ic)}ใช้ ${C.items[e.k].n}</p>` : ''}<div class="say nar" id="say"><p></p></div><div class="row push"><button class="go" id="nx">ไปต่อ</button></div>`;
+    type($('#say p'), e.t); on('#say', () => typing?.()); on('#nx', () => typing ? typing() : next());
+  };
+  next();
+}
+function finish(r) {
+  const k = C.id + r.end, first = !save.ends[k], clean = r.end !== 4 && !r.hit; save.ends[k] = Math.max(save.ends[k] || 0, clean ? 2 : 1); if (r.end === 4) { S.tr = Math.min(5, S.tr + 1); S.tea = Math.min(6, S.tea + 3); S.rope = Math.max(S.rope, 2); } keep();
+  r.end === 4 ? sfx.sad() : sfx.win(); ending(k, { r, first, clean });
+}
+const endOf = k => k === 'fin' ? FINAL : CASES.find(c => k.startsWith(c.id)).ends[+k.slice(-1)];
+function ending(k, o, nf) {
+  shell('end'); const e = endOf(k), fail = k.endsWith('4'); mood = fail ? 'sad' : 'joy'; A.innerHTML = sceneSVG(k) + hud(false); bindHud(o ? home : album);
+  const why = o?.r.ev.filter(x => x.bad).map(x => x.slip ? 'แผนฝืนนิสัยเกินไป' : C.haz[x.h].n).join(' และ ');
+  N.innerHTML = `${((o && !fail) || nf) ? `<span class="tag">${ic('star')}${[o?.first || nf ? 'ฉากจบใหม่' : '', o?.clean ? 'แผนไร้รอยสะดุด' : o ? 'สะดุดหนึ่งครั้ง: ' + why : ''].filter(Boolean).join(' · ')}</span>` : ''}<h2>${e.t}</h2><p id="es">${e.s}</p>${e.l && !e.s2 ? `<p class="les">${e.l}</p>` : ''}${(k === 'jam1' || k === 'jam4') ? '<p class="hint">เจอแบบนี้ในชีวิตจริง โทร AOC 1441 ได้ 24 ชั่วโมง</p>' : ''}
+  ${o ? (fail ? `<p class="hint">แผนล้มเพราะ${why} ตอนนี้คุณรู้แล้วว่ามันรออยู่ตรงไหน ${C.name}ชงชาใหม่ให้อีกสามถ้วย</p>` : '') : ''}
+  <div class="row push">${o ? (fail ? '<button class="gh" id="tk">คุยต่อ</button><button class="go" id="re">แก้แผน</button>' : '<button class="gh" id="re">ลองทางอื่น</button><button class="go" id="hm">ไปต่อ</button>') : k === 'fin' ? '<button class="gh" id="hm">หน้าแรก</button><button class="go" id="cd">ดูว่าคุณสายไหน</button>' : '<button class="go" id="al">กลับอัลบั้ม</button>'}</div>`;
+  if (e.s2) { const r = $('.row.push'), h = r.innerHTML; r.innerHTML = '<button class="go" id="mo">แล้ว…</button>'; $('#mo').onclick = () => { sfx.clue(); $('#es').textContent = e.s2; $('#es').insertAdjacentHTML('afterend', `<p class="les">${e.l}</p>`); r.innerHTML = h; bindEnd(); }; }
+  const bindEnd = () => { on('#re', plan); on('#tk', () => room()); on('#hm', () => { const i = CASES.indexOf(C); if (o && !save.seen?.[C.id]) { (save.seen ||= {})[C.id] = 1; keep(); return card(true); } home(); }); on('#al', () => album()); on('#cd', () => card()); }; bindEnd();
+}
+function finale() { C = S = null; look(); const f = !save.fin; save.fin = 1; keep(); sfx.win(); ending('fin', null, f); }
+
+/* ---------- อัลบั้มและการ์ด ---------- */
+function album() {
+  C = S = null; look(); shell('full'); A.innerHTML = ''; mood = 'ok'; const ks = [...CASES.flatMap(c => [0, 1, 2, 3, 4].map(i => c.id + i)), 'fin'], has = k => k === 'fin' ? save.fin : save.ends[k];
+  N.innerHTML = `<div class="row"><button class="rb" id="bk" style="background:var(--soft)" aria-label="กลับ">${ic('back')}</button><h2>อัลบั้มฉากจบ</h2></div>` + [...CASES, { id: 'fin', name: 'ตอนพิเศษ' }].map(c => `<b>${c.name}</b><div class="alb">${ks.filter(k => k.startsWith(c.id)).map(k => has(k) ? `<button data-k="${k}"><div>${sceneSVG(k)}</div>${endOf(k).t}${has(k) === 2 ? '<br>ไร้รอยสะดุด' : ''}</button>` : `<button disabled class="no"><div>?</div>${k === 'fin' ? 'พาทุกคนถึงฝัน' : 'ยังไม่เจอ'}</button>`).join('')}</div>`).join('');
+  on('#bk', home); on('.alb button[data-k]', b => ending(b.dataset.k));
+}
+const myStyle = () => Object.entries(save.sty).sort((a, b) => b[1] - a[1])[0][0];
+const svgImg = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); });
+function wrap(x, t, w) { const seg = window.Intl?.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(t)].map(s => s.segment) : t.split(' ').map(x => x + ' '); const out = ['']; for (const s of seg) { if (x.measureText(out[out.length - 1] + s).width > w && out[out.length - 1]) out.push(s.trimStart()); else out[out.length - 1] += s; } return out; }
+async function drawCard(k) {
+  const T = STYLES[k], cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d'); try { await Promise.all([document.fonts.load('90px Chonburi', 'นัก'), document.fonts.load('600 40px Anuphan', 'นัก'), document.fonts.load('700 40px Mali', 'นัก')]); } catch {}
+  x.fillStyle = T.c; x.fillRect(0, 0, 1080, 1350); x.fillStyle = 'rgba(255,255,255,.16)'; for (const r of [470, 350]) { x.beginPath(); x.arc(540, 560, r, 0, 7); x.fill(); }
+  const P3 = { d: ['ploy', 'beam', 'met'], h: ['nat', 'oi', 'ploy'], s: ['oi', 'jam', 'met'], b: ['beam', 'met', 'ploy'] }[k], sv = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="700" viewBox="0 0 360 233">${G(-16, 40, .86, person(P3[0], 'joy'))}${G(204, 40, .86, person(P3[2], 'joy'))}${G(84, 10, .98, person(P3[1], k === 'd' || k === 'b' ? 'smug' : 'joy'))}</svg>`;
+  try { x.drawImage(await svgImg(sv), 0, 250, 1080, 700); } catch {}
+  x.fillStyle = '#fff'; x.fillRect(0, 850, 1080, 500); x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '600 44px Anuphan, Loma, sans-serif'; x.fillText('ฉันเป็นนักวางแผน', 540, 110); x.font = '132px Chonburi, Loma, serif'; x.fillText(T.n, 540, 250);
+  x.fillStyle = INK; x.font = '600 43px Anuphan, Loma, sans-serif'; let y = 930; for (const l of wrap(x, T.s, 920)) { x.fillText(l, 540, y); y += 62; } x.fillStyle = T.c; x.font = '700 42px Mali, Loma, sans-serif'; x.fillText(T.w, 540, y + 18);
+  const n = Object.keys(save.ends).length + (save.fin ? 1 : 0); x.fillStyle = INK; x.font = '46px Chonburi, Loma, serif'; x.fillText('นักวางแผนฝัน', 540, 1232); x.font = '600 34px Anuphan, Loma, sans-serif'; x.fillText(`เจอแล้ว ${n} จาก ${TOTAL} ฉากจบ แล้วคุณล่ะ สายไหน`, 540, 1292); return cv;
+}
+async function card(fromEnd) {
+  const k = myStyle(), T = STYLES[k]; C = S = null; look(); shell('full'); A.innerHTML = ''; mood = 'joy';
+  N.innerHTML = `<div class="row"><button class="rb" id="bk" style="background:var(--soft)" aria-label="กลับ">${ic('back')}</button><h2>คุณคือ${T.n}</h2></div><div class="cd"><img id="cimg" alt="การ์ด ${T.n}" style="height:calc(var(--h) * .62)"><div style="display:grid;gap:9px;flex:1"><p class="hint">ผลนี้มาจากวิธีที่คุณถาม สืบ และวางแผน เล่นอีกแบบ สายอาจเปลี่ยน</p><button class="go" id="sh">แชร์การ์ดชวนเพื่อน</button><button class="gh" id="hm">${fromEnd ? 'พบลูกค้าคนต่อไป' : 'กลับหน้าแรก'}</button></div></div>`;
+  on('#bk', home); on('#hm', home); const cv = await drawCard(k), im = $('#cimg'); if (!im) return; im.src = cv.toDataURL('image/png');
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], 'dream-planner.png', { type: 'image/png' }), text = `ฉันเป็นนักวางแผน${T.n} แล้วคุณล่ะ สายไหน ${URLP}`;
+  on('#sh', async b => { try { if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text }); else if (navigator.share) await navigator.share({ text }); else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); b.textContent = 'บันทึกรูปแล้ว'; } } catch (e) { if (e.name !== 'AbortError') b.textContent = 'กดค้างที่รูปเพื่อบันทึกแทน'; } });
+}
+
+/* ---------- พอดีจอทุกขนาด: ถามเบราว์เซอร์ว่าส่วนไหนมองเห็นจริง แล้วจัดหน้าให้พอดี ---------- */
+let seenBox = null;
+function size() {
+  const vv = window.visualViewport, vh = vv && vv.scale < 1.02 ? Math.min(innerHeight, vv.height) : innerHeight, b = seenBox || { x: 0, y: 0, w: innerWidth, h: vh }, w = Math.min(b.w, innerWidth - b.x), h = Math.min(b.h, vh - b.y); if (w < 20 || h < 20) return;
+  const land = w / h > 1.150; let Z = land ? Math.min(h / 350, w / 640) : Math.min(h / 620, w / 350); if (Z > 1) Z = Math.max(1, Math.min(1.700, land ? Math.min(h / 600, w / 900) : Math.min(h / 860, w / 480)));
+  let W = w / Z; const H = h / Z, full = W; W = land ? Math.min(W, H * 2.200, 1240) : Math.min(W, H * .7); if (land && H < 480) W = full;
+  app.classList.toggle('land', land); app.style.width = W + 'px'; app.style.height = H + 'px'; app.style.transform = `translate(${b.x + (w - W * Z) / 2}px,${b.y}px) scale(${Z})`; app.style.setProperty('--h', H + 'px'); app.style.setProperty('--ph', Math.max(312, H * .44) + 'px'); app.style.setProperty('--aw', Math.min(W * .5, H / .8) + 'px');
+}
+const eye = new IntersectionObserver(l => { const e = l[l.length - 1], r = e.intersectionRect, b = e.boundingClientRect, n = r.width > 200 && r.height > 150 && (r.width < b.width - 2 || r.height < b.height - 2) ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; if (JSON.stringify(n) !== JSON.stringify(seenBox)) { seenBox = n; size(); } }, { threshold: Array.from({ length: 101 }, (_, i) => i / 100) });
+eye.observe($('#probe')); const ro = new ResizeObserver(size); ro.observe(document.documentElement); addEventListener('resize', size); window.visualViewport?.addEventListener('resize', size);
+size(); home();
+</script></body></html>
