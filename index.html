@@ -90,8 +90,10 @@ h1{margin:0;font:italic 800 clamp(28px,11cqh,58px)/1.15 Kanit;color:#fff}
 #upright b{font:italic 800 28px/1.25 Kanit;color:#fff}#upright p{margin:0;font-size:16px;max-width:19em}
 #upright svg{width:92px;height:92px;animation:tilt 2.2s ease-in-out infinite}
 @keyframes tilt{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+#snd{position:absolute;left:12px;top:10px;padding:0 12px 0 9px;display:flex;align-items:center;gap:6px;font-size:15px;background:#fff4e0e6}
+#snd[aria-pressed=false] .w{display:none}
 #probe{position:fixed;inset:0;visibility:hidden;pointer-events:none}
-#turn{position:absolute;left:19%;top:8px;transform:translateX(-50%);background:var(--ink);padding:4px 14px;border-radius:20px;font-size:15px;pointer-events:none;white-space:nowrap}
+#turn{position:absolute;left:19%;top:62px;transform:translateX(-50%);background:var(--ink);padding:4px 14px;border-radius:20px;font-size:15px;pointer-events:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#upright svg{animation:none;transform:rotate(90deg)}#call.go,#bx.on,.full .mt i{animation:none}}
 </style>
 </head>
@@ -122,6 +124,7 @@ h1{margin:0;font:italic 800 clamp(28px,11cqh,58px)/1.15 Kanit;color:#fff}
     <p id="info"></p>
     <div class="line"><div id="lv"></div><button id="how">วิธีเล่น</button><button id="go">เริ่มสู้</button></div>
   </section>
+  <button id="snd" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#2a0d1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.500v5h3.500l4.500 4v-13l-4.500 4z" fill="#2a0d1c"/><path class="w" d="M13.500 7q2.500 3 0 6M16 4.500q4 5.500 0 11"/></svg><span>เสียงเปิด</span></button>
   <button id="fs"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#2a0d1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg><span>เต็มจอ</span></button>
   <div id="dlg" hidden><div id="box"></div></div>
   <div id="turn" hidden>หมุนมือถือเป็นแนวนอนเพื่อเล่น</div>
@@ -187,28 +190,101 @@ const MV = {
 
 const SUP = ['rush', 'grab', 'shade', 'barrage', 'storm', 'quake'], SPE = ['ball', 'wave', 'bolt', 'roll', 'whirl', 'flurry', 'counter', 'fog', 'behind'];
 
-/* ---------- เสียง ---------- */
-let ac, mute = false, noise;
+/* ---------- เสียง (สังเคราะห์สดทั้งหมด) ---------- */
+const memo = {};
+let ac, mute = false, noise, master, fxBus, musBus, crowd, amb, bed = null, bedStage = -1, nextSpot = 0, keepAlive;
 try { mute = localStorage.fightMute === '1'; } catch {}
-const wake = () => { try { if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); noise = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate); const b = noise.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1; } if (ac.state !== 'running') ac.resume().catch(() => {}); } catch {} };
-for (const e of ['pointerup', 'touchend', 'keydown']) addEventListener(e, wake, true);
+// iPhone ปิดเสียง Web Audio เมื่อเปิดโหมดเงียบ: บอกระบบว่าเป็นเสียงของเกม ให้เล่นได้เหมือนวิดีโอ
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+function silentClip() { const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((ch, i) => b[o + i] = ch.charCodeAt(0)); w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); return 'data:audio/wav;base64,' + btoa(String.fromCharCode(...b)); }
+const gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
+const filt = (type, f, q, to) => { const n = ac.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; n.connect(to); return n; };
+const loop = (buf, to, rate = 1) => { const s = ac.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = rate; s.connect(to); s.start(0, Math.random() * buf.duration); return s; };
+const sway = (param, hz, depth) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = hz; g.gain.value = depth; o.connect(g).connect(param); o.start(); return o; };
+function setup() {
+  ac = new (window.AudioContext || webkitAudioContext)();
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .16; comp.connect(ac.destination);
+  master = gain(mute ? 0 : 1.25, comp); fxBus = gain(1, master); musBus = gain(.75, master); amb = gain(0, master);
+  noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const b = noise.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1;
+  // เสียงคนดู: เสียงพูดปนกันหลายคน วนรอบ 6 วินาทีแบบไม่มีรอยต่อ
+  const R = 22050, n = R * 6, cb = ac.createBuffer(1, n, R), d = cb.getChannelData(0), TAU = Math.PI * 2;
+  for (let k = 0; k < 16; k++) { const f = Math.round(rnd(110, 290) * 6) / 6, sy = Math.round(rnd(1.6, 4) * 6) / 6, sl = (1 + k % 3) / 6, p = rnd(0, 6), vb = Math.round(rnd(4, 6)); let ph = rnd(0, 1); for (let i = 0; i < n; i++) { const t = i / R; ph = (ph + f * (1 + .035 * Math.sin(TAU * vb * t)) / R) % 1; const e = Math.max(0, Math.sin(TAU * sy * t + p)) * (.55 + .45 * Math.sin(TAU * sl * t + p * 2)); d[i] += (ph * 2 - 1) * e * .13; } }
+  for (let i = 0; i < n; i++) d[i] += (Math.random() * 2 - 1) * .1;
+  crowd = gain(0, master); const lp = filt('lowpass', 2300, .4, crowd); loop(cb, filt('bandpass', 720, .6, lp)); loop(cb, filt('bandpass', 1350, .9, lp), 1.17);
+  if (!keepAlive && /Apple/.test(navigator.vendor) && navigator.maxTouchPoints > 1) { keepAlive = new Audio(silentClip()); keepAlive.loop = true; keepAlive.setAttribute('playsinline', ''); }
+}
+// ปลดล็อกเสียงด้วยการแตะ: iPhone ยอมเฉพาะตอนยกนิ้ว (touchend/click) และบางครั้งค้างหลังสลับแอป จึงตรวจแล้วสร้างใหม่ได้
+let stuck = false, wasOn = false, checking = 0;
+const live = () => ac?.state === 'running' && !stuck;
+function wake() {
+  try {
+    if (ac && stuck) { ac.close().catch(() => {}); ac = null; bed = null; bedStage = -1; nextBeat = 0; delete memo.amb; }
+    if (!ac) { setup(); stuck = false; }
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0);
+    if (keepAlive?.paused && !mute) keepAlive.play().catch(() => {});
+    if (!checking) { const t = ac.currentTime, me = ac; checking = setTimeout(() => { checking = 0; if (ac === me && !document.hidden && (ac.state !== 'running' || ac.currentTime === t)) stuck = true; sndUI(); }, 700); }
+  } catch { stuck = true; }
+}
+addEventListener('pointerdown', () => wasOn = live(), true);
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (e === 'keydown') wasOn = live(); if (!live() || (keepAlive?.paused && !mute)) wake(); }, true);
+document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { ac.suspend().catch(() => {}); keepAlive?.pause(); } else ac.resume().catch(() => {}); setTimeout(sndUI, 300); });
+function sndUI() { $('#snd span').textContent = mute ? 'เสียงปิด' : live() ? 'เสียงเปิด' : 'แตะเพื่อเปิดเสียง'; $('#snd').setAttribute('aria-pressed', !mute); }
+function setMute(v) { mute = v; try { localStorage.fightMute = v ? '1' : '0'; } catch {} if (!live()) wake(); if (ac) master.gain.setTargetAtTime(v ? 0 : 1.25, ac.currentTime, .02); if (v) keepAlive?.pause(); sndUI(); }
 const on = () => !mute && ac?.state === 'running';
-function tone(f, to, t, v = .12, type = 'square', at = 0) { if (!on()) return; const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(to, n + t); g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + t); o.connect(g).connect(ac.destination); o.start(n); o.stop(n + t); }
-function hiss(f, t, v = .2, at = 0, to = f) { if (!on()) return; const s = ac.createBufferSource(), q = ac.createBiquadFilter(), g = ac.createGain(), n = ac.currentTime + at; s.buffer = noise; q.type = 'bandpass'; q.frequency.setValueAtTime(f, n); q.frequency.exponentialRampToValueAtTime(to, n + t); g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + t); s.connect(q).connect(g).connect(ac.destination); s.start(n); s.stop(n + t); }
+function env(g, v, n, t, a = .004) { g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(v, n + a); g.gain.exponentialRampToValueAtTime(.0008, n + t); }
+function tone(f, to, t, v = .12, type = 'square', at = 0, bus = fxBus) { if (!on()) return; const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(to, n + t); env(g, v, n, t); o.connect(g).connect(bus); o.start(n); o.stop(n + t + .02); }
+function hiss(f, t, v = .2, at = 0, to = f, bus = fxBus, q = 1, a) { if (!on()) return; const s = ac.createBufferSource(), k = ac.createBiquadFilter(), g = ac.createGain(), n = ac.currentTime + at; s.buffer = noise; k.type = 'bandpass'; k.Q.value = q; k.frequency.setValueAtTime(f, n); k.frequency.exponentialRampToValueAtTime(to, n + t); env(g, v, n, t, a); s.connect(k).connect(g).connect(bus); s.start(n, Math.random() * 1.2, t + .05); }
+// เสียงร้องของนักสู้: คลื่นฟันเลื่อยผ่านช่องเสียง 2 ช่อง
+const PITCH = { thap: 165, mali: 300, ong: 105, kai: 325, prik: 255, sing: 92, ngao: 275, nui: 140, win: 185, mok: 78 };
+function shout(C, hurt, t = .2, v = .5) { if (!on()) return; const f = PITCH[C.id] * rnd(.94, 1.08), n = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), girl = f > 220 ? 1.18 : 1; o.type = 'sawtooth'; o.frequency.setValueAtTime(f * (hurt ? 1.35 : 1), n); o.frequency.exponentialRampToValueAtTime(f * (hurt ? .72 : 1.4), n + t); env(g, v, n, t, .018); g.connect(fxBus); for (const [q, w] of hurt ? [[520, 1], [1050, .5]] : [[780, 1], [1250, .6]]) { const a = ac.createGain(), k = ac.createBiquadFilter(); k.type = 'bandpass'; k.Q.value = 5; k.frequency.value = q * girl; a.gain.value = w; o.connect(k).connect(a).connect(g); } o.start(n); o.stop(n + t + .02); hiss(1500 * girl, t * .5, .07); }
+const clap = (n, span, v) => { for (let i = 0; i < n; i++) hiss(rnd(900, 1900), .035, rnd(.4, 1) * v, rnd(0, span), undefined, crowd, 2); };
+// คนดูเฮ: ดังขึ้นแล้วค่อยเบาลง (แต่ยังเบากว่าเสียงหมัด)
+const CROWD = .2;
+function cheer(p) {
+  if (!on() || mode !== 'fight') return; const n = ac.currentTime, g = crowd.gain; g.cancelScheduledValues(n); g.setTargetAtTime(CROWD * (1 + p * 1.8), n, .07); g.setTargetAtTime(CROWD, n + .5 + p, .5);
+  for (let i = 0; i < p * 6; i++) { const f = rnd(260, 520), at = rnd(0, .3), t = rnd(.4, .9); tone(f, f * rnd(1.15, 1.5), t, .16, 'triangle', at, crowd); }
+  if (p > .7) { clap(46, 2, 2.2); for (const at of [.25, .8]) tone(1900, 2700, .28, .14, 'sine', at, crowd); }
+}
 const sfx = {
- whiff: () => hiss(900, .12, .14, 0, 2600), hit: b => { hiss(b ? 700 : 1300, b ? .2 : .11, .6); tone(b ? 170 : 240, 45, b ? .22 : .12, .35, 'sine'); }, block: () => { tone(900, 500, .07, .09); hiss(3000, .06, .2); },
- ball: () => { tone(200, 900, .25, .12, 'sawtooth'); hiss(600, .3, .3, 0, 3000); }, boom: () => { hiss(160, .5, 1); tone(110, 30, .5, .4, 'sine'); }, sup: () => { tone(120, 1200, .5, .13, 'sawtooth'); tone(90, 600, .5, .1); }, ko: () => { tone(400, 40, .9, .25, 'sawtooth'); hiss(300, .5, .9); }, bell: () => [0, .16, .32].forEach(t => tone(1250, 1200, .5, .12, 'triangle', t)), jump: () => tone(200, 420, .09, .06, 'triangle')
+ whiff: b => hiss(b ? 500 : 900, b ? .19 : .12, b ? .3 : .2, 0, b ? 2000 : 3000), hit: b => { hiss(b ? 1500 : 2600, .035, b ? 1.3 : .9); hiss(b ? 420 : 800, b ? .2 : .1, b ? 1.3 : .8, .005, b ? 150 : 400); tone(b ? 165 : 230, b ? 38 : 70, b ? .26 : .13, b ? .9 : .6, 'sine'); if (b) tone(90, 45, .16, .35, 'triangle'); }, block: () => { tone(620, 380, .08, .2, 'triangle'); hiss(3200, .05, .45); hiss(500, .09, .5); },
+ ball: () => { tone(200, 900, .25, .14, 'sawtooth'); hiss(600, .34, .5, 0, 3200); }, boom: () => { hiss(170, .5, 1.6, 0, 60); tone(110, 30, .5, .7, 'sine'); }, sup: () => { tone(120, 1200, .5, .17, 'sawtooth'); tone(90, 600, .5, .14); hiss(400, .7, .5, 0, 5000); }, ko: () => { tone(300, 34, 1, .5, 'sawtooth'); hiss(300, .7, 1.4, 0, 70); }, bell: () => [0, .17, .34].forEach(t => { tone(1180, 1170, .8, .2, 'sine', t); tone(2790, 2770, .4, .08, 'sine', t); }), jump: () => tone(200, 420, .09, .1, 'triangle')
 };
+/* เสียงประจำฉาก: พื้นเสียงวนเบาๆ กับเสียงสั้นที่สุ่มดังเป็นระยะ */
+function bedFor(i) {
+  const out = gain(1, amb), src = [], L = (type, f, q, v, hz = 0, d = 0) => { const g = gain(v, out); src.push(loop(noise, filt(type, f, q, g), rnd(.9, 1.1))); if (hz) src.push(sway(g.gain, hz, d)); };
+  if (i === 0) { L('bandpass', 420, .8, .3, .31, .16); L('bandpass', 950, 1.4, .1, .47, .07); }
+  if (i === 1) { L('bandpass', 620, .7, .14, .13, .05); L('bandpass', 4600, 9, .16, 7, .12); }
+  if (i === 2) { L('highpass', 2600, .3, .16, .11, .03); L('bandpass', 900, .5, .16); L('lowpass', 120, .7, .5, .07, .25); }
+  if (i === 3) { L('lowpass', 620, .5, .42, .11, .32); L('bandpass', 2300, .5, .11, .11, .1); }
+  if (i === 4) { L('bandpass', 330, 1.6, .5, .09, .3); L('bandpass', 720, 3, .16, .17, .12); }
+  return { stop() { out.gain.setTargetAtTime(0, ac.currentTime, .25); setTimeout(() => { src.forEach(s => s.stop()); out.disconnect(); }, 1500); } };
+}
+const bird = (f, n, v) => { for (let k = 0; k < n; k++) tone(f * rnd(.95, 1.1), f * rnd(1.15, 1.4), .09, v, 'sine', k * .14, amb); };
+const SPOT = [
+ () => Math.random() < .6 ? bird(2300, 3, .16) : [...Array(26)].forEach((_, k) => tone(75, 52, .055, .3 * Math.sin((k + 1) / 27 * Math.PI), 'square', k * .075, amb)),
+ () => { const s = [0, 2, 4, 7, 9], b = pick5(s); for (let k = 0; k < 6; k++) { const f = 587 * 2 ** (pick5(s) / 12); tone(f, f, .32, .13, 'triangle', k * .19, amb); } tone(294 * 2 ** (b / 12), 294 * 2 ** (b / 12), .9, .07, 'sine', 0, amb); },
+ () => Math.random() < .5 ? hiss(300, 2.6, .6, 0, 900, amb, .8, 1.2) : [0, .22].forEach(t => { tone(415, 412, .15, .07, 'square', t, amb); tone(520, 517, .15, .05, 'square', t, amb); }),
+ () => { for (let k = 0; k < 3; k++) tone(1350, 850, .24, .12, 'triangle', k * .32, amb); },
+ () => { if (Math.random() < .5) bird(1700, 2, .15); else for (const [m, v] of [[1, .22], [2.4, .1], [4.1, .05]]) tone(330 * m, 329 * m, 3, v, 'sine', 0, amb); }
+];
+const pick5 = a => a[Math.random() * a.length | 0];
+function ambience() {
+  if (!ac || ac.state !== 'running') return;
+  const want = mode === 'menu' ? CH[me].stage : st, n = ac.currentTime; if (want !== bedStage) { bed?.stop(); bed = bedFor(want); bedStage = want; nextSpot = n + 1.5; }
+  put('amb', mode, m => { amb.gain.setTargetAtTime(m === 'pause' ? .15 : m === 'fight' ? .4 : .55, n, .3); crowd.gain.cancelScheduledValues(n); crowd.gain.setTargetAtTime(m === 'fight' ? CROWD : m === 'done' ? CROWD * .6 : 0, n, .4); });
+  if (n > nextSpot) { nextSpot = n + rnd(3, 7); if (on() && mode !== 'pause') SPOT[want](); }
+}
 let beat = 0, nextBeat = 0;
 const TUNE = [0, 0, 7, 5, 3, 0, 3, 5, 7, 0, 10, 7, 5, 3, 5, 3], BASS = [0, 0, 0, 0, -4, -4, -2, -2];
 function music() {
   if (!on() || mode !== 'fight') { nextBeat = 0; return; }
   if (nextBeat < ac.currentTime) nextBeat = ac.currentTime + .05;
   while (nextBeat < ac.currentTime + .15) {
-    const at = nextBeat - ac.currentTime, h = n => 220 * 2 ** (n / 12), i = beat % 16, bar = (beat >> 4) % 4;
-    if (i % 4 === 0) tone(130, 40, .13, .2, 'sine', at); if (i % 8 === 4) hiss(1800, .09, .12, at); if (i % 2) hiss(7000, .03, .05, at);
-    if (i % 2 === 0) tone(h(BASS[(beat >> 3) % 8] - 24), h(BASS[(beat >> 3) % 8] - 24), .16, .06, 'sawtooth', at);
-    if (bar !== 1 && (i % 2 === 0 || bar === 3)) tone(h(TUNE[(i + bar * 3) % 16] + 12), h(TUNE[(i + bar * 3) % 16] + 12), .1, .022, 'square', at);
+    const at = nextBeat - ac.currentTime, h = n => 220 * 2 ** (n / 12), i = beat % 16, bar = (beat >> 4) % 4, B = h(BASS[(beat >> 3) % 8] - 12), N = h(TUNE[(i + bar * 3) % 16] + 12);
+    if (i % 4 === 0) tone(150, 48, .13, .2, 'sine', at, musBus); if (i % 8 === 4) hiss(1800, .09, .15, at, 1800, musBus); if (i % 2) hiss(7000, .03, .06, at, 7000, musBus);
+    if (i % 2 === 0) tone(B, B, .16, .06, 'sawtooth', at, musBus);
+    if (bar !== 1 && (i % 2 === 0 || bar === 3)) tone(N, N, .1, .03, 'square', at, musBus);
     beat++; nextBeat += .125;
   }
 }
@@ -374,16 +450,16 @@ function fight() {
 function begin() { place(); clock = 60 * 60; phase = 'intro'; pt = 0; slow = 0; dark = 0; call('ยกที่ ' + roundNo); if (roundNo === 1 && fightNo === order.length - 1) call('บอสใหญ่!'); }
 let callT;
 function call(s, ms) { const e = $('#call'); clearTimeout(callT); e.textContent = s; e.className = ''; void e.offsetWidth; e.className = 'go'; if (ms) callT = setTimeout(() => e.textContent = '', ms); }
-function ui() { const f = mode === 'fight' || mode === 'pause'; $('#hud').hidden = !f; $('#pad').hidden = !f; $('#pz').hidden = mode !== 'fight'; $('#menu').hidden = mode !== 'menu'; $('#fs').hidden = mode !== 'menu' || !canFull; if (!f) { $('#call').textContent = ''; } $('#cb1').textContent = $('#cb2').textContent = ''; $('#turn').hidden = !(rot && mode === 'menu'); }
+function ui() { const f = mode === 'fight' || mode === 'pause'; $('#hud').hidden = !f; $('#pad').hidden = !f; $('#pz').hidden = mode !== 'fight'; $('#menu').hidden = mode !== 'menu'; $('#snd').hidden = mode !== 'menu'; $('#fs').hidden = mode !== 'menu' || !canFull; if (!f) { $('#call').textContent = ''; } $('#cb1').textContent = $('#cb2').textContent = ''; $('#turn').hidden = !(rot && mode === 'menu'); }
 
 const free = f => ['idle', 'walk', 'crouch'].includes(f.s), air = f => f.y > 0;
 function go(f, s) { f.s = s; f.t = 0; }
-function attack(f, n) { f.mv = MV[n]; f.mn = n; f.hits = 0; f.touch = 0; go(f, 'atk'); if (!f.mv.run && f.mv.d) sfx.whiff(); }
+function attack(f, n) { f.mv = MV[n]; f.mn = n; f.hits = 0; f.touch = 0; go(f, 'atk'); if (!f.mv.run && f.mv.d) sfx.whiff(f.mv.big); if ([...SPE, ...SUP].includes(n) || (f.mv.big && Math.random() < .6)) shout(f.C, 0, SUP.includes(n) ? .5 : .2, SUP.includes(n) ? .8 : .5); }
 function act(f) {
   const b = f.buf, i = f.inp; if (!b) return false; let n;
   const chain = f.s === 'atk' && f.touch && f.t >= f.mv.s + 1;
   const can = free(f) || chain;
-  if (b === 'x' && f.mt >= 100 && can && !air(f)) { f.mt = 0; f.buf = null; attack(f, f.C.sup); dark = 44; sfx.sup(); call(f.C.su, 900); return true; }
+  if (b === 'x' && f.mt >= 100 && can && !air(f)) { f.mt = 0; f.buf = null; attack(f, f.C.sup); dark = 44; sfx.sup(); cheer(.6); call(f.C.su, 900); return true; }
   if (b === 's' && can && !air(f) && f.cd <= 0 && ![...SPE, ...SUP].includes(f.s === 'atk' ? f.mn : '')) n = f.C.kind;
   else if (b === 'p' || b === 'k') {
     if (f.s === 'jump') n = b === 'p' ? 'ap' : 'ak';
@@ -409,9 +485,9 @@ function strike(a, d, m, x, y, dmg, dir) {
   d.hp = Math.max(0, d.hp - real); a.mt = Math.min(100, a.mt + (SUP.includes(a.mn) ? 0 : dmg * 1.5)); d.mt = Math.min(100, d.mt + dmg * .9); d.flash = 5; d.dir = -dir; d.buf = null; d.low = m.lv === 'low';
   const kd = m.kd || (d.hp <= 0 || air(d) || d.combo > 7 ? 6 : 0);
   if (kd) { go(d, 'fly'); d.vy = kd; d.y = Math.max(d.y, 1); d.vx = dir * Math.max(3, Math.abs(m.kb || 4)); } else { go(d, 'hit'); d.stun = m.st; d.vx = dir * m.kb; }
-  stop = m.big ? 9 : 5; shake = m.big ? 9 : 3; sfx.hit(m.big); burst(x, y, m.big ? 14 : 7, m.big ? '#ffd23f' : '#fff', m.big ? 9 : 6); pops.push({ x, y, t: 0, k: m.big ? 'B' : 'h' });
+  stop = m.big ? 9 : 5; shake = m.big ? 9 : 3; sfx.hit(m.big); if (m.big) cheer(.25); if (d.hp > 0 && (m.big || Math.random() < .35)) shout(d.C, 1, .16, .4); burst(x, y, m.big ? 14 : 7, m.big ? '#ffd23f' : '#fff', m.big ? 9 : 6); pops.push({ x, y, t: 0, k: m.big ? 'B' : 'h' });
   if (d.combo > 1) { const e = $(a.cpu ? '#cb2' : '#cb1'); e.textContent = d.combo + ' ฮิต'; clearTimeout(e.to); e.to = setTimeout(() => e.textContent = '', 1100); }
-  if (d.hp <= 0) { slow = 70; stop = 16; shake = 16; sfx.ko(); }
+  if (d.hp <= 0) { slow = 70; stop = 16; shake = 16; sfx.ko(); shout(d.C, 1, .8, .9); cheer(1); }
   return true;
 }
 const tall = f => (f.s === 'crouch' || (f.s === 'block' && f.low) || (f.s === 'atk' && f.mn === 'swp') ? 112 : 168) * f.C.size;
@@ -506,7 +582,7 @@ function step() {
   if (dark > 0) { dark--; const f = F.find(x => x.s === 'atk' && SUP.includes(x.mn)); if (f) { const P = PO[f.mv.p + 0]; for (let j = 0; j < 10; j++) f.pose[j] += (P[j] - f.pose[j]) * .3; if (tick % 2 === 0) { const a = rnd(0, 6.3); sparks.push({ x: f.x + Math.cos(a) * 110, y: 90 + Math.sin(a) * 110, vx: -Math.cos(a) * 6, vy: -Math.sin(a) * 6, l: 16, col: f.C.col, r: 5, z: 1 }); } } moveSparks(); return; }
   if (slow > 0 && slow-- && tick % 3) return;
   pt++;
-  if (phase === 'intro') { if (pt === 70) { call('ลุย!', 600); sfx.bell(); } if (pt > 84) phase = 'go'; }
+  if (phase === 'intro') { if (pt === 70) { call('ลุย!', 600); sfx.bell(); cheer(.5); } if (pt > 84) phase = 'go'; }
   const [A, B] = F;
   if (phase === 'go') {
     for (const k in PAD) A.inp[k] = +(PAD[k] || KEY[k]); if (A.inp.l && A.inp.r) A.inp.l = A.inp.r = 0;
@@ -532,7 +608,7 @@ function step() {
 }
 function moveSparks() { for (const s of sparks) { s.x += s.vx; s.y += s.vy; if (!s.z) s.vy -= .25; s.l--; } sparks = sparks.filter(s => s.l > 0); for (const p of pops) p.t++; pops = pops.filter(p => p.t < 11); }
 let winner;
-function over(w, s) { winner = w; phase = 'end'; pt = 0; if (w) w.wins++; call(w ? s : 'เสมอ!'); sfx.bell(); }
+function over(w, s) { winner = w; if (w && w.hp > 0) cheer(1); phase = 'end'; pt = 0; if (w) w.wins++; call(w ? s : 'เสมอ!'); sfx.bell(); }
 function settle() {
   const [A, B] = F;
   if (A.wins < 2 && B.wins < 2) { roundNo++; return begin(); }
@@ -576,7 +652,7 @@ function render() {
   for (const p of pops) { c.save(); c.translate(p.x, -p.y); const z = (p.k === 'B' ? 1.5 : 1) * (.5 + p.t * .09); c.scale(z, z); c.globalAlpha = 1 - p.t / 11; if (p.k === 'b') { c.strokeStyle = '#4fe3ff'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 28, 0, 7); c.stroke(); } else { for (const [r, col] of [[40, p.k === 'B' ? '#ff7b3d' : '#ffd23f'], [24, '#fff']]) { c.fillStyle = col; c.beginPath(); for (let j = 0; j < 16; j++) c.lineTo(Math.cos(j * .3927) * (j % 2 ? r * .4 : r), Math.sin(j * .3927) * (j % 2 ? r * .4 : r)); c.fill(); } } c.restore(); }
   c.restore();
 }
-const memo = {}; const put = (k, v, f) => { if (memo[k] !== v) { memo[k] = v; f(v); } };
+const put = (k, v, f) => { if (memo[k] !== v) { memo[k] = v; f(v); } };
 function hud() {
   F.forEach((f, i) => { const e = $('#s' + (i + 1)), bars = e.querySelectorAll('.bar i'); put('h' + i, (f.hp / f.C.hp).toFixed(3), v => { bars[0].style.transform = bars[1].style.transform = `scaleX(${v})`; e.classList.toggle('low', v < .28); }); put('m' + i, (f.mt / 100).toFixed(2), v => { e.querySelector('.mt i').style.transform = `scaleX(${v})`; e.classList.toggle('full', v >= 1); if (!i) $('#bx').classList.toggle('on', v >= 1); }); put('w' + i, f.wins, v => e.querySelector('.ps').innerHTML = [0, 1].map(n => `<b class="pip ${n < v ? 'on' : ''}"></b>`).join('')); });
   put('t', Math.ceil(clock / 60), v => $('#tm').textContent = v); put('cd', F[0].cd > 0, v => $('#bs').classList.toggle('cd', v));
@@ -584,7 +660,7 @@ function hud() {
 let prev = 0, acc = 0;
 function frame(now) {
   acc += Math.min(80, now - prev || 0); prev = now; let n = 0; while (acc >= 16.6 && n++ < 5) { step(); acc -= 16.667; } if (acc < 0) acc = 0;
-  render(); if (mode === 'fight') hud(); music(); requestAnimationFrame(frame);
+  render(); if (mode === 'fight') hud(); music(); ambience(); requestAnimationFrame(frame);
 }
 
 /* ---------- จอ: ถ้าถือแนวตั้ง หมุนเกมให้เป็นแนวนอนเอง ---------- */
@@ -621,6 +697,8 @@ async function full() {
 const fullUI = () => { $('#fs span').textContent = isFull() ? 'ออกจากเต็มจอ' : 'เต็มจอ'; size(); if (mode === 'pause') menuP(); };
 for (const v of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(v, fullUI);
 $('#fs').onclick = full;
+$('#snd').onclick = () => { setMute(!mute && wasOn); if (!mute) setTimeout(() => { sfx.hit(1); sndUI(); }, 250); };
+sndUI();
 $('#anyway').onclick = () => { skipTurn = true; size(); };
 
 /* ---------- ปุ่มควบคุม ---------- */
@@ -645,12 +723,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 /* ---------- เมนู ---------- */
 function dialog(html, acts) { $('#box').innerHTML = html + '<div class="line"></div>'; for (const [t, f] of acts) { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { $('#dlg').hidden = true; f(b); }; $('#box .line').append(b); } $('#dlg').hidden = false; $('#box button').focus({ preventScroll: true }); }
 function help(back) {
-  const T = touch, row = [['เดิน', T ? 'โยกจอยซ้ายขวา' : 'A D หรือลูกศร'], ['กระโดด / นั่ง', T ? 'โยกขึ้น / ลง' : 'W S หรือลูกศร'], ['ต่อย / เตะ', T ? 'ปุ่มต่อย / เตะ' : 'J / K'], ['กัน', T ? 'กดกันค้าง หรือถอยหลัง' : 'Space ค้าง หรือถอยหลัง'], ['ท่าพลัง', (T ? 'ปุ่มพลัง' : 'L') + ' หรือ ลง หน้า ต่อย'], ['ไม้ตาย', (T ? 'ปุ่มไม้ตาย' : 'I') + ' เมื่อเกจฟ้าเต็ม'], ['อัปเปอร์คัต / กวาดขา', 'นั่ง + ต่อย / เตะ'], ['คอมโบ', 'ต่อย ต่อย เตะ พลัง']];
+  const T = touch, row = [['เดิน', T ? 'โยกจอยซ้ายขวา' : 'A D หรือลูกศร'], ['กระโดด / นั่ง', T ? 'โยกขึ้น / ลง' : 'W S หรือลูกศร'], ['ต่อย / เตะ', T ? 'ปุ่มต่อย / เตะ' : 'J / K'], ['กัน', T ? 'กดกันค้าง หรือถอยหลัง' : 'Space ค้าง หรือถอยหลัง'], ['ท่าพลัง', (T ? 'ปุ่มพลัง' : 'L') + ' หรือ ลง หน้า ต่อย'], ['ไม้ตาย', (T ? 'ปุ่มไม้ตาย' : 'I') + ' เมื่อเกจฟ้าเต็ม'], ['อัปเปอร์คัต / กวาดขา', 'นั่ง + ต่อย / เตะ'], ['คอมโบ', 'ต่อย ต่อย เตะ พลัง'], ...(T ? [['ไม่ได้ยินเสียง', 'แตะปุ่มเสียง ปิดโหมดเงียบ เพิ่มเสียงเครื่อง']] : [])];
   dialog(`<h2>วิธีเล่น</h2><dl>${row.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`, [['เข้าใจแล้ว', back]]);
 }
 function pause() { if (mode !== 'fight') return; mode = 'pause'; drop(); ui(); menuP(); }
 function resume() { $('#dlg').hidden = true; mode = 'fight'; ui(); }
-function menuP() { dialog('<h2>พักยก</h2>', [['สู้ต่อ', resume], ['วิธีเล่น', () => help(menuP)], [mute ? 'เปิดเสียง' : 'ปิดเสียง', () => { mute = !mute; try { localStorage.fightMute = mute ? '1' : '0'; } catch {} menuP(); }], ...(canFull ? [[isFull() ? 'ออกจากเต็มจอ' : 'เต็มจอ', full]] : []), ['เลิกสู้', menu]]); }
+function menuP() { dialog('<h2>พักยก</h2>', [['สู้ต่อ', resume], ['วิธีเล่น', () => help(menuP)], [mute ? 'เปิดเสียง' : 'ปิดเสียง', () => { setMute(!mute); menuP(); }], ...(canFull ? [[isFull() ? 'ออกจากเต็มจอ' : 'เต็มจอ', full]] : []), ['เลิกสู้', menu]]); }
 $('#pz').onclick = pause;
 function menu() { mode = 'menu'; drop(); ui(); }
 function arcade() { order = [0, 1, 2, 3, 4].map(s => { const q = CH.map((_, i) => i).filter(i => i !== me && CH[i].stage === s); return s === 4 ? q[q.length - 1] : q[Math.random() * q.length | 0]; }); const last = order.pop(); order.sort(() => Math.random() - .5); order.push(last); fightNo = 0; fight(); }
@@ -666,7 +744,11 @@ document.fonts?.ready.then(() => { stages.length = 0; }); setMe(0); setLv(sl); s
 const hot = window.claude?.hot, boot = s => { if (s?.order?.length) { setMe(s.me); setLv(s.lvl); order = s.order; fightNo = s.fightNo; fight(); } };
 hot?.snapshot?.(() => mode === 'menu' ? {} : { me, lvl, order, fightNo });
 if (hot?.ready) hot.ready(boot); else boot(hot?.data);
-/*TEST*/
+// ไอคอนหน้าจอโฮม: ถ้ามีเวอร์ชันใหม่ โหลดให้เองตอนอยู่หน้าแรก
+const VER = '9da05fa6'; let fresh = null;
+const look = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(v => { fresh = v.v !== VER && !location.search.includes(v.v) ? v.v : null; swap(); }).catch(() => {});
+const swap = () => { if (fresh && mode === 'menu') location.replace('./?' + fresh); };
+look(); setInterval(swap, 2000); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
 requestAnimationFrame(frame);
 }
 </script>
