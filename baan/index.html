@@ -146,7 +146,7 @@ svg{display:block;overflow:visible}
 </style>
 </head>
 <body>
-<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261224-0334)</noscript>
+<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261224-0644)</noscript>
 <div id="app">
   <header id="hud"></header>
   <main id="stage"><svg id="st" aria-hidden="true"></svg><div id="fx"></div></main>
@@ -154,6 +154,38 @@ svg{display:block;overflow:visible}
 </div>
 <div id="over" hidden></div>
 <script>
+/* ---------- ตัวนับคนเล่น (GoatCounter) ----------
+   ไม่ใช้คุกกี้ ไม่ส่งข้อมูลส่วนตัว ส่งแค่ชื่อเหตุการณ์ที่เขียนไว้ในโค้ด ห้ามส่งข้อความที่ผู้เล่นพิมพ์
+   นับเฉพาะเว็บจริง ไม่นับตอนทดสอบ และถ้าส่งไม่ได้ เกมต้องเล่นต่อได้ตามปกติ
+   เครื่องของเราเอง: เปิดลิงก์เกมที่ลงท้ายด้วย #toggle-goatcounter เพื่อปิดหรือเปิดการนับ
+   GC.hit(ชื่อ) นับทุกครั้ง, GC.once(ที่จำ, ชื่อ) นับครั้งเดียวต่อการเล่น 1 รอบ */
+const GC = (() => {
+  const URL_ = 'https://aumvasu.goatcounter.com/count', GAP = 400, HOST = 'vasuudomsub-stack.github.io'; // เซิร์ฟเวอร์รับได้ 4 ครั้งต่อวินาที
+  let off = true, q = [], busy = 0, from = '';
+  const guard = f => { try { return f(); } catch { } };
+  guard(() => {
+    if (location.hash === '#toggle-goatcounter') { const stop = localStorage.getItem('skipgc') !== 't'; stop ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc'); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => alert(stop ? 'ปิดการนับบนเครื่องนี้แล้ว' : 'เปิดการนับบนเครื่องนี้แล้ว'), 300); }
+  });
+  guard(() => { off = location.hostname !== HOST || self !== top || !!navigator.webdriver; });
+  guard(() => { if (localStorage.getItem('skipgc') === 't') off = true; });
+  guard(() => { // มาจากแอปไหน เก็บแค่ชื่อแอปหรือชื่อเว็บ
+    const h = document.referrer ? new URL(document.referrer).hostname : '', s = h + ' ' + navigator.userAgent;
+    from = /facebook\.|FBAN|FBAV|FB_IAB/.test(s) ? 'Facebook' : /tiktok|musical_ly|Bytedance/i.test(s) ? 'TikTok' : /instagram/i.test(s) ? 'Instagram' : /youtube\./.test(s) ? 'YouTube' : /line\.me| Line\//.test(s) ? 'LINE' : h === HOST ? '' : h;
+  });
+  const send = o => guard(() => {
+    const u = URL_ + '?' + new URLSearchParams({ ...o, r: from, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+    if (!navigator.sendBeacon?.(u)) new Image().src = u;
+  });
+  const next = () => { if (!q.length) { busy = 0; return; } busy = 1; send(q.shift()); setTimeout(next, GAP); };
+  const add = o => { if (off || q.length > 40) return; q.push(o); if (!busy) next(); };
+  guard(() => {
+    document.addEventListener('visibilitychange', () => { if (document.hidden) while (q.length) send(q.shift()); }); // ก่อนปิดหน้า ส่งที่ค้างให้หมด
+    const page = () => add({ p: location.pathname.replace(/index\.html$/, ''), t: document.title });
+    if (!document.hidden) page(); else { const f = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', f); page(); }; document.addEventListener('visibilitychange', f); }
+  });
+  const hit = name => add({ p: name, t: name, e: 'true', ns: 'true' }), once = (o, name) => { if (!o) return; const m = o.gc ||= {}; if (m[name]) return; m[name] = 1; hit(name); };
+  return { hit, once };
+})();
 const { character, CAST, headBase, face, OL, Sk } = (() => {
 // Character drawing library for บ้านมันนี่ (SVG strings). Head centre at (0,0).
 const OL = '#16161c', SKIN = '#F5CFAE', SKIN_SH = '#E7B48F';
@@ -543,6 +575,7 @@ const AC = {
   shake: 0
 };
 async function action(cfg) {
+  const nm = KIND[cfg.kind]?.[0]; if (nm) GC.hit(`บ้านมันนี่ | ด่าน ${nm} เริ่ม`);
   panel.innerHTML = ''; fxl.innerHTML = '';
   const cv = document.createElement('canvas'); cv.id = 'ac'; stage.append(cv); AC.cv = cv; AC.x = cv.getContext('2d'); AC.on = true; AC.parts = []; AC.pops = []; AC.shake = 0; AC.cfg = cfg; layout();
   const G = { t: 0, px: V.W / 2, py: V.H / 2, down: false, done: false, hint: t => { const e = $('.hb p', panel); if (e && e.textContent !== t) e.textContent = t; }, prog: p => { const e = $('.pg i', panel); if (e) e.style.width = clamp(p * 100, 0, 100) + '%'; }, list: h => { const e = $('.ls', panel); if (e) e.innerHTML = h; } };
@@ -559,7 +592,7 @@ async function action(cfg) {
   await new Promise(ok => { let last = performance.now(); const f = n => { let dt = Math.min(.034, Math.max(0, (n - last) / 1000)) * slow; last = n; if (ready > 0) { ready -= dt / slow; if (ready <= 0) { go.remove(); if (G.down && cfg.kind !== 'walk') cfg.tap?.(G, G.px, G.py); } draw(); } else if (over.hidden) { const reps = window.FAST || 1; for (let i = 0; i < reps && !G.done && over.hidden; i++) { G.t += dt; window.BOT?.(G, cfg); cfg.update(G, dt); AC.shake = Math.max(0, AC.shake - dt); AC.step(dt); if (WHY[cfg.kind] && !store.d.why?.[cfg.kind]) { if (whyT > 0) { whyT -= dt; if (whyT <= 0) { (store.d.why ||= {})[cfg.kind] = 1; store.save(); G.down = false; whyCard(cfg.kind, cfg); } } else { const b = WHY[cfg.kind][0](G, cfg); if (b > bad0) whyT = .55; bad0 = b; } } } draw(); } if (G.done) ok(); else requestAnimationFrame(f); }; requestAnimationFrame(f); });
   Mus.fast = false; await wait(350);
   for (const z of [stage, panel]) z.removeEventListener('pointerdown', dn); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); for (const z of [stage, panel]) z.removeEventListener('touchstart', ts); for (const q of ['touchend', 'touchcancel']) removeEventListener(q, tc); stage.removeEventListener('touchmove', tm);
-  cv.remove(); AC.on = false; AC.cfg = null; document.body.classList.remove('action'); layout(); store.d.played = 1; return G;
+  cv.remove(); AC.on = false; AC.cfg = null; document.body.classList.remove('action'); layout(); store.d.played = 1; if (nm) GC.hit(`บ้านมันนี่ | ด่าน ${nm} จบ`); return G;
 }
 const K = () => clamp(V.H / 1000, .66, 1.05), kk = (icons, t) => `<div><span>${icons.map(k => ic(k)).join('')}</span>${/หลบ/.test(t) ? '<i class="no">✕</i> ' : /เก็บ!|รับ/.test(t) ? '<i class="ok">✓</i> ' : ''}${t}</div>`;
 const fillR = (x, col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
@@ -836,8 +869,8 @@ function opt(q, list) {
 async function playS() {
   const t = bookS(); drawHud(); Mus.on = true;
   if (S.step === 0) { popup(`<small>เล่นเป็น${t.name} · ภาค ${S.p2 ? 2 : 1}</small>${faceIc(S.st, 'happy', '')}<h2>${t.title}</h2><p>${t.goal}</p><button class="big">เริ่มเล่น</button>`, 'chap'); snd('tada'); await press('.big'); unpop(); await t.intro(); await coach('s_' + recK(), t.teach); }
-  while (S.step < S.plan.length) { const c = t.ch[S.step]; store.d.run = JSON.stringify(S); store.save(); drawHud(); const v = q => typeof q === 'function' ? q() : q; popup(`<small>ตอนที่ ${S.step + 1} จาก ${t.ch.length}</small>${ic(c.i)}<h2>${v(c.t)}</h2><p>${v(c.s)}</p><button class="big">เริ่มตอนนี้</button>`, 'chap'); snd('pop'); await press('.big'); unpop(); await c.run(); S.step++; S.night = 0; }
-  const e = await t.last(), rec = ((store.d.st ||= {})[recK()] ||= []), first = !rec.includes(e); if (first) rec.push(e); store.d.know = 1; if (!S.p2) (store.d.fin ||= {})[S.st] = e; store.d.run = null; store.save(); await resultS(e, first);
+  while (S.step < S.plan.length) { const c = t.ch[S.step]; count('รายคน ถึงตอนที่ ' + (S.step + 1)); store.d.run = JSON.stringify(S); store.save(); drawHud(); const v = q => typeof q === 'function' ? q() : q; popup(`<small>ตอนที่ ${S.step + 1} จาก ${t.ch.length}</small>${ic(c.i)}<h2>${v(c.t)}</h2><p>${v(c.s)}</p><button class="big">เริ่มตอนนี้</button>`, 'chap'); snd('pop'); await press('.big'); unpop(); await c.run(); S.step++; S.night = 0; }
+  const e = await t.last(); count('เล่นจบ'); count('จบเรื่อง ' + whoN()); const rec = ((store.d.st ||= {})[recK()] ||= []), first = !rec.includes(e); if (first) rec.push(e); store.d.know = 1; if (!S.p2) (store.d.fin ||= {})[S.st] = e; store.d.run = null; store.save(); await resultS(e, first);
 }
 async function resultS(k, first) {
   const who = S.st, t = bookS(), rk = recK(), e = t.ends[k], n = store.d.st[rk].length, N = Object.keys(t.ends).length, more = !S.p2 && ST2[who], redo = S.p2 && k !== 'win'; snd('tada');
@@ -1457,7 +1490,7 @@ const END = {
 };
 function verdict() { const n = Object.keys(S.sl).length, d = S.m - S.j; if (n === 6) return 'full'; if (S.items.stall) return 'stall'; if (Object.keys(S.sec).length >= 4) return 'open'; if (S.ch.c >= 2 && !S.ch.b) return 'why'; if (S.m < 42 && S.j < 74) return 'edge'; if (S.m > 54 && d > -9) return 'worry'; if (d < (S.fair ? -56 : -44)) return 'pay'; return 'mid'; }
 const LINKS = [['เพจ Facebook', 'https://www.facebook.com/profile.php?id=61562043214273'], ['TikTok @aumvasu', 'https://www.tiktok.com/@aumvasu'], ['YouTube', 'https://youtube.com/@vasuudomsub']];
-async function ending() { store.d.know = 1; store.save();
+async function ending() { count('เล่นจบ'); count('จบเรื่อง ' + whoN()); store.d.know = 1; store.save();
   S.month = 'สิ้นปี'; drawHud(); S.night = 1; scene('home', { grandpa: [.1, 'happy', { s: .72 }], planning: [.3, 'happy', { s: .72 }], coin: [.5, 'happy', { s: .72 }], money: [.7, 'happy', { s: .72 }], grandma: [.9, 'happy', { s: .72 }] }); const n = Object.keys(S.sl).length;
   await say('planning', 'happy', n > 3 ? 'ดูสิ! หน้า "แผนอนาคต" ของเราไม่ว่างแล้ว' : 'ยังเติมไม่ครบทุกช่อง แต่ปีนี้เราได้เริ่มวางแผนแล้ว'); await say('money', 'happy', 'ไม่เป็นไรน่า~ ปีหน้าเรามาเติมต่อด้วยกัน', { act: 'jump' });
   const k = verdict(), first = !store.d.ends.includes(k); if (first) store.d.ends.push(k); store.d.run = null; store.save();
@@ -1488,10 +1521,12 @@ async function album() { popup(`<h2>สมุดสะสม</h2><p class="em">�
 
 /* ---------- หน้าแรกและลำดับเกม ---------- */
 async function lowCheck() { if (S.m < 16 && !S.lowM) { S.lowM = 1; scene('home', { grandpa: [.14, 'normal', { s: .72 }], planning: [.36, 'worried', { s: .72 }], money: [.62, 'sweat', { s: .72 }], coin: [.86, 'happy', { s: .72 }] }); await say('money', 'sweat', 'เงินใกล้หมดแล้ว เย็นนี้มีบะหมี่ซองเดียว ต้องแบ่งกัน 5 คน'); await say('coin', 'happy', 'ผมขอน้ำซุปครับ!', { act: 'jump' }); gain(6, 0); } if (S.j < 18 && !S.lowJ) { S.lowJ = 1; scene('home', { planning: [.25, 'normal'], money: [.75, 'normal'] }); await nar('ช่วงนี้ทุกคนเครียด ไม่ค่อยมีใครคุยกันเลย'); await say('money', 'happy', 'มาเล่นซ่อนแอบกันไหม? จะได้หายเครียด!', { act: 'jump' }); gain(0, 8); } }
+const count = t => GC.once(S, 'บ้านมันนี่ | ' + t), whoN = () => S.st ? `${bookS().name} ภาค ${S.p2 ? 2 : 1}` : 'ทั้งครอบครัว'; // นับครั้งเดียวต่อ 1 รอบ แม้ปิดแล้วกลับมาเล่นต่อ
 async function play() {
+  if (S.step === 0) { count('เริ่มเล่น'); count('เลือก ' + whoN()); }
   if (S.st) return playS();
   drawHud(); Mus.on = true; if (S.step === 0) await EV.intro();
-  while (S.step < S.plan.length) { const k = S.plan[S.step]; store.d.run = JSON.stringify(S); store.save(); S.month = TITLES[k]; drawHud(); S.aim = 0; await chapter(k); await EV[k](); sawEv(k); if (S.aim && !S.sl[S.aim]) toast(`ช่อง <b>${SLOT[S.aim][0]}</b> ยังว่างอยู่`); await lowCheck(); S.step++; S.night = 0; }
+  while (S.step < S.plan.length) { const k = S.plan[S.step]; count('ครอบครัว ถึงเรื่องที่ ' + (S.step + 1)); store.d.run = JSON.stringify(S); store.save(); S.month = TITLES[k]; drawHud(); S.aim = 0; await chapter(k); await EV[k](); sawEv(k); if (S.aim && !S.sl[S.aim]) toast(`ช่อง <b>${SLOT[S.aim][0]}</b> ยังว่างอยู่`); await lowCheck(); S.step++; S.night = 0; }
   await ending();
 }
 function home() {

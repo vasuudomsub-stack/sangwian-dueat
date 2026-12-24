@@ -164,6 +164,40 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 <section id="res" class="col scr" hidden><img alt=""><div class="row"><button class="big" id="again">เอาใหม่!</button><button class="sml" id="save">บันทึกรูป</button><button class="sml" id="copy">คัดลอกผล</button><button class="sml" id="home">เปลี่ยนตัว</button></div></section>
 </main>
 <script>
+/* ---------- ตัวนับคนเล่น (GoatCounter) ----------
+   ไม่ใช้คุกกี้ ไม่ส่งข้อมูลส่วนตัว ส่งแค่ชื่อเหตุการณ์ที่เขียนไว้ในโค้ด ห้ามส่งข้อความที่ผู้เล่นพิมพ์
+   นับเฉพาะเว็บจริง ไม่นับตอนทดสอบ และถ้าส่งไม่ได้ เกมต้องเล่นต่อได้ตามปกติ
+   เครื่องของเราเอง: เปิดลิงก์เกมที่ลงท้ายด้วย #toggle-goatcounter เพื่อปิดหรือเปิดการนับ
+   GC.hit(ชื่อ) นับทุกครั้ง, GC.once(ที่จำ, ชื่อ) นับครั้งเดียวต่อการเล่น 1 รอบ */
+const GC = (() => {
+  const URL_ = 'https://aumvasu.goatcounter.com/count', GAP = 400, HOST = 'vasuudomsub-stack.github.io'; // เซิร์ฟเวอร์รับได้ 4 ครั้งต่อวินาที
+  let off = true, q = [], busy = 0, from = '';
+  const guard = f => { try { return f(); } catch { } };
+  guard(() => {
+    if (location.hash === '#toggle-goatcounter') { const stop = localStorage.getItem('skipgc') !== 't'; stop ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc'); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => alert(stop ? 'ปิดการนับบนเครื่องนี้แล้ว' : 'เปิดการนับบนเครื่องนี้แล้ว'), 300); }
+  });
+  guard(() => { off = location.hostname !== HOST || self !== top || !!navigator.webdriver; });
+  guard(() => { if (localStorage.getItem('skipgc') === 't') off = true; });
+  guard(() => { // มาจากแอปไหน เก็บแค่ชื่อแอปหรือชื่อเว็บ
+    const h = document.referrer ? new URL(document.referrer).hostname : '', s = h + ' ' + navigator.userAgent;
+    from = /facebook\.|FBAN|FBAV|FB_IAB/.test(s) ? 'Facebook' : /tiktok|musical_ly|Bytedance/i.test(s) ? 'TikTok' : /instagram/i.test(s) ? 'Instagram' : /youtube\./.test(s) ? 'YouTube' : /line\.me| Line\//.test(s) ? 'LINE' : h === HOST ? '' : h;
+  });
+  const send = o => guard(() => {
+    const u = URL_ + '?' + new URLSearchParams({ ...o, r: from, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+    if (!navigator.sendBeacon?.(u)) new Image().src = u;
+  });
+  const next = () => { if (!q.length) { busy = 0; return; } busy = 1; send(q.shift()); setTimeout(next, GAP); };
+  const add = o => { if (off || q.length > 40) return; q.push(o); if (!busy) next(); };
+  guard(() => {
+    document.addEventListener('visibilitychange', () => { if (document.hidden) while (q.length) send(q.shift()); }); // ก่อนปิดหน้า ส่งที่ค้างให้หมด
+    const page = () => add({ p: location.pathname.replace(/index\.html$/, ''), t: document.title });
+    if (!document.hidden) page(); else { const f = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', f); page(); }; document.addEventListener('visibilitychange', f); }
+  });
+  const hit = name => add({ p: name, t: name, e: 'true', ns: 'true' }), once = (o, name) => { if (!o) return; const m = o.gc ||= {}; if (m[name]) return; m[name] = 1; hit(name); };
+  return { hit, once };
+})();
+</script>
+<script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, TAU = Math.PI * 2;
@@ -403,9 +437,10 @@ const MODS = [
 function start(i) {
   const k = CH[i]; sel = i; store.last = i; keep(); G = { k, mod: { id: '' }, I: k.I, live: k.live, save: k.save, inv: 0, risk: 0, leg: 0, quake: 0, debt: k.debt, joy: k.joy, umb: i === 4 ? 2 : 0, year: 0, cash: 0, hist: [], inc: 1, streak: 0, best: 0, used: new Set(), al: { save: 0, inv: 0, risk: 0, leg: 0, umb: 0, joy: 0, debt: 0 }, bad: { scam: 0, spend: 0, debt: 0, panic: 0, health: 0, plan: 0 }, ok: 0, n: 0, boss: 0, mods: [...MODS].sort(() => Math.random() - .5) };
   const e = store.heir; G.gen = (e?.gen || 0) + 1; if (e) { G.save += G.I * e.r; }
+  GC.hit('ชีวิตนี้ต้องรอด | เริ่มเล่น'); GC.hit('ชีวิตนี้ต้องรอด | เลือก ' + k.name);
   jobs = []; tut('run', nextYear);
 }
-function nextYear() { G.year++; G.quake = 0; G.mod = G.year === 1 ? { id: '', t: 'ปีที่ 1', d: '' } : G.mods.pop(); scene(Math.min(G.year - 1, 4)); beginRun(); render(0); gate(G.year > 1 ? G.mod.t : 'ปีที่ 1', G.year > 1 ? `ปีที่ ${G.year} ${G.mod.d}` : `เก็บเงินให้มากที่สุดใน 25 วินาที`, 'เริ่มวิ่ง!'); sfx.swish(); }
+function nextYear() { G.year++; GC.hit('ชีวิตนี้ต้องรอด | ถึงปีที่ ' + G.year); G.quake = 0; G.mod = G.year === 1 ? { id: '', t: 'ปีที่ 1', d: '' } : G.mods.pop(); scene(Math.min(G.year - 1, 4)); beginRun(); render(0); gate(G.year > 1 ? G.mod.t : 'ปีที่ 1', G.year > 1 ? `ปีที่ ${G.year} ${G.mod.d}` : `เก็บเงินให้มากที่สุดใน 25 วินาที`, 'เริ่มวิ่ง!'); sfx.swish(); }
 const FEV = 26, SPD = [['ช้า', .78], ['ปกติ', 1], ['ซิ่ง', 1.5]];
 function beginRun(boss) {
   show('hud'); mode = 'run'; const y = G.year, k = G.k; dist = 0; parts = []; pops = []; bullets = [];
@@ -466,6 +501,7 @@ function touch(o) {
 }
 /* ---------- บอส ---------- */
 function bossOn(kind) {
+  GC.hit('ชีวิตนี้ต้องรอด | ถึงบอส ' + (kind === 'debt' ? 'ปีศาจดอกเบี้ย' : 'เจ๊ปลอม'));
   const debt = kind === 'debt', hp = debt ? 96 + Math.min(34, G.debt / G.I * 30) : 58; R.dur = debt ? 32 : 26; R.v = (debt ? 18 : 15) * SPD[store.spd ?? 1][1]; R.arm = Math.min(4, Math.floor(G.save / (G.I * .1)));
   R.boss = { kind, hp, max: hp, x: 0, t: 0, atk: 2.6, coin: 1.6, cx: 0, int: 7, hurt: 0, dead: 0, in: 0 }; scene(5);
   R.boss.in = 1; tut('boss', () => gate(debt ? 'ปีศาจดอกเบี้ย!' : 'เจ๊ปลอม จอมตุ๋น!', debt ? (R.arm ? `เงินฉุกเฉินเป็นเกราะ ${R.arm} ชั้น เก็บเหรียญปาใส่มัน!` : 'ไม่มีเงินฉุกเฉิน จึงไม่มีเกราะ เก็บเหรียญปาใส่มัน!') : 'เก็บเหรียญเพื่อปาใส่ หลบของป้ายแดง!', 'สู้!')); sfx.roar();
@@ -656,6 +692,7 @@ const TYPES = { save: ['สายกระปุกเหล็ก', 'เงิ�
 const WEAK = { scam: 'ระวังมิจฉาชีพให้มากขึ้น หยุดคิดก่อนโอน', spend: 'ของลดราคาคือจุดอ่อน ลองรอ 24 ชั่วโมงก่อนซื้อ', debt: 'หนี้ดอกแพงกัดเงินไปเยอะ ใช้เงินสำรองก่อนกู้', panic: 'อารมณ์พาซื้อขาย วางแผนไว้ก่อนตลาดแกว่ง', health: 'ลืมดูแลตัวเอง งบพักผ่อนก็คือแผน', plan: 'แบ่งเงินให้ครบทุกก้อน ก่อนมันหายไปเอง' };
 let last = null;
 function over(why) {
+  GC.hit(why ? 'ชีวิตนี้ต้องรอด | แพ้กลางทาง ' + (why === 'burn' ? 'หมดไฟ' : 'หนี้ท่วม') : 'ชีวิตนี้ต้องรอด | เล่นจบ');
   const goal = G.k.goal * G.I, n = net(), p = n / goal, g = why ? 'F' : p >= 1.15 && G.leg >= G.I * .12 ? 'S' : p >= 1 ? 'A' : p >= .65 ? 'B' : p >= .3 ? 'C' : 'D'; const tot = Object.values(G.al).reduce((a, b) => a + b, 0) || 1, top = Object.entries(G.al).sort((a, b) => b[1] - a[1])[0], ty = TYPES[top[1] / tot > .38 ? top[0] : 'mix'], wk = Object.entries(G.bad).sort((a, b) => b[1] - a[1])[0];
   if (!G.hist.length || !why) G.hist.push(n); store.best = store.best || {}; const ord = 'FDCBAS'; const nb = !store.best[G.k.id] || ord.indexOf(g) > ord.indexOf(store.best[G.k.id]); if (nb) store.best[G.k.id] = g; delete store.heir; if (!why && G.leg > 0) store.heir = { r: Math.min(.2, .05 + G.leg / G.I * .4), from: G.k.name, gen: G.gen }; keep();
   last = { g, n, goal, p, ty, why, wk: wk[1] >= 1 ? WEAK[wk[0]] : 'แทบไม่มีจุดอ่อน ลองตัวละครที่ยากขึ้นไหม', head: why === 'burn' ? 'หมดไฟซะก่อน!' : why === 'broke' ? 'หนี้ท่วมหัว!' : g === 'S' ? 'ส่งต่อถึงรุ่นหน้า!' : p >= 1 ? 'รอดแบบเท่ๆ!' : p >= .3 ? 'รอดแบบเฉียดๆ' : 'รอดแบบกระเป๋าแฟบ' };

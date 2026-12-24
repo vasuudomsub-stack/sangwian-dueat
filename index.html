@@ -130,6 +130,40 @@ h1{margin:0;font:italic 800 clamp(28px,11cqh,58px)/1.15 Kanit;color:#fff}
   <div id="turn" hidden>หมุนมือถือเป็นแนวนอนเพื่อเล่น</div>
 </div>
 <script>
+/* ---------- ตัวนับคนเล่น (GoatCounter) ----------
+   ไม่ใช้คุกกี้ ไม่ส่งข้อมูลส่วนตัว ส่งแค่ชื่อเหตุการณ์ที่เขียนไว้ในโค้ด ห้ามส่งข้อความที่ผู้เล่นพิมพ์
+   นับเฉพาะเว็บจริง ไม่นับตอนทดสอบ และถ้าส่งไม่ได้ เกมต้องเล่นต่อได้ตามปกติ
+   เครื่องของเราเอง: เปิดลิงก์เกมที่ลงท้ายด้วย #toggle-goatcounter เพื่อปิดหรือเปิดการนับ
+   GC.hit(ชื่อ) นับทุกครั้ง, GC.once(ที่จำ, ชื่อ) นับครั้งเดียวต่อการเล่น 1 รอบ */
+const GC = (() => {
+  const URL_ = 'https://aumvasu.goatcounter.com/count', GAP = 400, HOST = 'vasuudomsub-stack.github.io'; // เซิร์ฟเวอร์รับได้ 4 ครั้งต่อวินาที
+  let off = true, q = [], busy = 0, from = '';
+  const guard = f => { try { return f(); } catch { } };
+  guard(() => {
+    if (location.hash === '#toggle-goatcounter') { const stop = localStorage.getItem('skipgc') !== 't'; stop ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc'); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => alert(stop ? 'ปิดการนับบนเครื่องนี้แล้ว' : 'เปิดการนับบนเครื่องนี้แล้ว'), 300); }
+  });
+  guard(() => { off = location.hostname !== HOST || self !== top || !!navigator.webdriver; });
+  guard(() => { if (localStorage.getItem('skipgc') === 't') off = true; });
+  guard(() => { // มาจากแอปไหน เก็บแค่ชื่อแอปหรือชื่อเว็บ
+    const h = document.referrer ? new URL(document.referrer).hostname : '', s = h + ' ' + navigator.userAgent;
+    from = /facebook\.|FBAN|FBAV|FB_IAB/.test(s) ? 'Facebook' : /tiktok|musical_ly|Bytedance/i.test(s) ? 'TikTok' : /instagram/i.test(s) ? 'Instagram' : /youtube\./.test(s) ? 'YouTube' : /line\.me| Line\//.test(s) ? 'LINE' : h === HOST ? '' : h;
+  });
+  const send = o => guard(() => {
+    const u = URL_ + '?' + new URLSearchParams({ ...o, r: from, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+    if (!navigator.sendBeacon?.(u)) new Image().src = u;
+  });
+  const next = () => { if (!q.length) { busy = 0; return; } busy = 1; send(q.shift()); setTimeout(next, GAP); };
+  const add = o => { if (off || q.length > 40) return; q.push(o); if (!busy) next(); };
+  guard(() => {
+    document.addEventListener('visibilitychange', () => { if (document.hidden) while (q.length) send(q.shift()); }); // ก่อนปิดหน้า ส่งที่ค้างให้หมด
+    const page = () => add({ p: location.pathname.replace(/index\.html$/, ''), t: document.title });
+    if (!document.hidden) page(); else { const f = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', f); page(); }; document.addEventListener('visibilitychange', f); }
+  });
+  const hit = name => add({ p: name, t: name, e: 'true', ns: 'true' }), once = (o, name) => { if (!o) return; const m = o.gc ||= {}; if (m[name]) return; m[name] = 1; hit(name); };
+  return { hit, once };
+})();
+</script>
+<script>
 {
 const $ = s => document.querySelector(s), app = $('#app'), cv = $('#cv'), c = cv.getContext('2d');
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), RAD = Math.PI / 180;
@@ -613,9 +647,9 @@ function settle() {
   const [A, B] = F;
   if (A.wins < 2 && B.wins < 2) { roundNo++; return begin(); }
   mode = 'done'; ui(); const win = A.wins >= 2;
-  if (win && fightNo === order.length - 1) { dialog(`<h2>${A.C.name} คือแชมป์!</h2><p>ผ่านครบ 5 สนามในระดับ${LV[lvl].n}แล้ว${lvl < 2 ? ' กล้าลองระดับถัดไปไหม' : ' ไม่มีใครเหลือให้สู้อีก'}</p>`, lvl < 2 ? [['ลองระดับ' + LV[lvl + 1].n, () => { setLv(lvl + 1); arcade(); }], ['หน้าแรก', menu]] : [['หน้าแรก', menu]]); sfx.bell(); }
-  else if (win) { fightNo++; const n = CH[order[fightNo]]; dialog(`<h2>ชนะ!</h2><p>คู่ที่ ${fightNo + 1} จาก ${order.length}: ${n.name}<br>${n.about}<br>สนาม: ${PLACE[n.stage]}</p>`, [['สู้ต่อ', fight], ['หน้าแรก', menu]]); }
-  else dialog(`<h2>แพ้ ${B.C.name}</h2><p>กดกันค้างไว้เมื่อโดนบุก แล้วสวนตอนอีกฝ่ายออกท่าพลาด</p>`, [['สู้ใหม่', fight], ['หน้าแรก', menu]]);
+  if (win && fightNo === order.length - 1) { GC.hit('ศึกสังเวียนเดือด | เล่นจบ เป็นแชมป์'); dialog(`<h2>${A.C.name} คือแชมป์!</h2><p>ผ่านครบ 5 สนามในระดับ${LV[lvl].n}แล้ว${lvl < 2 ? ' กล้าลองระดับถัดไปไหม' : ' ไม่มีใครเหลือให้สู้อีก'}</p>`, lvl < 2 ? [['ลองระดับ' + LV[lvl + 1].n, () => { setLv(lvl + 1); arcade(); }], ['หน้าแรก', menu]] : [['หน้าแรก', menu]]); sfx.bell(); }
+  else if (win) { fightNo++; GC.hit('ศึกสังเวียนเดือด | ผ่านถึงคู่ที่ ' + (fightNo + 1)); const n = CH[order[fightNo]]; dialog(`<h2>ชนะ!</h2><p>คู่ที่ ${fightNo + 1} จาก ${order.length}: ${n.name}<br>${n.about}<br>สนาม: ${PLACE[n.stage]}</p>`, [['สู้ต่อ', fight], ['หน้าแรก', menu]]); }
+  else GC.hit('ศึกสังเวียนเดือด | แพ้คู่ที่ ' + (fightNo + 1)), dialog(`<h2>แพ้ ${B.C.name}</h2><p>กดกันค้างไว้เมื่อโดนบุก แล้วสวนตอนอีกฝ่ายออกท่าพลาด</p>`, [['สู้ใหม่', fight], ['หน้าแรก', menu]]);
 }
 
 /* ---------- วาดเฟรม ---------- */
@@ -741,7 +775,7 @@ function resume() { $('#dlg').hidden = true; mode = 'fight'; ui(); }
 function menuP() { dialog('<h2>พักยก</h2>', [['สู้ต่อ', resume], ['วิธีเล่น', () => help(menuP)], [mute ? 'เปิดเสียง' : 'ปิดเสียง', () => { setMute(!mute); menuP(); }], ...(canFull ? [[isFull() ? 'ออกจากเต็มจอ' : 'เต็มจอ', full]] : []), ['เลิกสู้', menu]]); }
 $('#pz').onclick = pause;
 function menu() { mode = 'menu'; drop(); ui(); }
-function arcade() { order = [0, 1, 2, 3, 4].map(s => { const q = CH.map((_, i) => i).filter(i => i !== me && CH[i].stage === s); return s === 4 ? q[q.length - 1] : q[Math.random() * q.length | 0]; }); const last = order.pop(); order.sort(() => Math.random() - .5); order.push(last); fightNo = 0; fight(); }
+function arcade() { order = [0, 1, 2, 3, 4].map(s => { const q = CH.map((_, i) => i).filter(i => i !== me && CH[i].stage === s); return s === 4 ? q[q.length - 1] : q[Math.random() * q.length | 0]; }); const last = order.pop(); order.sort(() => Math.random() - .5); order.push(last); fightNo = 0; GC.hit('ศึกสังเวียนเดือด | เริ่มเล่น'); GC.hit('ศึกสังเวียนเดือด | เลือก ' + CH[me].name); fight(); }
 $('#go').onclick = arcade; $('#how').onclick = () => help(() => {});
 $('#who').innerHTML = CH.map((C, i) => `<button data-i="${i}"><canvas width="200" height="160"></canvas>${C.name}</button>`).join('');
 document.querySelectorAll('#who canvas').forEach((k, i) => { const g = k.getContext('2d'), C = CH[i]; g.fillStyle = SKY[C.stage][1]; g.fillRect(0, 0, 200, 160); g.fillStyle = SKY[C.stage][2]; g.beginPath(); g.arc(100, 110, 78, 0, 7); g.fill(); g.translate(86, { mok: 452, sing: 440 }[C.id] || 432); g.scale(2.1 / C.size, 2.1 / C.size); drawFighter(g, C, [6, 0, 30, 120, 10, 135, 26, -6, -18, -40]); });
@@ -755,7 +789,7 @@ const hot = window.claude?.hot, boot = s => { if (s?.order?.length) { setMe(s.me
 hot?.snapshot?.(() => mode === 'menu' ? {} : { me, lvl, order, fightNo });
 if (hot?.ready) hot.ready(boot); else boot(hot?.data);
 // ไอคอนหน้าจอโฮม: ถ้ามีเวอร์ชันใหม่ โหลดให้เองตอนอยู่หน้าแรก
-const VER = 'd12a7c01'; let fresh = null;
+const VER = 'dcedae71'; let fresh = null;
 const look = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(v => { fresh = v.v !== VER && !location.search.includes(v.v) ? v.v : null; swap(); }).catch(() => {});
 const swap = () => { if (fresh && mode === 'menu') location.replace('./?' + fresh); };
 look(); setInterval(swap, 2000); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });

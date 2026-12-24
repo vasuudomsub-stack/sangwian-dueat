@@ -132,6 +132,39 @@ p{margin:0}
 <div id="app"><div id="art"></div><div id="panel"></div></div>
 <script>
 'use strict';
+/* ---------- ตัวนับคนเล่น (GoatCounter) ----------
+   ไม่ใช้คุกกี้ ไม่ส่งข้อมูลส่วนตัว ส่งแค่ชื่อเหตุการณ์ที่เขียนไว้ในโค้ด ห้ามส่งข้อความที่ผู้เล่นพิมพ์
+   นับเฉพาะเว็บจริง ไม่นับตอนทดสอบ และถ้าส่งไม่ได้ เกมต้องเล่นต่อได้ตามปกติ
+   เครื่องของเราเอง: เปิดลิงก์เกมที่ลงท้ายด้วย #toggle-goatcounter เพื่อปิดหรือเปิดการนับ
+   GC.hit(ชื่อ) นับทุกครั้ง, GC.once(ที่จำ, ชื่อ) นับครั้งเดียวต่อการเล่น 1 รอบ */
+const GC = (() => {
+  const URL_ = 'https://aumvasu.goatcounter.com/count', GAP = 400, HOST = 'vasuudomsub-stack.github.io'; // เซิร์ฟเวอร์รับได้ 4 ครั้งต่อวินาที
+  let off = true, q = [], busy = 0, from = '';
+  const guard = f => { try { return f(); } catch { } };
+  guard(() => {
+    if (location.hash === '#toggle-goatcounter') { const stop = localStorage.getItem('skipgc') !== 't'; stop ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc'); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => alert(stop ? 'ปิดการนับบนเครื่องนี้แล้ว' : 'เปิดการนับบนเครื่องนี้แล้ว'), 300); }
+  });
+  guard(() => { off = location.hostname !== HOST || self !== top || !!navigator.webdriver; });
+  guard(() => { if (localStorage.getItem('skipgc') === 't') off = true; });
+  guard(() => { // มาจากแอปไหน เก็บแค่ชื่อแอปหรือชื่อเว็บ
+    const h = document.referrer ? new URL(document.referrer).hostname : '', s = h + ' ' + navigator.userAgent;
+    from = /facebook\.|FBAN|FBAV|FB_IAB/.test(s) ? 'Facebook' : /tiktok|musical_ly|Bytedance/i.test(s) ? 'TikTok' : /instagram/i.test(s) ? 'Instagram' : /youtube\./.test(s) ? 'YouTube' : /line\.me| Line\//.test(s) ? 'LINE' : h === HOST ? '' : h;
+  });
+  const send = o => guard(() => {
+    const u = URL_ + '?' + new URLSearchParams({ ...o, r: from, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+    if (!navigator.sendBeacon?.(u)) new Image().src = u;
+  });
+  const next = () => { if (!q.length) { busy = 0; return; } busy = 1; send(q.shift()); setTimeout(next, GAP); };
+  const add = o => { if (off || q.length > 40) return; q.push(o); if (!busy) next(); };
+  guard(() => {
+    document.addEventListener('visibilitychange', () => { if (document.hidden) while (q.length) send(q.shift()); }); // ก่อนปิดหน้า ส่งที่ค้างให้หมด
+    const page = () => add({ p: location.pathname.replace(/index\.html$/, ''), t: document.title });
+    if (!document.hidden) page(); else { const f = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', f); page(); }; document.addEventListener('visibilitychange', f); }
+  });
+  const hit = name => add({ p: name, t: name, e: 'true', ns: 'true' }), once = (o, name) => { if (!o) return; const m = o.gc ||= {}; if (m[name]) return; m[name] = 1; hit(name); };
+  return { hit, once };
+})();
+
 /* ---------- เนื้อเรื่อง ---------- 
  k = สายของผู้เล่น: d นักสืบ, h ใจดี, s กันไว้ก่อน, b กล้าลอง
  tr = ความไว้ใจที่เปลี่ยน, need = ต้องไว้ใจเท่าไรถึงจะยอม, rev = เบาะแสนี้ทำให้เห็นพายุไหนล่วงหน้า */
@@ -793,6 +826,7 @@ function home() {
   on('.cl, .fc', b => enter(+b.dataset.c));
 }
 function note(t, i = 'chat') { $('#got')?.remove(); A.insertAdjacentHTML('beforeend', `<div id="got"><div class="note pop">${ic(i)}<span>${t}</span></div></div>`); }
+const count = t => GC.once(S, 'นักวางแผนฝัน | ' + t); // นับครั้งเดียวต่อการเริ่มเคส 1 ครั้ง
 function enter(i) {
   if (!save.how && !Object.keys(save.c).length) return howto(() => enter(i), 0, 1);
   C = CASES[i]; S = save.c[C.id] ||= fresh(C); look(C);
@@ -806,6 +840,7 @@ function again() {
   on('#a', () => { S.route = []; S.bag = []; plan(); }); on('#b', () => { S.tea = Math.max(S.tea, 3); room(); }); on('#c', () => { save.c[C.id] = null; delete save.c[C.id]; S = save.c[C.id] = fresh(C); for (const [a, b, k] of C.carry || []) if (save.found[a + ':' + b]) S.cl.push(k); keep(); intro(0); });
 }
 function intro(i) {
+  if (!i) { count('เริ่มเล่น'); count('เลือก ' + C.name); }
   cur = () => { A.innerHTML = roomSVG(C, 'ok') + hud(); bindHud(); intro(i); };
   shell('room'); const [m, t] = C.intro[i]; if (!i) { A.innerHTML = roomSVG(C, m) + hud(); bindHud(); } setMood(m);
   N.innerHTML = `<h2>${C.job}</h2>` + sayBox(C.name, 0, 1) + '<div class="row"><button class="go tap">ต่อไป</button></div>'; type($('#say p'), t);
@@ -817,6 +852,7 @@ const now = (t, x = '') => `<div class="now"><b>${t}</b>${x}</div>`; // แถ�
 const teaUI = () => `<span class="tea" aria-label="ถามได้อีก ${S.tea} ครั้ง">${Array.from({ length: Math.max(6, S.tea) }, (_, i) => `<span class="${i < S.tea ? 'f' : ''}">${ic('cup')}</span>`).join('')}</span>`;
 const topicDone = (t, i) => { const u = S.used[i] || []; return u.length >= t.o.length || t.o.every((o, k) => u.includes(k) || (o.clue && S.cl.includes(o.clue)) || (!o.clue && t.o.some((x, j) => x.clue && u.includes(j)))); };
 function room(msg) {
+  count('ขั้น 1 ถามและสืบ');
   cur = () => room();
   shell('room'); N.onclick = null; mood = msg?.m || 'ok'; A.innerHTML = roomSVG(C, mood, !msg && S.tea > 0) + hud(); bindHud();
   if (msg) { // จออ่านคำตอบ
@@ -853,6 +889,7 @@ const pairOf = (a, b) => C.ins.find(i => i.p.some(p => { const q = p.split('+');
 const openPair = () => { for (const i of C.ins) if (!S.ins.includes(i.id)) for (const p of i.p) { const q = p.split('+'); if (q.every(x => S.cl.includes(x))) return q; } };
 const canLink = () => !!openPair();
 function board() {
+  count('ขั้น 2 จับคู่เบาะแส');
   cur = () => board(); helped = 0;
   shell('board'); mood = 'ok'; pick = []; A.innerHTML = `<div class="board">${S.cl.map(k => { const c = C.clues[k]; return `<button class="clue" data-k="${k}">${ic(c.ic)}<span>${c.from ? `<em>จากเคส${c.from}</em>` : ''}${c.t}</span></button>`; }).join('')}</div>` + hud(); bindHud(() => room());
   drawN(); on('.clue', b => {
@@ -871,6 +908,7 @@ function drawN(msg) {
   on('#hint', () => { const q = openPair(); helped = Math.min(2, helped + 1); $$('.clue').forEach(x => x.classList.toggle('tipc', q.slice(0, helped).includes(x.dataset.k))); $('.clue.tipc')?.scrollIntoView({ block: 'nearest' }); $('.now b').textContent = helped === 1 ? 'ใบขอบเหลืองเกี่ยวกับอีกใบหนึ่ง ใบไหนนะ' : 'สองใบขอบเหลืองนี้แหละ ลองแตะดู'; });
 }
 function cause() {
+  count('ขั้น 3 บอกต้นเหตุ');
   cur = cause;
   shell('room'); A.innerHTML = roomSVG(C, 'ok') + hud(); bindHud(() => board()); mood = 'ok';
   N.innerHTML = now(`คุณคิดว่าปัญหาของ${C.name}คืออะไร`) + C.causes.map((c, i) => `<button class="op" data-i="${i}">${c.t}</button>`).join('');
@@ -899,6 +937,7 @@ const feel = () => { const g = room4() - strain(); return g < 0 ? ['shy', 'แ�
 const meet = id => { const h = C.nodes[id].hz, k = h.filter(x => S.known.includes(x)); return k.length ? 'อาจเจอ: ' + k.map(x => C.haz[x].n).join(' และ ') + (k.length < h.length ? ' และเรื่องที่ยังไม่รู้' : '') : 'ยังไม่รู้ว่าจะเจออะไร'; };
 const ASKS = ['เริ่มจากอะไรดี', 'แล้วทำอะไรต่อ', 'สุดท้ายไปให้ถึงอะไร'];
 function plan(k) {
+  count('ขั้น 4 วางแผน');
   S.route = S.route.filter(vis); S.route.forEach((n, i) => { if (!(C.edges[i ? S.route[i - 1] : 's'] || []).includes(n)) S.route.length = i; });
   if (k == null) k = S.route.length; k = Math.min(k, S.route.length); if (k > 2) return pack();
   cur = () => plan(k); shell('wiz'); N.onclick = null; const pre = S.route.slice(0, k), last = pre[k - 1], g = room4() - pre.reduce((s, n) => s + C.nodes[n].st, 0); mood = k ? (g < 0 ? 'worry' : 'joy') : 'ok';
@@ -927,6 +966,7 @@ function resolve(c, route, bag, cap) { // คืนเหตุการณ์�
   const d = route[2], end = hit > 1 ? 4 : d === 'b3' ? 2 : d === 'c3' ? 3 : route[1] === 'b2' && !bad.b2 ? 1 : 0; return { ev, hit, end };
 }
 function walk() {
+  count('ขั้น 5 ลองแผน');
   shell('plan'); S.runs++; const r = resolve(C, S.route, S.bag, room4());
   if (S.runs <= 3) { S.bag.forEach(k => C.items[k].safe && sty('s', .8)); S.route.forEach(n => (C.nodes[n].st >= 3 || ['b1', 'c2', 'b3'].includes(n)) && sty('b', .8)); if (S.route.includes('b2')) sty('b', .5); if (r.end === 4) sty('b', .4); } keep();
   A.innerHTML = mapHTML() + hud(false); $('#bk').remove(); bindHud(); 
@@ -941,6 +981,7 @@ function walk() {
   next();
 }
 function finish(r) {
+  if (r.end === 4) count('แผนล้มครั้งแรก'); else { count('เล่นจบ'); count('จบเรื่อง ' + C.name); }
   const k = C.id + r.end, first = !save.ends[k], clean = r.end !== 4 && !r.hit; save.ends[k] = Math.max(save.ends[k] || 0, clean ? 2 : 1); if (r.end === 4) { S.tr = Math.min(5, S.tr + 1); S.tea = Math.min(6, S.tea + 3); } keep();
   r.end === 4 ? sfx.sad() : sfx.win(); ending(k, { r, first, clean });
 }
