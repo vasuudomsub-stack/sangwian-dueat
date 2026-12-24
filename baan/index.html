@@ -126,6 +126,16 @@ svg{display:block;overflow:visible}
 .nk{align-self:center;font-family:Kanit;font-weight:700;font-size:1rem;background:var(--gold);border:.14rem solid var(--ol);border-radius:1rem;padding:.05rem .8rem}
 .kd{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}.land .kd{grid-template-columns:repeat(10,1fr)}.kd div{display:grid;justify-items:center;text-align:center;border:.14rem dashed #b9a987;border-radius:.7rem;padding:.25rem .1rem;background:rgba(255,255,255,.75)}.kd .y{border:.16rem solid var(--ol);background:#FFF1B8}.kd svg{width:2rem;height:2.1rem}.kd div:not(.y) svg{filter:brightness(0);opacity:.28}.kd small{font-size:.8rem;line-height:1.2}
 
+/* ปุ่มเลือก ป้ายจำนวนครั้ง และตัวสอนเล่น */
+.ch{gap:.45rem;padding-right:.45rem}.ch b{font-size:1.12rem;line-height:1.25;text-wrap:balance}.ch small{font-size:.9rem;display:block;line-height:1.25}.ch .n{font-size:.82rem;line-height:1.2;text-align:center;border-radius:.7rem;padding:.12rem .4rem;min-width:4.2rem}
+.lun{position:absolute;left:50%;bottom:.4rem;transform:translateX(-50%);display:flex;align-items:center;gap:.35rem;white-space:nowrap;background:#FFFDF5;border:.14rem solid var(--ol);border-radius:1rem;padding:.05rem .7rem .05rem .4rem;font-family:Kanit;font-weight:500;font-size:1rem}.lun b{font-weight:700}.lun svg{width:1.6rem;height:1.6rem}
+#toast{position:absolute;z-index:4;display:grid;justify-items:center;gap:.25rem;padding-top:.4rem;pointer-events:none}#toast div{background:var(--ol);color:#fff;border-radius:1rem;padding:.15rem .9rem;font-family:Kanit;font-weight:500;font-size:1.1rem;display:flex;gap:.9rem;animation:pop .22s}#toast b{margin:0 .1em}#toast div:has(b){gap:.25rem}#toast .u{color:#8CE0A4}#toast .d{color:#FFA59B}
+#over.sp{background:none;animation:none}.coach{position:absolute;inset:0}.spot{position:absolute;border-radius:1.1rem;border:.2rem solid var(--gold);box-shadow:0 0 0 200vmax rgba(22,22,28,.68);animation:spt 1s ease-in-out infinite alternate}@keyframes spt{to{border-color:#fff}}
+.card{position:absolute;width:min(20rem,calc(100% - 1rem));background:#fff;border:var(--b);border-radius:1.2rem;padding:.7rem .9rem .9rem;display:grid;gap:.4rem}.card h3{font-family:Kanit;font-weight:700;font-size:1.4rem;line-height:1.3;color:var(--orange)}.card p{font-size:1.2rem;line-height:1.45;text-wrap:pretty}
+.land .mn{grid-template-columns:repeat(4,1fr)}
+.card h3{display:flex;align-items:center;gap:.5rem}.card h3 svg{width:2.9rem;height:2.8rem;flex:none}.kk i{font-style:normal;font-weight:700;font-size:1.2rem}.kk .ok{color:#1c7a45}.kk .no{color:#b3261e}.ch .n{min-width:3.9rem}
+.nb1{white-space:nowrap}.mn .big:last-child:nth-child(4){grid-column:1/3}.land .mn .big:last-child:nth-child(4){grid-column:auto}
+
 </style>
 </head>
 <body>
@@ -423,8 +433,10 @@ function gain(m, j) { // ยิ่งสูงยิ่งเพิ่มยา�
   if (m > 0) m *= 1 - clamp(S.m - 55, 0, 45) / 60; if (j > 0) j *= 1 - clamp(S.j - 50, 0, 50) / 53;
   S.m = clamp(S.m + m, 3, 100); S.j = clamp(S.j + j, 3, 100);
   for (const [k, d, v] of [['m', m, S.m], ['j', j, S.j]]) { const g = $('.ga.' + k, hud); if (!g) continue; $('i', g).style.width = v + '%'; if (d) { const u = document.createElement('span'); u.className = 'up' + (d < 0 ? ' d' : ''); u.textContent = (d > 0 ? '▲' : '▼').repeat(Math.abs(d) > 9 ? 3 : Math.abs(d) > 4 ? 2 : 1); g.append(u); setTimeout(() => u.remove(), 1500); } }
+  const ar = d => (d > 0 ? '▲' : '▼').repeat(Math.abs(d) > 9 ? 3 : Math.abs(d) > 4 ? 2 : 1), l = [['เงิน', m], ['ความสุข', j]].filter(x => x[1]).map(([t, d]) => `<span class="${d < 0 ? 'd' : 'u'}">${t} ${ar(d)}</span>`).join(''); if (l) toast(l);
   snd(m + j >= 0 ? 'up' : 'down');
 }
+function toast(h) { let b = $('#toast'); if (!b) { b = document.createElement('div'); b.id = 'toast'; app.append(b); } const r = stage.getBoundingClientRect(); b.style.cssText = `left:${r.left}px;width:${r.width}px;top:${r.top}px`; const d = document.createElement('div'); d.innerHTML = h; b.append(d); while (b.children.length > 2) b.firstChild.remove(); setTimeout(() => d.remove(), 3200 * (window.SPEED || 1)); }
 
 /* ---------- เวทีและนักแสดง ---------- */
 let actors = {};
@@ -455,21 +467,24 @@ const nar = (t, o) => say(null, 0, t, o);
 // ตัวเลือก: a = ไม่เป็นไรน่า~  b = เดี๋ยวก่อนนะ!  c = ทำไมล่ะ?  race = มันนี่กำลังพูด ต้องขวางให้ทัน
 function choose(q, a, b, c, race) {
   return new Promise(ok => {
-    panel.innerHTML = `<div class="ask">${race && !store.d.raced ? 'แตะปุ่มม่วงเพื่อห้าม หรือปล่อยให้พูดจบก็ได้' : q}</div><div class="chs"></div>`; const box = $('.chs', panel); let done = false, raf;
-    const end = k => { if (done) return; done = true; cancelAnimationFrame(raf); if (race) { store.d.raced = 1; store.save(); } $$('.ch', panel).forEach(x => x.disabled = true); if (k === 'b') S.wait--; if (k === 'c') S.why--; S.ch[k]++; ok(k); };
-    const add = (k, who, name, sub, col, n) => { const x = document.createElement('button'); x.className = 'ch' + (n === 0 ? ' out' : ''); x.dataset.k = k; x.style.setProperty('--c', col); x.innerHTML = `${faceIc(who, k === 'a' ? 'happy' : k === 'b' ? (n === 0 ? 'sweat' : 'shocked') : 'normal')}<span class="tx"><b>${name}</b><small>${n === 0 ? (k === 'b' ? 'แพลนนิ่งเสียงแหบแล้ว' : 'เหรียญหมดคำถามแล้ว') : sub}</small></span>${n > 0 ? `<span class="n">เหลือ ${n}</span>` : ''}`; box.append(x); return x; };
+    panel.innerHTML = `<div class="ask">${q}</div><div class="chs"></div>`; const box = $('.chs', panel); let done = false, raf; const aim = AIM[S.plan[S.step]]?.(), timed = race && store.d.know;
+    if (aim && !S.sl[aim]) { const l = document.createElement('div'); l.className = 'lun'; l.innerHTML = `${ic(SLOT[aim][1])}<span>มีลุ้นช่อง <b>${SLOT[aim][0]}</b></span>`; fxl.append(l); }
+    const end = k => { if (done) return; done = true; cancelAnimationFrame(raf); S.aim = aim; if (k !== 'a') toast(k === 'b' ? `ให้แพลนนิ่งห้าม ใช้ได้อีก <b>${S.wait - 1}</b> ครั้ง` : `ให้เหรียญถาม ใช้ได้อีก <b>${S.why - 1}</b> ครั้ง`); $$('.ch', panel).forEach(x => x.disabled = true); if (k === 'b') S.wait--; if (k === 'c') S.why--; S.ch[k]++; ok(k); };
+    const add = (k, who, name, sub, col, n) => { const x = document.createElement('button'); x.className = 'ch' + (n === 0 ? ' out' : ''); x.dataset.k = k; x.style.setProperty('--c', col); x.innerHTML = `${faceIc(who, k === 'a' ? 'happy' : k === 'b' ? (n === 0 ? 'sweat' : 'shocked') : 'normal')}<span class="tx"><b>${sub}</b><small>${n === 0 ? 'รอบนี้ใช้ครบ 2 ครั้งแล้ว' : `${WC[who][0]}: ${name}`}</small></span><span class="n">${n === undefined ? 'กดได้<br>ไม่จำกัด' : n ? `ใช้ได้อีก<br>${n} ครั้ง` : 'หมด<br>แล้ว'}</span>`; box.append(x); return x; };
     add('a', 'money', 'ไม่เป็นไรน่า~', a, '#FFD9C2').onclick = () => { snd('pop'); end('a'); };
     const B = add('b', 'planning', 'เดี๋ยวก่อนนะ!', b, '#DCCBF5', S.wait);
     const C = c === null ? {} : add('c', 'coin', 'ทำไมล่ะ?', c || 'ให้เหรียญถาม', '#FFF1B8', S.why); C.onclick = () => { if (!S.why) { snd('down'); sfx('…นึกไม่ออก', .5, .3); return; } snd('pop'); end('c'); };
     const hit = () => { if (done) return; if (!S.wait) { snd('down'); sfx('แค่ก… แค่ก…', .5, .3, '#DCCBF5'); return; } if (race && bub) { done = true; cancelAnimationFrame(raf); const r2 = bub.getBoundingClientRect(), s = stage.getBoundingClientRect(), y = document.createElement('div'); y.className = 'rb pu'; y.textContent = 'เดี๋ยวก่อนนะ!'; y.style.left = (r2.left - s.left + r2.width / 2) + 'px'; y.style.top = s.height + 'px'; fxl.append(y); y.getBoundingClientRect(); y.style.top = (r2.top - s.top + r2.height / 2) + 'px'; setTimeout(() => { snd('bonk'); sfx('โป๊ก!', clamp((r2.left - s.left + r2.width / 2) / s.width, .25, .75), .35, '#F5C842', { lines: 1, quake: 1 }); bub.classList.add('off'); done = false; }, 200 * (window.SPEED || 1)); setTimeout(() => { y.remove(); bub?.remove(); end('b'); }, 900 * (window.SPEED || 1)); } else { snd('pop'); end('b'); } };
     B.onclick = hit; let y0; B.addEventListener('pointerdown', e => { y0 = e.clientY; }); B.addEventListener('pointermove', e => { if (y0 !== undefined && y0 - e.clientY > 34) { y0 = undefined; hit(); } });
-    let bub; if (race) { const goal = document.createElement('div'); goal.className = 'goal'; goal.innerHTML = race[1]; bub = document.createElement('div'); bub.className = 'rb'; bub.textContent = race[0]; fxl.append(goal, bub); let t = 0, last = performance.now(); const D = store.d.raced ? 13 : 19; const f = n => { if (done) return; const dt = Math.min(.1, (n - last) / 1000); last = n; if (over.hidden) t += dt / (window.SPEED || 1); bub.style.left = 26 + 56 * Math.min(1, t / D) + '%'; if (t >= D) { snd('bill'); bub.remove(); goal.remove(); end('a'); return; } raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
-  }).then(k => { fxl.querySelectorAll('.goal,.rb').forEach(x => x.remove()); return k; });
+    let bub; if (race) { const goal = document.createElement('div'); goal.className = 'goal'; goal.innerHTML = race[1]; bub = document.createElement('div'); bub.className = 'rb'; bub.textContent = race[0]; fxl.append(goal, bub); let t = 0, last = performance.now(); const D = 15; const f = n => { if (done) return; const dt = Math.min(.1, (n - last) / 1000); last = n; if (over.hidden) t += dt / (window.SPEED || 1); const lo = (bub.offsetWidth / 2 + 8) / stage.clientWidth * 100; bub.style.left = lo + (82 - lo) * Math.min(1, t / D) + '%'; if (!timed) return; if (t >= D) { snd('bill'); bub.remove(); goal.remove(); end('a'); return; } raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
+    coachChoice(timed, c !== null);
+  }).then(k => { fxl.querySelectorAll('.goal,.rb,.lun').forEach(x => x.remove()); return k; });
 }
 const $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const btns = (...l) => new Promise(ok => { const d = document.createElement('div'); d.className = 'chs'; l.forEach((t, i) => { const b = document.createElement('button'); b.className = 'big' + (i ? ' s' : ''); b.textContent = t; b.onclick = () => { snd('pop'); ok(i); }; d.append(b); }); panel.append(d); });
 
 /* ---------- สมุด ---------- */
+const AIM = { chair: () => 'debt', sea: () => 'dream', ride: () => 'protect', school: () => S.debt ? 'debt' : 'reserve', elder: () => 'elder', note: () => 'dream', jars: () => 'coin', scam: () => 'elder' }; // เหตุการณ์นี้มีลุ้นช่องไหน
 const SLOT = { debt: ['หนี้ไม่ค้าง', 'card'], reserve: ['เงินสำรองฉุกเฉิน', 'bag'], protect: ['ความคุ้มครอง', 'shield'], elder: ['ปู่ย่าอุ่นใจ', 'tin'], coin: ['เหรียญรู้จักเก็บเงิน', 'piggy'], dream: ['ความฝันของบ้าน', 'star'] };
 const bookHTML = (sl, neu) => `<h2>แผนอนาคต</h2><p class="em">${Object.keys(sl).length ? `เติมแล้ว ${Object.keys(sl).length} จาก 6 ช่อง` : 'หน้านี้ว่างมาตั้งแต่ซื้อสมุด'}</p><div class="sl">${Object.entries(SLOT).map(([k, v]) => `<div class="${sl[k] ? 'y' : ''} ${neu === k ? 'new' : ''}">${sl[k] ? ic(v[1]) : ''}<span>${sl[k] ? v[0] : '…'}</span></div>`).join('')}</div>`;
 const popup = (html, cls = 'nb') => { over.innerHTML = `<div class="${cls}">${html}</div>`; over.hidden = false; }, unpop = () => { over.hidden = true; over.innerHTML = ''; };
@@ -477,7 +492,23 @@ const press = q => new Promise(ok => { $$(q, over).forEach((b, i) => b.onclick =
 async function book(neu) { popup(bookHTML(S.sl, neu) + `<button class="big">${neu ? 'ได้มาอีกช่อง!' : 'ว่างจริงด้วย'}</button>`); snd(neu ? 'tada' : 'slap'); await press('.big'); unpop(); }
 async function fill(k) { if (S.sl[k]) return; S.sl[k] = 1; drawHud(); await book(k); }
 async function secret(k, text) { if (S.sec[k]) return; S.sec[k] = 1; if (!store.d.sec.includes(k)) store.d.sec.push(k); store.save(); sfx('ความลับหลุด!', .5, .3, '#F5C842', { lines: 1 }); snd('tada'); await nar(`<b>ความลับของ${WC[k][0]}:</b> ${text}`); }
-async function menuBook() { popup(bookHTML(S.sl) + `<div class="mn"><button class="big s" data-i="0">เล่นต่อ</button><button class="big s" data-i="1">เสียง: ${mute ? 'ปิด' : 'เปิด'}</button><button class="big s" data-i="2">หน้าแรก</button></div>`); const i = await press('.big'); if (i === 1) { setMute(); unpop(); return menuBook(); } if (i === 2) return location.reload(); unpop(); }
+async function menuBook() { popup(bookHTML(S.sl) + `<div class="mn"><button class="big s" data-i="0">เล่นต่อ</button><button class="big s" data-i="3">วิธีเล่น</button><button class="big s" data-i="1">เสียง: ${mute ? 'ปิด' : 'เปิด'}</button><button class="big s" data-i="2">หน้าแรก</button></div>`); const i = await press('.big'); if (i === 1) { setMute(); unpop(); return menuBook(); } if (i === 2) return location.reload(); unpop(); if (i === 3) await howTo(); }
+
+/* ---------- สอนเล่นทีละอย่าง: ส่องไฟที่ของจริงบนจอ ---------- */
+async function coach(key, steps) {
+  if (!store.d.co) store.d.co = {}; if (store.d.co[key]) return; store.d.co[key] = 1; store.save();
+  for (let i = 0; i < steps.length; i++) {
+    const [q, h, t, f] = steps[i]; if (!$(q)) continue; popup(`<div class="spot"></div><div class="card"><h3>${f ? faceIc(...f) : ''}${h}</h3><p>${t.replace(' กดปุ่มนี้', ' <span class="nb1">กดปุ่มนี้</span>')}</p><button class="big">${i < steps.length - 1 ? 'ต่อไป' : 'เข้าใจแล้ว'}</button></div>`, 'coach'); over.classList.add('sp');
+    const put = () => { const el = $(q), sp = $('.spot', over), cd = $('.card', over); if (!el || !cd) return; const r = el.getBoundingClientRect(), c = cd.getBoundingClientRect(), H = innerHeight, W = innerWidth, g = 12; sp.style.cssText = `left:${r.left - 5}px;top:${r.top - 5}px;width:${r.width + 10}px;height:${r.height + 10}px`;
+      let y = r.bottom + g + 5, x = r.left + r.width / 2 - c.width / 2; if (y + c.height > H - 8) y = r.top - g - 5 - c.height; if (y < 8) { y = clamp(r.top + r.height / 2 - c.height / 2, 8, H - c.height - 8); x = r.left > W - r.right ? r.left - g - c.width : r.right + g; } cd.style.left = clamp(x, 8, W - c.width - 8) + 'px'; cd.style.top = y + 'px'; };
+    put(); addEventListener('resize', put); const iv = setInterval(put, 200); await press('.big'); removeEventListener('resize', put); clearInterval(iv); over.classList.remove('sp'); unpop();
+  }
+}
+async function coachChoice(timed, hasC) {
+  await coach('ab', [['.ch[data-k=a]', 'ปุ่มของมันนี่', '"ตามใจผมสิ! ไม่เป็นไรน่า~" กดปุ่มนี้ได้ไม่จำกัด', ['money', 'happy', '']], ['.ch[data-k=b]', 'ปุ่มของแพลนนิ่ง', '"เดี๋ยวก่อนนะ! ฉันช่วยห้ามให้" แต่ห้ามได้แค่ 2 ครั้งต่อรอบ เก็บไว้ใช้กับเรื่องสำคัญ', ['planning', 'shocked', '']], ['.lun', 'ช่องในสมุดที่มีลุ้น', 'เลือกแบบไหนก็เล่นต่อได้ ไม่มีแพ้กลางทาง ลองเลือกเลย!']]);
+  if (hasC) await coach('c', [['.ch[data-k=c]', 'ปุ่มของเหรียญ', '"ทำไมล่ะ? ผมขอถามหน่อย" ถามแล้วเรื่องมักพลิก แต่ถามได้แค่ 2 ครั้งต่อรอบ', ['coin', 'think', '']]]);
+  if (timed) await coach('race', [['.goal', 'รอบนี้มันนี่ใจร้อน!', 'ถ้าคำพูดเลื่อนมาถึงรูปนี้ <span class="nb1">มันนี่</span>จะทำตามใจเลย รีบเลือกก่อนนะ']]);
+}
 function setMute() { mute = !mute; store.d.mute = mute; store.save(); if (mg) mg.gain.value = mute ? 0 : .8; }
 async function aum(text, note, btn = 'เข้าใจแล้ว', n = 1) { snd('tada'); popup(`<div class="bub"><p>${text}</p>${note ? `<small>${note}</small>` : ''}</div><img src="aum-${n}.webp" alt="คุณอั้ม วสุ อุดมทรัพย์"><div class="tag"><div class="nm"><b>อั้ม วสุ อุดมทรัพย์</b>ที่ปรึกษาการเงิน AFPT, FChFP, IP</div><button class="big">${btn}</button></div>`, 'aum' + (n > 1 ? ' two' : '')); await press('.big'); unpop(); }
 /* ---------- เครื่องฉากแอคชั่น (canvas ทับเวที) ---------- */
@@ -516,7 +547,7 @@ async function action(cfg) {
   for (const z of [stage, panel]) z.removeEventListener('pointerdown', dn); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); stage.removeEventListener('touchmove', tm);
   cv.remove(); AC.on = false; AC.cfg = null; document.body.classList.remove('action'); layout(); store.d.played = 1; return G;
 }
-const K = () => clamp(V.H / 1000, .66, 1.05), kk = (icons, t) => `<div><span>${icons.map(k => ic(k)).join('')}</span>${t}</div>`;
+const K = () => clamp(V.H / 1000, .66, 1.05), kk = (icons, t) => `<div><span>${icons.map(k => ic(k)).join('')}</span>${/หลบ/.test(t) ? '<i class="no">✕</i> ' : /เก็บ|รับ/.test(t) ? '<i class="ok">✓</i> ' : ''}${t}</div>`;
 const fillR = (x, col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
 const wob = (t, f = 9, a = .07) => Math.sin(t * f) * a;
 
@@ -648,14 +679,14 @@ const EV = {
     await book(); act('planning', 'jump'); sfx('โป๊ะแตก!', .62, .32, '#F5C842', { lines: 1 }); snd('bonk'); enter('money', .5, 'happy', { from: -.4 }); move('coin', .16); move('planning', .84);
     await say('money', 'happy', 'ไม่เป็นไรน่า~ ยังมีเวลาอีกทั้งปี', { o: { planning: 'shocked' } });
     S.night = 0;
-    await nar('คุณคือเสียงในหัวของบ้านนี้ ช่วยเลือก ช่วยวิ่ง แล้วเติมหน้าว่างให้ได้มากที่สุด');
+    await nar('คุณเป็นคนช่วยบ้านนี้ตัดสินใจ ตั้งแต่ ม.ค. ถึง ธ.ค.'); await coach('goal', [['#nbB', 'เป้าหมายของเกม', 'พาบ้านนี้ให้รอดครบปี และเติมสมุดให้ครบ 6 ช่อง เลขตรงนี้คือช่องที่เติมแล้ว'], ['.ga.m', 'เงินในบ้าน', 'ขึ้นหรือลงตามที่คุณเลือก อย่าให้ใกล้หมด'], ['.ga.j', 'ความสุขของบ้าน', 'ถ้าเอาแต่ประหยัด แถบนี้จะลด ดูให้สมดุลทั้งสองแถบ']]);
   },
   async chair() {
     S.items.chair = 1; scene('home', { money: [.28, 'happy', { body: { bags: true } }], grandma: [.6, 'normal'] }); act('money', 'jump');
     await say('money', 'happy', 'แต่นแต๊น! เก้าอี้นวด ของขวัญให้แม่!');
     move('grandma', .78, 40); await say('grandma', 'happy', 'ออออื้อหืออออ สั่นถึงฟันปลอมเลยยย', { act: 'shake', snd: 'purr', fx: 'ครืดดดด' });
     face$('money', 'sweat');
-    const k = await choose('มันนี่จะรูดบัตร แล้วจ่ายขั้นต่ำ เอาไงดี?', 'รูดเลย จ่ายขั้นต่ำไปก่อน', 'จับบัตรไปแช่แข็ง', null, ['ไม่เป็นไรน่า~ รูดเลย!', ic('card')]);
+    const k = await choose('มันนี่จะรูดบัตร แล้วจ่ายขั้นต่ำ เอาไงดี?', 'รูดบัตร จ่ายขั้นต่ำ', 'จับบัตรไปแช่แข็ง', null, ['ไม่เป็นไรน่า~ รูดเลย!', ic('card')]);
     if (k === 'a') {
       S.debt = 1; await gain(-6, 13); enter('grandpa', .5, 'happy', { from: 1.4 }); move('grandma', .5); move('grandpa', .8, 40);
       await say('money', 'happy', 'รูดปรื๊ด! ความสุขของแม่ รอไม่ได้หรอก', { snd: 'bill', fx: 'ติ๊ด!' });
@@ -676,7 +707,7 @@ const EV = {
     await say('grandpa', 'normal', 'พ่ออยากไปทะเลสักที ก่อนเข่าจะไม่ไหว', { fx: 'กร๊อบ!', at: [.25, .7] });
     await say('planning', 'worried', 'แต่เดือนนี้รายจ่ายเยอะมากเลยค่ะพ่อ');
     await say('grandpa', 'happy', 'ไม่เป็นไร… พ่อดูทะเลในปฏิทินก็ได้');
-    const k = await choose('ปู่ยิ้ม แต่ตาแอบมองปฏิทิน', 'ไปทะเลกันเลย!', 'เก็บเงินก่อน ไว้ปีหน้า', 'ให้เหรียญถามเรื่องเข่าปู่');
+    const k = await choose('ปู่ยิ้ม แต่ตาแอบมองปฏิทิน', 'ไปทะเลกันเลย!', 'เก็บเงินก่อน ไว้ปีหน้า', 'ถามเรื่องเข่าปู่');
     if (k === 'c') { enter('coin', .5, 'normal', { from: 1.4 }); await say('coin', 'think', 'ทำไมต้องรอให้เข่าพังก่อนล่ะ?', { o: { grandpa: 'shocked', planning: 'shocked' }, snd: 'boing' }); await say('planning', 'happy', '…เก็บกระเป๋า! เดี๋ยวห่อข้าวไปกินเอง ถูกกว่าเยอะ', { act: 'jump' }); }
     S.sea = k !== 'b'; await photo(); if (k === 'b') { await gain(5, -12); await say('grandpa', 'worried', 'ปีหน้าก็ปีหน้า… ถ้าเข่ายังไหวนะ'); } else { await gain(k === 'a' ? -9 : -4, 15); await fill('dream'); }
   },
@@ -711,7 +742,7 @@ const EV = {
     scene('road', { money: [.24, 'normal'], chill: [.62, 'happy'] }); mid(at('moto', xOf(.62), groundY() - 95, 1.05));
     await say('chill', 'happy', 'มันนี่! ซ้อนมอไซค์ไปเล่นน้ำกัน! ใกล้แค่นี้เอง', { act: 'jump' });
     await say('money', 'think', 'แล้วหมวกล่ะ? ประกันล่ะ?'); await say('chill', 'normal', 'มีหมวกแก๊ปกับดวงดีๆ ก็พอแล้ว');
-    const k = await choose('ใกล้แค่นี้… จะซ้อนไปเลยไหม?', 'ซ้อนไปเลย!', 'หมวกกับประกันก่อน', 'ให้เหรียญถามน้าชิล', ['ไม่เป็นไรน่า~ ใกล้แค่นี้!', ic('helmet')]);
+    const k = await choose('ใกล้แค่นี้… จะซ้อนไปเลยไหม?', 'ซ้อนไปเลย!', 'หมวกกับประกันก่อน', 'ถามน้าชิล', ['ไม่เป็นไรน่า~ ใกล้แค่นี้!', ic('helmet')]);
     if (k === 'c') { enter('coin', .43, 'normal', { from: -.4 }); await say('coin', 'think', 'ทำไมน้าชิลรีบไปโรงพยาบาลล่ะ?', { snd: 'boing' }); await say('chill', 'normal', 'น้าไปเล่นน้ำ ไม่ได้ไปโรงพยาบาล'); await say('coin', 'happy', 'อ๋อ… เล่นน้ำก่อน แล้วค่อยไป', { o: { chill: 'shocked', money: 'shocked' }, snd: 'bonk' }); }
     const hel = k !== 'a', rows = [[['hole', 1]], [['dog', 0]], [['heart', 2]], [['hole', 0], ['hole', 1]], [['dog', 1], ['heart', 0]], [['hole', 2], ['dog', 1]], [['heart', 1], ['hole', 0]], [['dog', 0], ['hole', 2]], [['hole', 1], ['heart', 2]]];
     const g = await action(runner({
@@ -729,7 +760,7 @@ const EV = {
   async invest() {
     scene('home', { money: [.27, 'normal'], chill: [.68, 'happy'] });
     await say('chill', 'happy', 'มันนี่! กราฟกำลังพุ่ง! รีบซื้อตามผมเลย!', { act: 'jump' }); await say('money', 'think', 'แล้ว… มันคืออะไรอะ?'); await say('chill', 'normal', 'ไม่รู้ แต่เส้นมันสวย');
-    const k = await choose('มันนี่เอื้อมมือไปกดซื้อแล้ว!', 'ซื้อตามชิลเลย', 'ปิดคำยุ แล้วถามให้รู้เรื่อง', 'ให้เหรียญขอดูกราฟ', ['ไม่เป็นไรน่า~ ซื้อด้วย!', ic('phone')]);
+    const k = await choose('มันนี่เอื้อมมือไปกดซื้อแล้ว!', 'ซื้อตามชิลเลย', 'ถามให้รู้เรื่องก่อน', 'ขอดูกราฟหน่อย', ['ไม่เป็นไรน่า~ ซื้อด้วย!', ic('phone')]);
     if (k === 'a') { S.trend = 1; await gain(-8, 5); await say('chill', 'happy', 'ต้องอย่างนี้สิเพื่อน! เดี๋ยวก็รู้เรื่องเอง', { act: 'jump', o: { money: 'happy' } }); }
     else if (k === 'b') { const g = await action(whack()); await gain(g.ok >= 7 ? 5 : -g.miss, g.ok >= 7 ? 4 : 1); await say('chill', 'sweat', 'คือ… มันขึ้น… เพราะว่า… มันขึ้น', { act: 'shake' }); await say('money', g.ok >= 7 ? 'happy' : 'sweat', g.ok >= 7 ? 'งั้นรอให้อธิบายได้ก่อนนะเพื่อน' : 'เกือบกดไปแล้ว นิ้วมันไปเอง!'); }
     else { enter('coin', .47, 'normal', { from: -.4 }); await say('coin', 'think', 'ทำไมมันขึ้นล่ะ?', { o: { chill: 'normal' } }); await say('coin', 'think', 'ทำไมน้าไม่รู้ล่ะ?', { o: { chill: 'sweat' }, also: { chill: 'shake' } }); await say('coin', 'normal', 'ทำไมมันเขียนว่า "แบตเตอรี่" ล่ะ?', { o: { chill: 'shocked', money: 'shocked' }, snd: 'bonk', fx: 'กริบ…', also: { chill: 'fall' } }); await gain(4, 10); await secret('chill', 'กราฟที่อวดมาทั้งปี คือกราฟแบตเตอรี่มือถือ'); S.batt = 1; }
@@ -743,13 +774,13 @@ const EV = {
       const g = await action(snowRun()); await gain(-3 - Math.min(4, g.trip) * 2, g.trip < 2 ? 4 : -2);
       await aum('จ่ายขั้นต่ำทำให้เดือนนี้เบาลง แต่ดอกเบี้ยยังเดินต่อครับ ถ้าไหว จ่ายเต็มจะไม่มีดอกเบี้ยเลย', 'สมมติ: ยอด 30,000 บาท ดอกเบี้ย 16% ต่อปี จ่ายขั้นต่ำ 8% (อย่างน้อย 500 บาท) ไม่รูดเพิ่ม จ่ายตรงทุกเดือน ใช้เวลาราว 37 เดือน ดอกเบี้ยราว 5,300 บาท');
       scene('home', { money: [.2, 'worried'], grandma: [.5, 'normal'], grandpa: [.8, 'happy', { y: 40 }] }, { quiet: 1 });
-      const k = await choose('เก้าอี้นวดตัวนี้ เอาไงต่อดี?', 'จ่ายขั้นต่ำต่อไป', 'ขายเก้าอี้ มาปิดหนี้', 'ให้เหรียญถามเรื่องเก้าอี้');
+      const k = await choose('เก้าอี้นวดตัวนี้ เอาไงต่อดี?', 'จ่ายขั้นต่ำต่อไป', 'ขายเก้าอี้ มาปิดหนี้', 'ถามเรื่องเก้าอี้');
       if (k === 'a') { await gain(-4, 4); await say('grandpa', 'happy', 'ดีเลย ปู่ยังลุกไม่ขึ้นพอดี', { act: 'shake', snd: 'purr' }); }
       else if (k === 'b') { S.debt = 0; S.items.chair = 0; S.sold = 1; await gain(-1, -3); await say('money', 'happy', 'ขายได้แล้ว! คนซื้อมายกไปเมื่อกี้เลย', { fx: 'ฟิ้ววว', snd: 'whoosh', o: { grandpa: 'shocked' } }); move('grandpa', 2.2); redraw(); await say('grandma', 'shocked', 'ปู่ยังนั่งอยู่บนนั้น!!!', { act: 'shake', snd: 'bonk', lines: 1, fx: 'ปู่!!!', o: { money: 'shocked' } }); await fill('debt'); }
       else { enter('coin', .36, 'normal', { from: -.4 }); move('money', .12); await say('coin', 'think', 'ทำไมไม่ให้เก้าอี้ช่วยจ่ายค่าเทอมล่ะ?', { o: { money: 'think', grandma: 'shocked' }, snd: 'boing' }); S.debt = 0; S.items.stall = 1; redraw(); await secret('grandma', 'ย่าแอบเปิดร้านนวดในบ้านมาตั้งแต่ ก.พ. ลูกค้าประจำคือคนทั้งซอย'); await gain(9, 9); await say('grandma', 'happy', 'คิวต่อไปเชิญจ้า! ปู่ ลุก! ลูกค้ามา!', { act: 'jump', o: { grandpa: 'sweat' } }); await fill('debt'); }
     } else {
       scene('home', { planning: [.68, 'normal'], money: [.28, 'normal'] }); await say('planning', 'shocked', 'ค่าเทอม!!! ฉันลืมกันเงินค่าเทอม!', { act: 'jump', lines: 1, snd: 'bonk' }); await say('money', 'happy', 'เย้! รอบนี้ไม่ใช่ผม!', { act: 'jump' });
-      const k = await choose('ค่าเทอมต้องจ่ายสัปดาห์หน้า ทำไงดี?', 'ละลายบัตรออกมารูด', 'หั่นรายจ่ายอื่นก่อน', 'ให้เหรียญถามแม่');
+      const k = await choose('ค่าเทอมต้องจ่ายสัปดาห์หน้า ทำไงดี?', 'ละลายบัตรออกมารูด', 'หั่นรายจ่ายอื่นก่อน', 'ถามแม่ดู');
       if (k === 'a') { S.debt = 1; S.items.icecard = 0; redraw(); await gain(2, 2); delete S.sl.debt; drawHud(); await say('money', 'happy', 'ไดร์เป่าผมมา! ละลายแล้ว… ได้กลิ่นปลาทูด้วย', { fx: 'ฟู่~', snd: 'whoosh', o: { planning: 'sweat' } }); await nar('ช่อง "หนี้ไม่ค้าง" หลุดออกจากสมุดแล้ว'); }
       else { if (k === 'c') { enter('coin', .48, 'normal', { from: -.4 }); await say('coin', 'think', 'ทำไมต้องตกใจล่ะ? มันก็มาทุกปีนะ', { o: { planning: 'shocked', money: 'shocked' }, snd: 'bonk', fx: 'จริงด้วย!!!', lines: 1, at: [.5, .25] }); gain(0, 6); await say('planning', 'happy', '…งั้นมาหั่นรายจ่าย ตั้งซองไว้ทุกเดือนเลย!', { act: 'jump' }); } const g = await action(slicer()); const ok = g.cut >= 6; await gain(ok ? 6 : 2, g.oops ? -3 : 2); await say('planning', ok ? 'happy' : 'normal', g.oops ? 'หั่นได้เยอะ… แต่ไข่เจียวเย็นนี้มีเปลือกนะ' : 'ครบพอดี! ปีหน้าตั้งซองไว้ตั้งแต่ต้นปีเลย'); await fill('reserve'); }
       await aum('โชคดีที่ไม่ได้รูดเก้าอี้ตัวนั้นครับ จ่ายแค่ขั้นต่ำ มักใช้เวลานานกว่าที่คิดไว้มาก', 'สมมติ: ยอด 30,000 บาท ดอกเบี้ย 16% ต่อปี จ่ายขั้นต่ำ 8% (อย่างน้อย 500 บาท) ไม่รูดเพิ่ม จ่ายตรงทุกเดือน ใช้เวลาราว 37 เดือน ดอกเบี้ยราว 5,300 บาท ถ้าจ่ายเต็ม ดอกเบี้ย 0 บาท');
@@ -759,7 +790,7 @@ const EV = {
     if (S.trend) await trend();
     scene('home', { grandpa: [.25, 'normal'], grandma: [.53, 'normal'], money: [.8, 'normal'] });
     await say('grandpa', 'happy', S.sold ? 'พ่อกลับมาแล้ว! และจะไปสมัครเป็น รปภ.' : 'พ่อจะไปสมัครเป็น รปภ.!', { act: 'jump' }); await say('grandma', 'normal', 'คนอะไร หลับตั้งแต่สองทุ่ม จะไปเฝ้าอะไรเขา'); await say('money', 'worried', 'พ่อ… เงินเกษียณไม่พอใช้เหรอ?', { o: { grandpa: 'sweat' } });
-    const k = await choose('ปู่ไม่ตอบ แต่หลบตา', 'ให้ปู่ลองดู!', 'กางรายรับรายจ่ายคุยกัน', 'ให้เหรียญถามปู่');
+    const k = await choose('ปู่ไม่ตอบ แต่หลบตา', 'ให้ปู่ลองดู!', 'กางบัญชีคุยกัน', 'ถามปู่ตรงๆ');
     if (k === 'a') {
       const g = await action(chase({ title: 'ปู่ รปภ. เข้ากะ!', how: 'มีตัวอะไรบุกมา! แตะให้โดน 4 ครั้ง', tip: 'แตะจับผู้บุกรุก!', need: 4, sp: 350, snd: 'meow', col: ['#fff', '#8a8a96'], words: ['หยุดนะ!', 'เมี้ยว!', 'อย่าหนี!', 'จับได้แล้ว!'], ch: [['grandpa', 'happy']], ob: ['cat', 'guard'], bg(g, x) { fillR(x, '#2b3560', 0, 0, V.W, V.H); fillR(x, '#4a5578', 0, V.H * .8, V.W, V.H); x.fillStyle = '#FBE08A'; x.beginPath(); x.arc(V.W / 2 + 270, V.H * .13, 52, 0, 7); x.fill(); const s = Math.min(.55, V.H * .32 / 480), q = V.W / 2 - 300 + (g.x - V.W / 2 + 300) * .35; AC.who(g.im.grandpa_happy, q, V.H * .97, s, wob(g.t, 9, .06)); AC.put(g.im.guard, q, V.H * .97 - 345 * s, s * 1.25, wob(g.t, 9, .06)); }, body(g, x, X, Y, a, b) { AC.put(g.im.cat, X, Y, 1, 0, a, b); } }));
       S.items.cat = 1; scene('home', { grandpa: [.25, 'happy'], grandma: [.75, 'shocked'] }); await gain(3, 11); await say('grandpa', 'happy', 'จับขโมยไม่ได้ แต่ได้แมวมาตัวนึง!', { act: 'jump', snd: 'meow' });
@@ -771,7 +802,7 @@ const EV = {
     if (S.trend) await trend();
     S.night = 1; scene('home', { planning: [.68, 'worried'], coin: [.3, 'happy'] });
     await say('planning', 'worried', 'บาทเดียว… อีกบาทเดียวหายไปไหน…', { act: 'shake' }); await say('coin', 'happy', 'แม่! วันนี้ผมแสดงเป็นต้นไม้นะ!', { act: 'jump' }); if (S.items.robot) await say('robot', 0, 'ปิ๊บๆ! ข้าคือตำรวจอวกาศ!', { also: { planning: 'jump' }, o: { planning: 'shocked' } });
-    const k = await choose('งานแสดงใกล้เริ่มแล้ว แต่บัญชียังไม่ลงตัว', 'ตบสมุดปิด ไปดูลูก!', 'หาบาทนั้นให้เจอก่อน', 'ให้เหรียญถามแม่'); S.night = 0;
+    const k = await choose('งานแสดงใกล้เริ่มแล้ว แต่บัญชียังไม่ลงตัว', 'ตบสมุดปิด ไปดูลูก!', 'หาบาทนั้นให้เจอก่อน', 'ถามแม่ดู'); S.night = 0;
     if (k === 'a') {
       await action(chase({ title: 'สมุดไม่ยอมให้ปิด!', how: 'สมุดกางหนีไปทั่ว แตะตบปิดให้ได้ 5 ครั้ง', tip: 'ตบสมุดปิด!', need: 5, sp: 360, snd: 'slap', col: ['#fff', '#F3E6C8'], words: ['แปะ!', 'เพียะ!', 'ปิดสิ!', 'อีกที!', 'ปิดแล้ว!'], ob: ['note'], bg(g, x) { fillR(x, '#C9BCE0', 0, 0, V.W, V.H); fillR(x, '#B98350', 0, V.H * .74, V.W, V.H); x.strokeStyle = OL; x.lineWidth = 7; x.beginPath(); x.moveTo(0, V.H * .74); x.lineTo(V.W, V.H * .74); x.stroke(); }, body(g, x, X, Y, a, b) { const w = g.n >= 5 ? 0 : .35 + Math.abs(Math.sin(g.t * 9)) * .65; if (w) AC.put(g.im.note, X - 62 * a * w, Y, 1, 0, -a * w, b); AC.put(g.im.note, X + 62 * a * w, Y, 1, 0, g.n >= 5 ? a : a * w, b); } }));
       showTime(); await gain(-1, 16); await say('coin', 'normal', '…', { fx: 'นิ่งสนิท', at: [.5, .2] }); await say('planning', 'happy', 'ลูกฉันเป็นต้นไม้ที่นิ่งที่สุดในโลกเลย!', { act: 'jump', snd: 'tada' }); await fill('dream');
@@ -782,7 +813,7 @@ const EV = {
     if (S.trend) await trend();
     scene('home', { grandma: [.2, 'happy'], coin: [.5, 'normal'], planning: [.8, 'normal'] });
     await say('grandma', 'happy', 'สุขสันต์วันเกิดนะเหรียญ! ซองนี้จากปู่กับย่า', { act: 'jump' }); await say('coin', 'happy', 'ผมรวยแล้ว!!! จะซื้อขนมทั้งร้าน!', { act: 'jump', snd: 'tada', o: { planning: 'shocked' } });
-    const k = await choose('เงินก้อนแรกในชีวิตของเหรียญ', 'ให้ลูกใช้ตามใจ', 'หากระปุกมา 3 ใบ', 'ให้เหรียญถามเรื่องเงิน');
+    const k = await choose('เงินก้อนแรกในชีวิตของเหรียญ', 'ให้ลูกใช้ตามใจ', 'หากระปุกมา 3 ใบ', 'ถามเรื่องเงิน');
     if (k === 'a') { await gain(-2, 6); await say('coin', 'sweat', 'ปวดท้อง… ขนมหมดแล้ว เงินก็หมดแล้ว', { act: 'fall', snd: 'sad', o: { planning: 'worried' } }); act('coin', 'fall'); await say('grandma', 'happy', 'ยังเหลือเศษในกระเป๋านี่ มา ลองแบ่งใส่กระปุกกัน'); }
     else if (k === 'c') { await say('coin', 'think', 'ทำไมเงินใช้แล้วมันไม่กลับมาล่ะ?', { o: { planning: 'shocked', grandma: 'shocked' }, snd: 'bonk', fx: 'เงียบกริบ', at: [.5, .22] }); await gain(0, 7); await say('planning', 'happy', '…งั้นมาแบ่งก่อนใช้กัน แม่ไปเอากระปุกก่อน!', { act: 'jump' }); }
     else await say('planning', 'happy', 'ใบนึงเก็บ ใบนึงใช้ อีกใบแบ่งปันนะลูก');
@@ -798,7 +829,7 @@ const EV = {
   async scam() {
     scene('home', { grandma: [.3, 'normal'], coin: [.72, 'normal'] }, { quiet: 1 }); snd('ring'); sfx('กริ๊งงง!', .3, .3, '#F5C842');
     await say('thief', 0, 'นี่ตำรวจ! บัญชียายผิดกฎหมาย! โอนเงินมาตรวจสอบเดี๋ยวนี้!', { snd: 'ring', o: { grandma: 'shocked' } }); await say('grandma', 'worried', 'ตายแล้ว! …แล้วหนูกินข้าวหรือยังลูก?');
-    const k = await choose('ย่าใจดี คุยกับทุกคนเหมือนหลาน', 'ปล่อยให้ย่าคุยไป', 'เข้าไปขวาง แล้ววางสาย', 'ให้เหรียญคุยกับปลายสาย');
+    const k = await choose('ย่าใจดี คุยกับทุกคนเหมือนหลาน', 'ปล่อยให้ย่าคุยไป', 'เข้าไปขวาง แล้ววางสาย', 'ถามปลายสาย');
     if (k === 'c') { await say('coin', 'think', 'ลุงครับ ทำไมตำรวจต้องโทรมาขอเงินล่ะ?', { snd: 'boing' }); await say('thief', 0, 'เอ่อ… คือ… แบบว่า…'); await say('coin', 'normal', 'แล้วแม่ลุงรู้ไหมครับ?', { snd: 'bonk' }); await say('thief', 0, '…แม่ครับ ผมขอโทษ ฮืออออ', { fx: 'ตู๊ด… ตู๊ด…', o: { grandma: 'happy' } }); await gain(1, 12); await fill('elder'); }
     else if (k === 'b') {
       const g = await action(blocker()); scene('home', { grandma: [.3, 'normal'], planning: [.7, 'happy'] }, { quiet: 1 });
@@ -838,7 +869,7 @@ async function allot(n) {
   const J = [...(S.debt ? [['debt', 'ปิดหนี้บัตร', 'card']] : []), ['reserve', 'เงินสำรองฉุกเฉิน', 'bag'], ['protect', 'ความคุ้มครอง', 'shield'], ['joy', 'ความสุขของบ้าน', 'heart']], v = { debt: 0, reserve: 0, protect: 0, joy: 0 }; let left = n;
   return new Promise(ok => {
     const dr = () => {
-      over.hidden = false; over.innerHTML = `<div class="nb jar"><h2>แบ่งโบนัส <span>เหลือ ${left} ถุง</span></h2><p class="em">แตะใส่ถุงเงิน ครบ 3 ถุงถึงจะพอ</p><div class="js">${J.map(([k, t, i]) => `<button data-k="${k}"><span class="jc">${ic(i)}</span><span class="tx"><b>${t}</b><small>${k === 'joy' ? 'ได้ทำอะไรดีๆ ด้วยกัน' : S.sl[k] ? 'มีในสมุดแล้ว เพิ่มอีกก็ได้' : 'ยังว่างในสมุด'}</small></span><span class="dt">${[0, 1, 2].map(q => `<i class="${v[k] > q ? 'y' : ''}"></i>`).join('')}${v[k] > 3 ? '<em>+' + (v[k] - 3) + '</em>' : ''}</span></button>`).join('')}</div><div class="mn2"><button class="big s" id="rs">แบ่งใหม่</button><button class="big" id="gk" ${left ? 'disabled' : ''}>ตกลง</button></div></div>`;
+      over.hidden = false; over.innerHTML = `<div class="nb jar"><h2>แบ่งโบนัส <span>เหลือ ${left} ถุง</span></h2><p class="em">แตะช่องเพื่อใส่ถุงเงิน ใส่ช่องละ 3 ถุงถึงจะพอ</p><div class="js">${J.map(([k, t, i]) => `<button data-k="${k}"><span class="jc">${ic(i)}</span><span class="tx"><b>${t}</b><small>${k === 'joy' ? 'ได้ทำอะไรดีๆ ด้วยกัน' : S.sl[k] ? 'มีในสมุดแล้ว เพิ่มอีกก็ได้' : 'ยังว่างในสมุด'}</small></span><span class="dt">${[0, 1, 2].map(q => `<i class="${v[k] > q ? 'y' : ''}"></i>`).join('')}${v[k] > 3 ? '<em>+' + (v[k] - 3) + '</em>' : ''}</span></button>`).join('')}</div><div class="mn2"><button class="big s" id="rs">แบ่งใหม่</button><button class="big" id="gk" ${left ? 'disabled' : ''}>ตกลง</button></div></div>`;
       $$('[data-k]', over).forEach(b => b.onclick = () => { if (!left) { snd('down'); return; } left--; v[b.dataset.k]++; snd('coin'); dr(); }); $('#rs').onclick = () => { left = n; for (const k in v) v[k] = 0; snd('pop'); dr(); }; $('#gk').onclick = () => { if (left) return; snd('tada'); unpop(); ok(v); };
     }; dr(); if (n) $('.nb', over).style.animation = '';
   });
@@ -857,7 +888,7 @@ const END = {
 };
 function verdict() { const n = Object.keys(S.sl).length, d = S.m - S.j; if (n === 6) return 'full'; if (S.items.stall) return 'stall'; if (Object.keys(S.sec).length >= 4) return 'open'; if (S.ch.c >= 2 && !S.ch.b) return 'why'; if (S.m < 42 && S.j < 74) return 'edge'; if (S.m > 54 && d > -9) return 'worry'; if (d < (S.fair ? -56 : -44)) return 'pay'; return 'mid'; }
 const LINKS = [['เพจ Facebook', 'https://www.facebook.com/profile.php?id=61562043214273'], ['TikTok @aumvasu', 'https://www.tiktok.com/@aumvasu'], ['YouTube', 'https://youtube.com/@vasuudomsub']];
-async function ending() {
+async function ending() { store.d.know = 1; store.save();
   S.month = 'สิ้นปี'; drawHud(); S.night = 1; scene('home', { grandpa: [.1, 'happy', { s: .72 }], planning: [.3, 'happy', { s: .72 }], coin: [.5, 'happy', { s: .72 }], money: [.7, 'happy', { s: .72 }], grandma: [.9, 'happy', { s: .72 }] }); const n = Object.keys(S.sl).length;
   await say('planning', 'happy', n > 3 ? 'ดูสิ… หน้านี้ไม่ว่างแล้วนะ' : 'ยังมีช่องว่างอยู่… แต่ปีนี้เราเริ่มเขียนแล้ว'); await say('money', 'happy', 'ไม่เป็นไรน่า~ ปีหน้ามาเติมกันต่อ', { act: 'jump' });
   const k = verdict(), first = !store.d.ends.includes(k); if (first) store.d.ends.push(k); store.d.run = null; store.save();
@@ -885,17 +916,21 @@ async function album() { popup(`<h2>สมุดสะสม</h2><p class="em">�
 async function lowCheck() { if (S.m < 16 && !S.lowM) { S.lowM = 1; scene('home', { grandpa: [.14, 'normal', { s: .72 }], planning: [.36, 'worried', { s: .72 }], money: [.62, 'sweat', { s: .72 }], coin: [.86, 'happy', { s: .72 }] }); await say('money', 'sweat', 'เย็นนี้มีบะหมี่ 1 ห่อ แบ่ง 5 คน ใครเอาเส้น ใครเอาซอง?'); await say('coin', 'happy', 'ผมเอาซอง!', { act: 'jump' }); gain(6, 0); } if (S.j < 18 && !S.lowJ) { S.lowJ = 1; scene('home', { planning: [.25, 'normal'], money: [.75, 'normal'] }); await nar('บ้านเงียบ… เงียบจนได้ยินเสียงตู้เย็น'); await say('money', 'happy', '…เล่นซ่อนแอบกันไหม?', { act: 'jump' }); gain(0, 8); } }
 async function play() {
   drawHud(); Mus.on = true; if (S.step === 0) await EV.intro();
-  while (S.step < S.plan.length) { const k = S.plan[S.step]; store.d.run = JSON.stringify(S); store.save(); S.month = TITLES[k]; drawHud(); await EV[k](); sawEv(k); await lowCheck(); S.step++; S.night = 0; }
+  while (S.step < S.plan.length) { const k = S.plan[S.step]; store.d.run = JSON.stringify(S); store.save(); S.month = TITLES[k]; drawHud(); S.aim = 0; await EV[k](); sawEv(k); if (S.aim && !S.sl[S.aim]) toast(`ช่อง <b>${SLOT[S.aim][0]}</b> ยังว่างอยู่`); await lowCheck(); S.step++; S.night = 0; }
   await ending();
 }
 function home() {
   S = null; hud.innerHTML = `<b class="ti">บ้านมันนี่<span>เดี๋ยวก่อนนะ!</span></b><button class="ib" id="sd" aria-label="เปิดปิดเสียง">${ic(mute ? 'mute' : 'spk')}</button>`; $('#sd').onclick = e => { setMute(); e.currentTarget.innerHTML = ic(mute ? 'mute' : 'spk'); };
   scene('home', { grandpa: [.1, 'normal', { s: .74 }], planning: [.31, 'shocked', { s: .74 }], coin: [.5, 'think', { s: .74 }], money: [.69, 'happy', { s: .74 }], grandma: [.9, 'happy', { s: .74 }] }, { quiet: 1 });
   let run = null; try { run = store.d.run && JSON.parse(store.d.run); if (run?.v !== 1) run = null; } catch { }
-  panel.innerHTML = `<div class="ask">อ่านเรื่อง เลือกคำตอบ ลุยด่านแอคชั่น<br>เติม "แผนอนาคต" ให้บ้านนี้ใน 1 ปี</div>`; const d = document.createElement('div'); d.className = 'chs hm'; panel.append(d);
+  panel.innerHTML = `<div class="ask">ช่วยบ้านนี้ตัดสินใจตลอด 1 ปี<br>เติมสมุดแผนอนาคตให้ครบ 6 ช่อง</div>`; const d = document.createElement('div'); d.className = 'chs hm'; panel.append(d);
   return new Promise(ok => { const mk = (t, c, f) => { const b = document.createElement('button'); b.className = 'big ' + c; b.textContent = t; b.onclick = () => { wake(); snd('up'); f(); }; d.append(b); }; mk(run ? 'เล่นต่อ' : 'เริ่มเล่น', '', () => ok(run || fresh())); if (run) mk('เริ่มใหม่', 's', () => ok(fresh())); mk('วิธีเล่น', 's', howTo); mk(run ? 'สะสม' : 'สมุดสะสม', 's', async () => { await album(); }); d.classList.toggle('four', !!run); });
 }
-async function howTo() { popup(`<h2>วิธีเล่น</h2><div class="alb hw"><div class="y">${faceIc('money', 'happy', '')}<span><b>ไม่เป็นไรน่า~</b><small>ใช้ได้ไม่จำกัด บางครั้งก็เป็นคำตอบที่ดีที่สุด</small></span></div><div class="y">${faceIc('planning', 'shocked', '')}<span><b>เดี๋ยวก่อนนะ!</b><small>ใช้ได้ 2 ครั้งต่อปี เก็บไว้ห้ามเรื่องสำคัญ</small></span></div><div class="y">${faceIc('coin', 'think', '')}<span><b>ทำไมล่ะ?</b><small>ใช้ได้ 2 ครั้ง เหรียญถามแล้วเรื่องจะเปลี่ยน</small></span></div><div class="y">${ic('hand')}<span><b>ด่านแอคชั่น 10 แบบ</b><small>แต่ละรอบเจอไม่ครบ ต้องเล่นซ้ำ มีบอกวิธีก่อนเริ่ม พลาดได้ ไม่มีแพ้กลางทาง</small></span></div></div><button class="big">เข้าใจแล้ว</button>`, 'nb res'); await press('.big'); unpop(); }
+async function howTo() {
+  const r = (i, b, t) => `<div class="y">${i}<span><b>${b}</b><small>${t}</small></span></div>`;
+  popup(`<h2>วิธีเล่น</h2><div class="alb hw">${r(ic('note'), 'เป้าหมาย', 'เติมสมุดให้ครบ 6 ช่องก่อนหมดปี โดยไม่ให้เงินหรือความสุขใกล้หมด')}${r(faceIc('money', 'happy', ''), 'ปุ่มส้ม: ตามใจมันนี่', 'กดได้ไม่จำกัด บางครั้งก็ดีที่สุด')}${r(faceIc('planning', 'shocked', ''), 'ปุ่มม่วง: แพลนนิ่งห้าม', 'ใช้ได้ 2 ครั้งต่อรอบ เก็บไว้ห้ามเรื่องสำคัญ')}${r(faceIc('coin', 'think', ''), 'ปุ่มเหลือง: เหรียญถาม', 'ใช้ได้ 2 ครั้งต่อรอบ ถามแล้วเรื่องมักพลิก')}${r(ic('hand'), 'ด่านแอคชั่น', 'มีบอกวิธีก่อนเริ่ม พลาดได้ ไม่มีแพ้กลางทาง')}</div><div class="mn2"><button class="big s">สอนใหม่</button><button class="big">เข้าใจแล้ว</button></div>`, 'nb res');
+  if (await press('.big') === 0) { store.d.co = {}; store.d.know = 0; store.save(); } unpop();
+}
 layout(); (async () => { for (; ;) { S = await home(); await play(); } })();
 document.fonts?.ready.then(layout);
 
