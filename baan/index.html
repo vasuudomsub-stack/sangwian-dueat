@@ -145,7 +145,7 @@ svg{display:block;overflow:visible}
 </style>
 </head>
 <body>
-<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261224-0152)</noscript>
+<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261224-0316)</noscript>
 <div id="app">
   <header id="hud"></header>
   <main id="stage"><svg id="st" aria-hidden="true"></svg><div id="fx"></div></main>
@@ -633,7 +633,7 @@ const catcher = () => ({
 /* 7) ปิดข้อความเร่งให้รีบซื้อ */
 const whack = () => ({
   kind: 'whack', hand: 'tap', title: 'อย่าเชื่อคำเร่ง!', how: 'ชิลเร่งให้มันนี่รีบซื้อ แตะข้อความเพื่อปิดให้ทัน', tip: 'แตะปิดข้อความ', ch: [['money', 'sweat'], ['chill', 'happy']], ob: ['hand', 'phone'],
-  init(g) { g.q = shuf(this.words || ['ด่วน!!', 'รีบเลย!', 'ใครๆ ก็ซื้อ', 'ช้าหมดนะ!', 'ขึ้นอีกแน่!', 'โอกาสสุดท้าย', 'เพื่อนบอกมา', 'เดี๋ยวไม่ทัน!', 'เชื่อผมสิ', 'กดเลยพี่!']); g.f = []; g.nx = .3; g.miss = 0; g.ok = 0; g.fin = 0; },
+  init(g) { g.q = shuf(this.words ? [...this.words] : ['ด่วน!!', 'รีบเลย!', 'ใครๆ ก็ซื้อ', 'ช้าหมดนะ!', 'ขึ้นอีกแน่!', 'โอกาสสุดท้าย', 'เพื่อนบอกมา', 'เดี๋ยวไม่ทัน!', 'เชื่อผมสิ', 'กดเลยพี่!']); g.f = []; g.nx = .3; g.miss = 0; g.ok = 0; g.fin = 0; },
   tap(g, x, y) { const i = g.f.find(i => !i.d && Math.abs(x - i.x) < i.w / 2 + 28 && Math.abs(y - i.y) < 74); if (i) { i.d = 1; g.ok++; snd('pop'); AC.burst(i.x, i.y, 8); AC.pop('ปิด!', i.x, i.y, '#F5C842', 60); } else snd('whoosh'); },
   update(g, dt) { g.nx -= dt; if (g.nx <= 0 && g.q.length) { const t = g.q.shift(), w = 90 + [...t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '')].length * 27, half = Math.min(V.W, 900) / 2 - w / 2 - 20; let x, y, i = 0; do { x = V.W / 2 + rnd(-half, half); y = rnd(V.H * .14, V.H * .55); } while (i++ < 25 && g.f.some(q => Math.abs(q.y - y) < 125 && Math.abs(q.x - x) < 340)); g.f.push({ t, x, y, w, l: 0 }); g.nx = 1.15; } for (const i of g.f) { i.l += dt; if (i.l > 3.1 && !i.d) { i.d = 1; g.miss++; snd('bill'); AC.shake = .25; AC.pop('เกือบเชื่อแล้ว…', V.W / 2, V.H * .62, '#FF8E7A', 64); } } g.f = g.f.filter(i => !i.d); g.fin += (g.miss - g.fin) * dt * 4; g.prog(1 - g.q.length / 10); if (!g.q.length && !g.f.length) { g.e = (g.e || 0) + dt; if (g.e > .6) g.done = true; } },
   draw(g, x) { fillR(x, '#DCE9E4', 0, 0, V.W, V.H); fillR(x, '#B9CEC6', 0, V.H * .93, V.W, V.H); const s = Math.min(.6, V.H * .36 / 480); if (!this.solo) AC.who(g.im.chill_happy, V.W / 2 + 230, V.H * .97, s, wob(g.t, 8, .06)); AC.who(g.im[this.solo || 'money_sweat'], V.W / 2 - 230, V.H * .97, s, wob(g.t, 14, .03)); x.fillStyle = '#C8402D'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.arc(V.W / 2 + 20, V.H * .86, 58, 0, 7); x.fill(); x.stroke(); AC.txt(this.btn || 'ซื้อ', V.W / 2 + 20, V.H * .86, 46, '#fff', null); AC.put(g.im.hand, V.W / 2 - 145 + Math.min(1, g.fin / 5) * 120, V.H * .86, .95, 1.4); for (const i of g.f) { const z = Math.min(1, i.l * 7) * (1 + wob(i.l, 9, .03)); x.save(); x.translate(i.x, i.y); x.scale(z, z); x.fillStyle = i.l > 2.1 ? '#FFB3A3' : '#fff'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.roundRect ? x.roundRect(-i.w / 2, -48, i.w, 96, 30) : x.rect(-i.w / 2, -48, i.w, 96); x.fill(); x.stroke(); x.restore(); AC.txt(i.t, i.x, i.y + 2, 46 * z, OL, null); } }
