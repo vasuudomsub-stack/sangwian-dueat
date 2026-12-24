@@ -25,7 +25,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{position:fixed;left:0;top:0;width:100%;height:100%;overscroll-behavior:none}
 html{overflow:hidden;background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{overflow:hidden;color:var(--ol);font-family:Mali,sans-serif;font-weight:600;line-height:1.45;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{overflow:hidden;color:var(--ol);font-family:Mali,sans-serif;font-weight:600;line-height:1.45;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
 button:focus-visible{outline:.2rem solid #2f6fd0;outline-offset:.15rem}
 svg{display:block;overflow:visible}
@@ -102,10 +102,8 @@ svg{display:block;overflow:visible}
 .action #panel{height:4.9rem;padding:.55rem .8rem .6rem;justify-content:center;touch-action:none}
 .action.land #app{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.action.land #hud{grid-column:1}.action.land #hud{display:none}.action.land #stage{margin:.4rem .6rem 0}.action.land #panel{height:3.2rem;padding:.3rem .8rem}
 .hb{display:flex;align-items:center;gap:.7rem;font-family:Kanit;font-weight:700;font-size:1.12rem;line-height:1.25}.hb .pg{width:6.5rem;height:.9rem;border:.16rem solid var(--ol);border-radius:1rem;background:#fff;overflow:hidden;flex:none}.hb .pg i{display:block;height:100%;width:0;background:#5DAA6A}.hb p{flex:1}.hb .pg:has(~.ls:not(:empty)){width:3.6rem}.hb:has(.ls:not(:empty)) p{font-size:1rem}.hb .ls{display:flex;gap:.3rem}.hb .ls svg{width:2.5rem;height:2.6rem;opacity:.28}.hb .ls .y svg{opacity:1}.land .hb .ls svg{width:2rem;height:2.1rem}
-.how{position:absolute;inset:0;display:grid;place-items:center;background:rgba(250,245,234,.72);padding:.8rem;z-index:3}
-.how>div{background:#fff;border:var(--b);border-radius:1.4rem;padding:.9rem 1rem 1rem;width:min(21rem,100%);display:flex;flex-direction:column;gap:.6rem;text-align:center;box-shadow:0 .4rem 0 var(--ol);animation:pop .3s cubic-bezier(.3,1.7,.5,1)}.land .how>div{width:min(36rem,100%)}
-.how h3{font-family:Kanit;font-weight:700;font-size:1.65rem;line-height:1.25}.how p{font-size:1.2rem;line-height:1.4;text-wrap:balance}.how .kk{display:flex;justify-content:center;gap:1.4rem}.how .kk div{font-family:Kanit;font-weight:500;font-size:1rem}.how .kk svg{width:3.6rem;height:3.7rem;margin:auto}.how .kk span{display:flex;gap:.2rem}
-.demo{height:3.6rem;position:relative}.demo svg{width:3.2rem;height:3.4rem;position:absolute;left:50%;margin-left:-1.6rem;animation:dm 1.6s ease-in-out infinite}.demo.tap svg{animation:dt .8s ease-in-out infinite}.demo.cut svg{animation:dc 1.1s ease-in-out infinite}@keyframes dm{0%,100%{transform:translateX(-4.5rem)}50%{transform:translateX(4.5rem)}}@keyframes dt{50%{transform:translateY(.7rem) scale(.88)}}@keyframes dc{0%{transform:translate(-4rem,1rem)}60%,100%{transform:translate(4rem,-.6rem)}}.land .demo{display:none}.land .how>div{gap:.2rem;padding:.6rem 1rem .8rem}.land .how .kk svg{width:2.5rem;height:2.6rem}.land .how h3{font-size:1.4rem}.land .how p{font-size:1.1rem}.land .how .big{padding:.35rem}
+.how{flex:1;min-height:0;display:flex;flex-direction:column;gap:.35rem;text-align:center;justify-content:center}.how h3{font-family:Kanit;font-weight:700;font-size:1.5rem;line-height:1.25;color:var(--orange)}.how p{font-size:1.2rem;line-height:1.4;text-wrap:balance}.how .kk{display:flex;justify-content:center;gap:1.2rem}.how .kk div{font-family:Kanit;font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:.3rem}.how .kk svg{width:2.4rem;height:2.5rem}.how .kk span{display:flex;gap:.1rem}.how .big{margin-top:.2rem}
+.dtag{position:absolute;left:.6rem;top:-.7rem;right:.6rem;display:flex;justify-content:center;gap:.4rem;z-index:3;font-family:Kanit;pointer-events:none;flex-wrap:wrap}.dtag b{background:var(--ol);color:#fff;border-radius:1rem;padding:.1rem .8rem;font-size:1.05rem}
 .land .bub{font-size:1.35rem}.aum .bub{font-size:1.2rem!important}
 .aum.two img{bottom:6rem;width:78%;left:11%}.land .aum.two img{bottom:0;left:0;width:43%}.aum.two small{font-family:Kanit;font-size:1.25rem;color:var(--orange)}
 .land .aum{width:min(50rem,100%)}.land .aum .bub{font-size:1.1rem!important;line-height:1.4;padding:.5rem .9rem;margin-top:.6rem}.land .aum .bub small{font-size:.85rem;margin-top:.2rem}.land .aum .nm{display:none}.land .aum .big{padding:.4rem}
@@ -139,11 +137,15 @@ svg{display:block;overflow:visible}
 .hf{background:none;padding:0}.hf svg{width:2.6rem;height:2.5rem}.wh{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.5rem 0 .7rem}.land .wh{grid-template-columns:1fr 1fr 1fr}.wh button,.wh .so{display:flex;align-items:center;gap:.4rem;background:var(--c,#fff);border:var(--b);border-radius:1rem;padding:.3rem .5rem;min-height:4.2rem;box-shadow:0 .2rem 0 var(--ol);text-align:left}.wh .so{opacity:.55;box-shadow:none}.wh .all{grid-column:1/-1;background:#FFF6DC}.wh svg{width:2.9rem;height:2.8rem;flex:none}.wh .fs{display:flex}.wh .fs svg{margin-right:-.7rem}.wh .fs svg:last-child{margin-right:.2rem}.wh b{display:block;font-size:1.15rem;line-height:1.25}.wh small{display:block;font-size:.92rem;line-height:1.25}.ch span.fa{display:grid;place-items:center}.ch span.fa svg{width:2.6rem;height:2.6rem}.clu p{text-align:left;font-size:1.1rem}
 .js.one{grid-template-columns:1fr!important}.cn{font:700 1.7rem/2.4rem Kanit;min-width:2.4rem;height:2.4rem;text-align:center;background:var(--gold);border:.16rem solid var(--ol);border-radius:50%}.land .js.one{grid-template-columns:repeat(3,1fr)!important}.land .js.one button{padding:.3rem}.land .js.one .jc svg{width:1.8rem;height:1.8rem}.chap .big+.big{margin-top:.1rem}.jar h2 span{white-space:nowrap}
 .land .js.one .jc{display:none}.chap .mn2{width:100%}
+.how p b{font-family:Kanit;font-weight:700;font-size:.95rem;background:#EADCF9;border-radius:.6rem;padding:.05rem .5rem;margin-right:.4rem;white-space:nowrap}.how .gl b{background:var(--gold)}.how .gl{font-weight:700}.gp{flex:1;min-width:0}.gp small{display:block;font-family:Mali;font-weight:600;font-size:.92rem;line-height:1.25;color:#6a5a3c}.land .gp{display:flex;gap:1rem;align-items:baseline}
+.hwt #panel{height:18.6rem;padding-top:1.1rem}.land.hwt #panel{height:auto}.land .dtag{top:.1rem;position:relative;left:0;right:0;order:-1}.action #panel{height:5.2rem}.action.land #panel{height:3.2rem}.hb .pg{width:4rem}.hb:has(.ls:not(:empty)) .gp small{display:none}.hb .gp p{line-height:1.3}
+.dtag b,.dtag .nk{font-size:.92rem;line-height:1.35}
+.land .dtag .nk{display:none}.land .how{gap:.15rem}.land .how p{font-size:1.05rem;line-height:1.3}.land .how h3{font-size:1.3rem}.land .how .kk svg{width:1.9rem;height:2rem}.land .how .big{padding:.35rem 1rem}
 
 </style>
 </head>
 <body>
-<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261224-0122)</noscript>
+<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261224-0152)</noscript>
 <div id="app">
   <header id="hud"></header>
   <main id="stage"><svg id="st" aria-hidden="true"></svg><div id="fx"></div></main>
@@ -422,7 +424,8 @@ const SN = {
   up: () => [523, 659, 784].forEach((f, i) => tone(f, .16, .16, 'triangle', 0, i * .08)), down: () => [392, 330, 262].forEach((f, i) => tone(f, .2, .16, 'triangle', 0, i * .11)), coin: () => { tone(988, .07, .14, 'square'); tone(1319, .2, .12, 'square', 0, .07); }, crash: () => { noise(.45, .7, 500); noise(.3, .4, 2400, .05); tone(110, .4, .4, 'sawtooth', 40); }, shut: () => { noise(.05, .5, 3500); noise(.06, .4, 2500, .09); },
   tada: () => [523, 659, 784, 1047].forEach((f, i) => { tone(f, i > 2 ? .6 : .16, .18, 'triangle', 0, i * .11); tone(f / 2, .2, .1, 'square', 0, i * .11); }), ice: () => [1568, 1976, 2637].forEach((f, i) => tone(f, .2, .08, 'sine', 0, i * .05)), whoosh: () => noise(.28, .3, 700), ring: () => [0, .1, .2, .3].forEach(t => tone(t * 10 % 2 ? 880 : 1040, .09, .15, 'square', 0, t)), sad: () => [330, 311, 294, 220].forEach((f, i) => tone(f, i > 2 ? .7 : .28, .16, 'sawtooth', i > 2 ? 190 : 0, i * .27)), purr: () => [0, .07, .14, .21, .28, .35].forEach(t => tone(70, .06, .25, 'sawtooth', 0, t)), meow: () => tone(520, .45, .2, 'sawtooth', 330), bill: () => { tone(1200, .08, .15, 'square'); noise(.12, .3, 3000, .06); }
 };
-const snd = k => { try { SN[k]?.(); } catch { } };
+let hush = 0; // ปิดเสียงตอนเล่นตัวอย่าง
+const snd = k => { if (hush) return; try { SN[k]?.(); } catch { } };
 function blip(who, n) { const f = VO[who]; if (!f) return; const k = Math.min(9, Math.ceil(n / 5)); for (let i = 0; i < k; i++) tone(f * rnd(.88, 1.16), .055, .09, who === 'robot' ? 'square' : 'triangle', 0, i * .075); }
 const Mus = { on: false, i: 0, next: 0, fast: false, tick() { if (!this.on || ac?.state !== 'running' || mute) { this.next = 0; return; } if (!this.next || this.next < ac.currentTime) this.next = ac.currentTime + .05; while (this.next < ac.currentTime + .35) { const at = this.next - ac.currentTime, i = this.i++ % 32, ch = [[261.6, 329.6, 392], [220, 277.2, 329.6], [293.7, 349.2, 440], [196, 246.9, 392]][i >> 3], k = i & 7; if (k === 0 || k === 3 || k === 6) tone(ch[k % 3] * (k === 3 ? 2 : 1), .22, .045, 'triangle', 0, at); if (k === 0) tone(ch[0] / 2, .3, .07, 'sine', 0, at); if (k === 4) noise(.03, .035, 5000, at); if (k === 5 && i > 15) tone(ch[2] * 2, .15, .035, 'sine', 0, at); this.next += this.fast ? .135 : .19; } } };
 setInterval(() => Mus.tick(), 120);
@@ -534,24 +537,27 @@ const AC = {
   txt(t, x, y, z, f = '#fff', st = '#16161c', rot = 0) { const c = this.x; c.save(); c.translate(x, y); c.rotate(rot); c.font = `700 ${z}px Kanit,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; if (st) { c.strokeStyle = st; c.lineWidth = z * .3; c.strokeText(t, 0, 0); } c.fillStyle = f; c.fillText(t, 0, 0); c.restore(); },
   pop(t, x, y, f = '#fff', z = 60) { this.pops.push({ t, x: ((h) => h * 2 > V.W ? V.W / 2 : clamp(x, h, V.W - h))([...t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '')].length * z * .3 + 24), y: Math.max(60, y), f, z, l: 0, r: rnd(-.14, .14) }); },
   burst(x, y, n = 10, col = ['#F5C842', '#EE7C8E', '#fff']) { for (let i = 0; i < n; i++) this.parts.push({ x, y, vx: rnd(-420, 420), vy: rnd(-620, -120), l: 0, c: pick(col), s: rnd(8, 18), r: rnd(0, 6) }); },
+  step(dt) { for (const q of AC.parts) { q.l += dt * 1.3; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 1500 * dt; } AC.parts = AC.parts.filter(q => q.l < 1); for (const q of AC.pops) q.l += dt; AC.pops = AC.pops.filter(q => q.l < 1.1); },
+  frame(G, cfg) { const x = AC.x, k = AC.res; x.setTransform(k, 0, 0, k, 0, 0); if (AC.shake > 0) x.translate(rnd(-9, 9) * Math.min(1, AC.shake * 3), rnd(-9, 9) * Math.min(1, AC.shake * 3)); cfg.draw(G, x); for (const q of AC.parts) { x.save(); x.translate(q.x, q.y); x.rotate(q.r + q.l * 6); x.globalAlpha = 1 - q.l; x.fillStyle = q.c; x.strokeStyle = OL; x.lineWidth = 3; x.beginPath(); x.rect(-q.s / 2, -q.s / 2, q.s, q.s); x.fill(); x.stroke(); x.restore(); } for (const q of AC.pops) { const s = q.l < .15 ? q.l / .15 * 1.25 : q.l < .25 ? 1.25 - (q.l - .15) * 2.5 : 1; x.globalAlpha = q.l > .8 ? (1.1 - q.l) / .3 : 1; AC.txt(q.t, q.x, q.y - q.l * 34, Math.max(1, q.z * s), q.f, OL, q.r); x.globalAlpha = 1; }},
   shake: 0
 };
 async function action(cfg) {
-  document.body.classList.add('action'); panel.innerHTML = `<div class="hb"><div class="pg"><i></i></div><p>${cfg.tip}</p><div class="ls"></div></div>`; fxl.innerHTML = '';
+  panel.innerHTML = ''; fxl.innerHTML = '';
   const cv = document.createElement('canvas'); cv.id = 'ac'; stage.append(cv); AC.cv = cv; AC.x = cv.getContext('2d'); AC.on = true; AC.parts = []; AC.pops = []; AC.shake = 0; AC.cfg = cfg; layout();
   const G = { t: 0, px: V.W / 2, py: V.H / 2, down: false, done: false, hint: t => { const e = $('.hb p', panel); if (e && e.textContent !== t) e.textContent = t; }, prog: p => { const e = $('.pg i', panel); if (e) e.style.width = clamp(p * 100, 0, 100) + '%'; }, list: h => { const e = $('.ls', panel); if (e) e.innerHTML = h; } };
-  window.GAME = G; G.kind = cfg.kind; const newK = !store.d.sc.includes(cfg.kind); if (newK) { store.d.sc.push(cfg.kind); store.save(); } G.im = await AC.img(cfg.ch || [], cfg.ob || []); cfg.init?.(G);
-  const draw = () => { const x = AC.x, k = AC.res; x.setTransform(k, 0, 0, k, 0, 0); if (AC.shake > 0) x.translate(rnd(-9, 9) * Math.min(1, AC.shake * 3), rnd(-9, 9) * Math.min(1, AC.shake * 3)); cfg.draw(G, x); for (const q of AC.parts) { x.save(); x.translate(q.x, q.y); x.rotate(q.r + q.l * 6); x.globalAlpha = 1 - q.l; x.fillStyle = q.c; x.strokeStyle = OL; x.lineWidth = 3; x.beginPath(); x.rect(-q.s / 2, -q.s / 2, q.s, q.s); x.fill(); x.stroke(); x.restore(); } for (const q of AC.pops) { const s = q.l < .15 ? q.l / .15 * 1.25 : q.l < .25 ? 1.25 - (q.l - .15) * 2.5 : 1; x.globalAlpha = q.l > .8 ? (1.1 - q.l) / .3 : 1; AC.txt(q.t, q.x, q.y - q.l * 34, Math.max(1, q.z * s), q.f, OL, q.r); x.globalAlpha = 1; } };
-  draw();
-  const how = document.createElement('div'); how.className = 'how'; how.innerHTML = `<div>${newK ? `<span class="nk">ด่านใหม่! เจอแล้ว ${store.d.sc.length}/${KN} ด่าน</span>` : ''}<h3>${cfg.title}</h3><div class="demo ${cfg.hand || ''}">${ic('hand')}</div>${cfg.key ? `<div class="kk">${cfg.key}</div>` : ''}<p>${cfg.how}</p><button class="big">เริ่ม!</button></div>`; stage.append(how);
-  await new Promise(ok => { $('button', how).onclick = e => { e.stopPropagation(); snd('up'); ok(); }; }); how.remove();
-  const pos = e => { const b = cv.getBoundingClientRect(); G.px = clamp((e.clientX - b.left) / V.px, 0, V.W); G.py = clamp((e.clientY - b.top) / V.px, 0, V.H); };
-  const dn = e => { if (e.target.closest?.('button')) return; e.preventDefault(); const inS = stage.contains(e.target); G.down = true; pos(e); if (inS || cfg.any) cfg.tap?.(G, G.px, G.py); }, mv = e => { const x = G.px, y = G.py; pos(e); if (G.down) cfg.drag?.(G, x, y, G.px, G.py); }, up = () => { G.down = false; }, kd = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { G.px = clamp(G.px + d * 180, 60, V.W - 60); G.down = true; cfg.drag?.(G, G.px, G.py, G.px, G.py); G.down = false; } if (e.key === ' ') cfg.tap?.(G, G.px, G.py); };
-  for (const z of [stage, panel]) { z.addEventListener('pointerdown', dn); } addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('keydown', kd); const tm = e => { if (!e.target.closest?.('button')) e.preventDefault(); }; stage.addEventListener('touchmove', tm, { passive: false });
+  G.kind = cfg.kind; G.first = !store.d.why?.[cfg.kind]; const newK = !store.d.sc.includes(cfg.kind); if (newK) { store.d.sc.push(cfg.kind); store.save(); } G.im = await AC.img(cfg.ch || [], cfg.ob || []);
+  const draw = () => AC.frame(G, cfg);
+  const goal = GOAL[cfg.title] || cfg.how, how = document.createElement('div'); how.className = 'how'; how.innerHTML = `<h3>${cfg.title}</h3><p class="gl"><b>เป้าหมาย</b>${nw(goal)}</p>${cfg.key ? `<div class="kk">${cfg.key}</div>` : ''}<p><b>วิธีเล่น</b>${nw(cfg.how)}</p><button class="big">เริ่ม!</button>`; panel.append(how); document.body.classList.add('hwt'); layout();
+  const tag = document.createElement('div'); tag.className = 'dtag'; tag.innerHTML = `<b>ดูตัวอย่างก่อน</b>${newK ? `<span class="nk">ด่านใหม่! เจอแล้ว ${store.d.sc.length}/${KN} ด่าน</span>` : ''}`; panel.append(tag);
+  const stop = demo(cfg, G); await new Promise(ok => { $('button', how).onclick = e => { e.stopPropagation(); snd('up'); ok(); }; }); stop(); how.remove(); tag.remove(); document.body.classList.remove('hwt');
+  document.body.classList.add('action'); panel.innerHTML = `<div class="hb"><div class="pg"><i></i></div><div class="gp"><small>${nw(goal)}</small><p>${cfg.tip}</p></div><div class="ls"></div></div>`; layout(); cfg.init?.(G); window.GAME = G; draw(); const slow = newK ? .75 : 1; let bad0 = WHY[cfg.kind]?.[0](G, cfg) || 0, whyT = 0;
+  let fing = 0; const pos = e => { const b = cv.getBoundingClientRect(); G.px = clamp((e.clientX - b.left) / V.px, 0, V.W); G.py = clamp((e.clientY - b.top) / V.px, 0, V.H); };
+  const dn = e => { if (e.target.closest?.('button')) return; e.preventDefault(); const inS = stage.contains(e.target); G.down = true; pos(e); if (inS || cfg.any) cfg.tap?.(G, G.px, G.py); }, mv = e => { const x = G.px, y = G.py; pos(e); if (G.down) cfg.drag?.(G, x, y, G.px, G.py); }, up = e => { if (e?.type === 'pointercancel' && fing > 0) return; G.down = false; }, tc = e => { fing = e.touches.length; if (!fing) G.down = false; }, ts = e => { fing = e.touches.length; if (e.cancelable && !e.target.closest?.('button')) e.preventDefault(); }, kd = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { G.px = clamp(G.px + d * 180, 60, V.W - 60); G.down = true; cfg.drag?.(G, G.px, G.py, G.px, G.py); G.down = false; } if (e.key === ' ') cfg.tap?.(G, G.px, G.py); };
+  for (const z of [stage, panel]) { z.addEventListener('pointerdown', dn); } addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('keydown', kd); const tm = e => { if (!e.target.closest?.('button')) e.preventDefault(); }; for (const z of [stage, panel]) z.addEventListener('touchstart', ts, { passive: false }); for (const q of ['touchend', 'touchcancel']) addEventListener(q, tc); stage.addEventListener('touchmove', tm, { passive: false });
   Mus.fast = true;
-  await new Promise(ok => { let last = performance.now(); const f = n => { let dt = Math.min(.034, Math.max(0, (n - last) / 1000)); last = n; if (over.hidden) { const reps = window.FAST || 1; for (let i = 0; i < reps && !G.done; i++) { G.t += dt; window.BOT?.(G, cfg); cfg.update(G, dt); AC.shake = Math.max(0, AC.shake - dt); for (const q of AC.parts) { q.l += dt * 1.3; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 1500 * dt; } AC.parts = AC.parts.filter(q => q.l < 1); for (const q of AC.pops) q.l += dt; AC.pops = AC.pops.filter(q => q.l < 1.1); } draw(); } if (G.done) ok(); else requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await new Promise(ok => { let last = performance.now(); const f = n => { let dt = Math.min(.034, Math.max(0, (n - last) / 1000)) * slow; last = n; if (over.hidden) { const reps = window.FAST || 1; for (let i = 0; i < reps && !G.done && over.hidden; i++) { G.t += dt; window.BOT?.(G, cfg); cfg.update(G, dt); AC.shake = Math.max(0, AC.shake - dt); AC.step(dt); if (WHY[cfg.kind] && !store.d.why?.[cfg.kind]) { if (whyT > 0) { whyT -= dt; if (whyT <= 0) { (store.d.why ||= {})[cfg.kind] = 1; store.save(); G.down = false; whyCard(cfg.kind, cfg); } } else { const b = WHY[cfg.kind][0](G, cfg); if (b > bad0) whyT = .55; bad0 = b; } } } draw(); } if (G.done) ok(); else requestAnimationFrame(f); }; requestAnimationFrame(f); });
   Mus.fast = false; await wait(350);
-  for (const z of [stage, panel]) z.removeEventListener('pointerdown', dn); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); stage.removeEventListener('touchmove', tm);
+  for (const z of [stage, panel]) z.removeEventListener('pointerdown', dn); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); for (const z of [stage, panel]) z.removeEventListener('touchstart', ts); for (const q of ['touchend', 'touchcancel']) removeEventListener(q, tc); stage.removeEventListener('touchmove', tm);
   cv.remove(); AC.on = false; AC.cfg = null; document.body.classList.remove('action'); layout(); store.d.played = 1; return G;
 }
 const K = () => clamp(V.H / 1000, .66, 1.05), kk = (icons, t) => `<div><span>${icons.map(k => ic(k)).join('')}</span>${/หลบ/.test(t) ? '<i class="no">✕</i> ' : /เก็บ!|รับ/.test(t) ? '<i class="ok">✓</i> ' : ''}${t}</div>`;
@@ -582,7 +588,7 @@ function runner(o) {
 /* 2) ไล่แตะของที่วิ่งหนี */
 const chase = o => ({
   kind: 'chase', hand: 'tap', ...o, init(g) { g.x = V.W / 2; g.y = V.H * .4; g.n = 0; g.tx = g.x; g.ty = g.y; g.rest = .5; g.sq = 0; },
-  tap(g, x, y) { if (g.n >= o.need) return; if (Math.hypot(x - g.x, y - g.y) < 135) { g.n++; g.sq = 1; snd(o.snd || 'bonk'); AC.burst(g.x, g.y, 9, o.col); AC.pop(o.words[g.n - 1] || 'โป๊ก!', g.x, g.y - 110, '#F5C842', 74); AC.shake = .2; g.rest = 0; this.go(g); if (g.n >= o.need) g.endT = 0; } else { snd('whoosh'); AC.pop('วืด~', x, y, '#fff', 50); } },
+  tap(g, x, y) { if (g.n >= o.need) return; if (Math.hypot(x - g.x, y - g.y) < 135) { g.n++; g.sq = 1; snd(o.snd || 'bonk'); AC.burst(g.x, g.y, 9, o.col); AC.pop(o.words[g.n - 1] || 'โป๊ก!', g.x, g.y - 110, '#F5C842', 74); AC.shake = .2; g.rest = 0; this.go(g); if (g.n >= o.need) g.endT = 0; } else { g.out = (g.out || 0) + 1; snd('whoosh'); AC.pop('วืด~', x, y, '#fff', 50); } },
   go(g) { let i = 0; do { g.tx = rnd(Math.max(110, V.W / 2 - 420), Math.min(V.W - 110, V.W / 2 + 420)); g.ty = rnd(V.H * .22, V.H * .72); } while (Math.hypot(g.tx - g.x, g.ty - g.y) < 220 && i++ < 12); },
   update(g, dt) { g.sq = Math.max(0, g.sq - dt * 3); g.prog(g.n / o.need); if (g.n >= o.need) { g.endT += dt; g.x += (V.W / 2 - g.x) * dt * 6; g.y += (V.H * .62 - g.y) * dt * 6; if (g.endT > .9) g.done = true; return; } const d = Math.hypot(g.tx - g.x, g.ty - g.y), sp = (o.sp + g.n * 45) * (g.t > 12 ? .45 : 1); if (g.rest > 0) { g.rest -= dt; if (g.rest <= 0) this.go(g); } else if (d < 14) g.rest = .55; else { g.x += (g.tx - g.x) / d * Math.min(d, sp * dt); g.y += (g.ty - g.y) / d * Math.min(d, sp * dt); } },
   draw(g, x) { o.bg(g, x); const y = g.y - Math.abs(Math.sin(g.t * 11)) * (g.rest > 0 ? 6 : 26); x.fillStyle = 'rgba(22,22,28,.2)'; x.beginPath(); x.ellipse(g.x, g.y + 100, 70, 15, 0, 0, 7); x.fill(); o.body(g, x, g.x, y, 1.65 * (1 + g.sq * .25), 1.65 * (1 - g.sq * .4)); }
@@ -671,6 +677,7 @@ const tugger = () => ({
 });
 /* ---------- ด่านใหม่ของเส้นเรื่องแต่ละคน ---------- */
 Object.assign(P, {
+  home: p('M-42 -4 V54 H42 V-4', '#FFF6DC') + p('M-60 2 L0 -52 L60 2 Z', '#C8552D') + r(-14, 14, 28, 40, 4, '#8a5a35', W4),
   bike: c(-40, 18, 28, 'none', Sk(8)) + c(40, 18, 28, 'none', Sk(8)) + p('M-40 18 L-14 -22 H24 L40 18 M-14 -22 L0 18 L24 -22 M-40 18 H0 M24 -22 L18 -42 H36', 'none', 'stroke="#C8552D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"') + p('M-28 -30 H-2', 'none', Sk(10)),
   fridge: r(-44, -66, 88, 128, 12, '#CFE6F2') + p('M-44 -18 H44 M28 -50 V-32 M28 -4 V22', 'none', Sk(7)),
   iron: p('M-54 30 Q-46 -24 10 -24 H40 L52 30 Z', '#5B8DD6') + p('M-14 -24 Q-14 -50 12 -50 H34 V-24', 'none', Sk(9)),
@@ -683,21 +690,24 @@ PB.fridge = [-60, -76, 120, 150];
 /* 11) กดค้างเพื่อเดิน ปล่อยเมื่อมีคนมอง */
 const walk = o => ({
   kind: 'walk', any: 1, hand: 'tap', ...o,
-  init(g) { g.d = 0; g.st = 0; g.tm = 1.6; g.hit = 0; g.hurt = 0; g.e = 0; g.sc = 0; },
+  init(g) { g.d = 0; g.tr = 0; g.st = 0; g.tm = 2.6; g.hit = 0; g.hurt = 0; g.e = 0; g.sc = 0; },
   update(g, dt) {
-    g.hurt = Math.max(0, g.hurt - dt); if (g.d >= 1) { g.e += dt; if (g.e > .9) g.done = true; return; }
-    g.tm -= dt; if (g.tm <= 0) { g.st = (g.st + 1) % 3; g.tm = g.st === 0 ? rnd(1.3, 2.3) : g.st === 1 ? .75 : rnd(1, 1.5); if (g.st === 1) snd('ring'); if (g.st === 2) snd('slap'); g.gr = .22; }
-    const go = g.down && g.hurt <= 0; if (go) { g.d = Math.min(1, g.d + dt / (o.len || 9)); g.sc += dt * 330; }
-    if (g.st === 2 && go) { g.gr -= dt; if (g.gr <= 0) { g.hit++; g.hurt = 1.1; g.d = Math.max(0, g.d - .1); AC.shake = .35; snd('crash'); AC.pop(o.bad[(g.hit - 1) % o.bad.length], V.W / 2, V.H * .3, '#FF8E7A', 66); g.st = 0; g.tm = 1.6; } }
+    g.hurt = Math.max(0, g.hurt - dt); g.tr += ((g.st === 2 ? 1 : g.st === 1 ? .42 : 0) - g.tr) * Math.min(1, dt * 12); if (g.d >= 1) { g.e += dt; if (g.e > .9) g.done = true; return; }
+    if (g.first && !g.hit && g.st === 2 && (g.ls || 0) < 2 && (g.down || g.wait)) { g.hint('ยกนิ้วออกจากจอเลย!'); if (g.down) { g.wait = 1; return; } g.wait = 0; g.wt = 0; g.ls = (g.ls || 0) + 1; g.gr = 9; snd('coin'); }
+    g.tm -= dt; if (g.tm <= 0) { g.st = (g.st + 1) % 3; g.tm = g.st === 0 ? rnd(2, 2.9) : g.st === 1 ? 1.1 : rnd(1.1, 1.5); if (g.st === 1) snd('ring'); if (g.st === 2) snd('slap'); g.gr = .5; }
+    const go = g.down && g.hurt <= 0; if (go) { g.d = Math.min(1, g.d + dt / (o.len || 12)); g.sc += dt * 330; }
+    if (g.st === 2 && go) { g.gr -= dt; if (g.gr <= 0) { g.hit++; g.hurt = 1; g.d = Math.max(0, g.d - .04); AC.shake = .35; snd('crash'); AC.pop(o.bad[(g.hit - 1) % o.bad.length], V.W / 2, V.H * .42, '#FF8E7A', 66); g.st = 0; g.tm = 2.4; } }
     if (g.d >= 1) { snd('tada'); AC.burst(V.W / 2, V.H * .5, 20); AC.pop(o.win, V.W / 2, V.H * .28, '#F5C842', 76); }
-    g.prog(g.d); g.hint(g.st === 2 ? 'หยุด! ปล่อยนิ้ว!' : g.st === 1 ? 'ระวัง…' : 'กดค้างเพื่อเดิน');
+    g.prog(g.d); g.hint(g.d >= 1 ? 'ถึงแล้ว!' : g.hurt > 0 ? (o.buy ? 'เผลอซื้อของ เสียเงินไปแล้ว!' : 'พ่อเห็นแล้ว! จอแดงต้องยกนิ้ว') : g.st === 2 ? g.down ? 'ยกนิ้วออก!' : 'รอไฟเขียว' : g.st === 1 ? 'ไฟเหลือง เตรียมยกนิ้ว' : 'ไฟเขียว กดค้างไว้');
   },
   draw(g, x) {
-    const gy = V.H * .86, q = V.W / 2, s = Math.min(.8, V.H / 860), wk = g.down && g.hurt <= 0 && g.d < 1; fillR(x, o.sky || '#E9E1F2', 0, 0, V.W, V.H); const n = Math.ceil(V.W / 260) + 2;
+    const gy = V.H * .8, q = V.W / 2, s = Math.min(.8, V.H / 860), wk = g.down && g.hurt <= 0 && g.d < 1; fillR(x, o.sky || '#E9E1F2', 0, 0, V.W, V.H); const n = Math.ceil(V.W / 260) + 2;
     for (let i = 0; i < n; i++) { const X = ((i * 260 - g.sc) % (n * 260) + n * 260) % (n * 260) - 260; x.fillStyle = o.wall[i % o.wall.length]; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.rect(X, gy - V.H * .56, 220, V.H * .56); x.fill(); x.stroke(); if (o.deco) AC.put(g.im[o.deco[i % o.deco.length]], X + 110, gy - V.H * .34, 1.5); }
     fillR(x, o.floor || '#CFC3DE', 0, gy, V.W, V.H); x.beginPath(); x.moveTo(0, gy); x.lineTo(V.W, gy); x.stroke();
-    const wx = q + Math.min(V.W * .28, 330), c2 = g.st === 2 ? '#FF9E8E' : g.st === 1 ? '#F5C842' : '#8BD48B'; x.fillStyle = c2; x.globalAlpha = .55; x.beginPath(); x.arc(wx, gy - 210 * s, 190 * s, 0, 7); x.fill(); x.globalAlpha = 1; o.foe(g, x, wx, gy + 16, s); AC.txt(g.st === 2 ? '!!' : g.st === 1 ? '…' : '✓', wx, gy - 470 * s, 84 * s + 16, g.st === 2 ? '#C8402D' : '#fff');
+    const wx = q + Math.min(V.W * .28, 330), c2 = g.st === 2 ? '#FF9E8E' : g.st === 1 ? '#F5C842' : '#8BD48B'; x.fillStyle = c2; x.globalAlpha = .55; x.beginPath(); x.arc(wx, gy - 210 * s, 190 * s, 0, 7); x.fill(); x.globalAlpha = 1; o.foe(g, x, wx, gy + 16, s); { const lx = V.W / 2 - 200, ly = Math.max(60, gy - V.H * .56 - 64), a = V.W / 2 + 10, b = V.W / 2 + 330; for (const [c, e] of [[OL, b - 20], ['#5DAA6A', a + (b - 20 - a) * g.d]]) { x.strokeStyle = c; x.lineWidth = c === OL ? 16 : 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, ly); x.lineTo(Math.max(a, e), ly); x.stroke(); } x.lineCap = 'butt'; x.fillStyle = '#F5C842'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.arc(a + (b - 60 - a) * g.d, ly, 21, 0, 7); x.fill(); x.stroke(); AC.put(g.im[o.dest], b, ly - 6, .85); { const n = Math.max(0, o.purse - g.hit); AC.txt(o.pT || 'เงินเหลือ', V.W / 2 - 215, ly + 88, 38, '#fff'); for (let i = 0; i < o.purse; i++) AC.put(g.im[o.pIc || 'bag'], V.W / 2 - 90 + i * 74, ly + 86, .56, 0, 1, 1, i < n ? 1 : .22); } x.fillStyle = '#2c2c34'; x.strokeStyle = OL; x.lineWidth = 6; x.beginPath(); x.rect(lx - 150, ly - 46, 300, 92); x.fill(); x.stroke(); ['#8BD48B', '#F5C842', '#FF5A45'].forEach((q, i) => { x.fillStyle = g.st === i ? q : '#55555f'; x.beginPath(); x.arc(lx - 94 + i * 94, ly, g.st === i ? 36 : 26, 0, 7); x.fill(); }); }
     o.me(g, x, q - Math.min(V.W * .2, 240) + g.d * 90, gy + 22, s, wk);
+    if (g.st === 2 && g.d < 1) { x.fillStyle = `rgba(224,40,30,${.26 + wob(g.t, 12, .06)})`; x.fillRect(0, 0, V.W, V.H); x.strokeStyle = '#FF3B2A'; x.lineWidth = 34; x.strokeRect(0, 0, V.W, V.H); if (!g.wait) AC.txt(g.down ? 'หยุด! ยกนิ้วออก!' : 'ดีมาก รอไฟเขียว', q, V.H * .43, 74, g.down ? '#fff' : '#B9F0B0'); }
+    const by = V.H * .905, bt = g.d >= 1 ? ['ถึงแล้ว!', '#8BD48B'] : g.st === 2 && !g.down && g.hurt <= 0 ? ['รอ…', '#9aa3ad'] : g.hurt > 0 || g.st === 2 ? ['ยกนิ้ว!', '#FF5A45'] : g.st === 1 ? ['ระวัง', '#F5C842'] : ['กดค้าง', '#8BD48B'], dn = g.down ? 7 : 0; x.fillStyle = OL; x.beginPath(); x.rect(q - 150, by - 40, 300, 92); x.fill(); x.fillStyle = bt[1]; x.strokeStyle = OL; x.lineWidth = 7; x.beginPath(); x.rect(q - 150, by - 50 + dn, 300, 90); x.fill(); x.stroke(); AC.txt(bt[0], q, by - 4 + dn, 54, '#fff'); if (g.wait) { x.fillStyle = 'rgba(22,22,28,.6)'; x.fillRect(0, V.H * .3, V.W, V.H * .34); AC.txt('จอแดงแล้ว!', q, V.H * .39, 76, '#FF8E7A'); AC.txt('ยกนิ้วออกจากจอ', q, V.H * .53, 72, '#fff'); }
   }
 });
 /* 12) งานบ้าน 4 อย่าง แตะอันที่ใกล้เต็มก่อน */
@@ -717,6 +727,98 @@ const find = o => ({
   update(g, dt) { g.x += (g.tx - g.x) * Math.min(1, dt * 12); g.y += (g.ty - g.y) * Math.min(1, dt * 12); for (const i of g.f) { if (i.d) { i.d += dt; continue; } if (Math.hypot(i.x - g.x, i.y - g.y) < 95) { i.l += dt; if (i.l > .55) { i.d = .001; if (i.w) { g.n++; snd('coin'); AC.burst(i.x, i.y, 10); AC.pop('เจอแล้ว!', i.x, i.y - 80, '#F5C842', 64); } else { snd(i.k === 'cat' ? 'meow' : 'boing'); AC.pop(o.joke[i.k] || 'ไม่ใช่', i.x, i.y - 80, '#fff', 52); } } } else i.l = 0; } g.prog(g.n / o.want.length); if (g.n >= o.want.length) { g.e = (g.e || 0) + dt; if (g.e > 1) g.done = true; } g.hint('เจอแล้ว ' + g.n + ' จาก ' + o.want.length + ' ชิ้น'); },
   draw(g, x) { fillR(x, '#C9A877', 0, 0, V.W, V.H); x.strokeStyle = 'rgba(90,60,30,.35)'; x.lineWidth = 6; for (let i = 1; i < 8; i++) { x.beginPath(); x.moveTo(0, V.H / 8 * i); x.lineTo(V.W, V.H / 8 * i); x.stroke(); } for (const i of g.f) if (!i.d) AC.put(g.im[i.k], i.x, i.y, 1.25, i.r); const R = 175 + wob(g.t, 5, 6), e = Math.min(1, g.e || 0); x.fillStyle = `rgba(16,18,40,${.93 - e * .8})`; x.beginPath(); x.rect(0, 0, V.W, V.H); x.arc(g.x, g.y, R, 0, Math.PI * 2, true); x.fill(); x.strokeStyle = '#F5E6A8'; x.lineWidth = 8; x.beginPath(); x.arc(g.x, g.y, R, 0, 7); x.stroke(); for (const i of g.f) if (i.d) AC.put(g.im[i.k], i.x, i.y, 1.25, i.r, 1, 1, i.w ? 1 : .35); else if (i.l > 0) { x.strokeStyle = '#8BD48B'; x.lineWidth = 12; x.beginPath(); x.arc(i.x, i.y, 86, -1.57, -1.57 + i.l / .55 * 6.28); x.stroke(); } }
 });
+// ทำด่านนี้ไปเพื่ออะไร
+const GOAL = {
+ "เดินกลับบ้าน ห้ามซื้อ!": "พามันนี่เดินกลับบ้าน โดยไม่ซื้ออะไรเลย",
+ "แอบตามพ่อ!": "แอบเดินตามพ่อไปถึงร้าน โดยไม่ให้พ่อเห็น",
+ "หนีก้อนหิมะดอกเบี้ย!": "วิ่งหนีดอกเบี้ย อย่าให้มันกลิ้งทับมันนี่",
+ "ลดของไม่จำเป็น!": "ตัดของที่ไม่ต้องซื้อออก จะได้มีเงินเก็บ",
+ "ย่ากำลังบอกรหัสบัญชี!": "อย่าให้คนในโทรศัพท์ได้รหัสของย่า",
+ "โบนัสออกแล้ว!": "เก็บเงินโบนัสให้ได้มากที่สุด",
+ "อย่าเชื่อคำเร่ง!": "ช่วยมันนี่อย่าเพิ่งซื้อตามคำเร่ง",
+ "กระปุก 3 ใบ!": "ช่วยเหรียญแยกเงิน ว่าจะเก็บ ใช้ หรือแบ่ง",
+ "พ่อแม่แย่งซองโบนัส!": "ให้ซองอยู่ตรงกลาง พ่อแม่จะได้แบ่งกัน",
+ "ขัดรองเท้า!": "ขัดรองเท้าเก่าให้เงา จะได้ขายได้เงินเยอะ",
+ "รองน้ำฝน!": "อย่าให้น้ำล้นถัง ของจะได้ไม่เปียก",
+ "จับเครื่องซักผ้า!": "ปิดเครื่องให้ไว จะได้จ่ายค่าซ่อมน้อยลง",
+ "หั่นมะนาว!": "หั่นมะนาวให้เยอะ จะได้ขายได้เงินเยอะ",
+ "จับแมวซน!": "จับแมวให้ไว ของจะได้แตกน้อยลง",
+ "นวดไหล่ให้ย่า!": "นวดให้ย่าหายปวดไหล่ เป็นของขวัญวันเกิด",
+ "ไล่จับหมา!": "เอากระเป๋าเงินคืนจากหมา",
+ "ตบตู้เย็น!": "ทำให้ตู้เย็นกลับมาเย็น จะได้ไม่ต้องจ้างช่าง",
+ "ปิดข้อความลดราคา!": "อย่าเผลอซื้อของ แล้วรีบไปนอน",
+ "ส่องไฟหาเบาะแส!": "หาของ 3 อย่าง ที่บอกว่าในกล่องคืออะไร",
+ "เดินตามจังหวะ!": "พาปู่หัดเดิน ขาจะได้แข็งแรง",
+ "ร้านต้นไม้ของปู่!": "ขายของให้ลูกค้า เก็บเงินไปทะเล",
+ "ขึ้นบันได 100 ขั้น!": "พาปู่ขึ้นไปดูพระอาทิตย์ข้างบน",
+ "ร้านนวดเปิดแล้ว!": "ทำให้ลูกค้าพอใจ จะได้เงินเปิดร้าน",
+ "อย่าเพิ่งโอน!": "ช่วยย่าอย่าโอนเงินให้คนแปลกหน้า",
+ "นวดหลังปู่!": "นวดให้ปู่หายปวดหลัง",
+ "ขี่รถฝ่าถนนลื่น!": "ขี่รถกลับบ้าน ชนให้น้อยที่สุด จะได้เจ็บน้อย",
+ "ใจแข็งเข้าไว้!": "ช่วยชิลอย่าซื้อตามเพื่อน เงินจะได้ไม่หาย",
+ "หัดเดินด้วยไม้เท้า!": "พาชิลหัดเดิน ขาจะได้หายเร็ว",
+ "หั่นแครอต!": "หั่นแครอตให้เยอะ จะได้ขายได้เงินเยอะ",
+ "จับแตงโม!": "จับแตงโมให้ไว จะได้เสียเงินซ่อมน้อยลง",
+ "ลูกค้าและนักเรียนมาแล้ว!": "ดูแลทุกคนให้ทัน จะได้เงินมากขึ้น",
+ "หาของในความมืด!": "หาของไปซ่อมไฟ ยิ่งไวยิ่งเสียเงินน้อย",
+ "ขันน็อตให้แน่น!": "ซ่อมรถให้เสร็จ จะได้เงินจากลูกค้า",
+ "จับล้อรถ!": "จับล้อให้ไว จะได้จ่ายค่าล้อน้อยลง",
+ "ช่วยดึงปู่ออกมา!": "ปู่ติดเก้าอี้ ช่วยดึงปู่ออกมา",
+ "จับบัตรไปแช่แข็ง!": "เก็บบัตรไว้ในน้ำแข็ง จะได้หยุดรูดบัตร",
+ "ลุยห้างลดราคา!": "ซื้อของที่จดไว้ 4 อย่าง และไม่ซื้ออย่างอื่น",
+ "ใส่หมวกแล้ว ไปกัน!": "ขี่รถไปเล่นน้ำ โดยไม่ชนอะไร",
+ "ซิ่งไปเล่นน้ำ!": "ขี่รถไปเล่นน้ำ โดยไม่ชนอะไร",
+ "ปู่เป็นยามคืนแรก!": "ช่วยปู่จับตัวที่แอบเข้ามา",
+ "เปิดกล่องคุกกี้!": "เปิดกล่องดูว่าปู่ซ่อนอะไรไว้",
+ "ปิดสมุดบัญชี!": "ปิดสมุดให้ได้ แพลนนิ่งจะได้พัก",
+ "งานล้นมือ!": "ทำงาน 4 อย่างให้ทัน จะได้เงินมากขึ้น"
+};
+/* ---------- ตัวอย่างก่อนเริ่มด่าน และคำอธิบายเมื่อพลาดครั้งแรก ---------- */
+// AUTO เล่นให้ดูเป็นตัวอย่าง คืนตำแหน่งนิ้ว f = { x, y, on }
+const AUTO = (g, c, f, dt) => {
+  const w = Math.min(V.W, 860), q = V.W / 2, k = g.kind, press = (x, y) => { f.x = x; f.y = y; f.on = .22; c.tap?.(g, x, y); }; f.on = Math.max(0, f.on - dt); f.cd -= dt;
+  if (k === 'walk') { const on = g.st === 0 || (g.st === 1 && g.tm > .35); g.down = on; f.x = q + 110; f.y = V.H * .88; f.on = on ? .2 : 0; return; }
+  if (k === 'block' || k === 'catch') { const i = g.f.filter(i => !i.b && i.k !== 'sale').sort((a, b) => b.y - a.y)[0], t = i ? i.x : q; f.x += (t - f.x) * Math.min(1, dt * 7); f.y = V.H * .84; f.on = .2; c.drag(g, 0, 0, f.x, f.y); return; }
+  if (k === 'find') { const i = g.f.find(i => i.w && !i.d); if (i) { f.x += (i.x - f.x) * Math.min(1, dt * 2.6); f.y += (i.y - f.y) * Math.min(1, dt * 2.6); } f.on = .2; g.tx = f.x; g.ty = f.y; return; }
+  if (k === 'slice') { const bad = c.bad || ['tea', 'gacha', 'tv', 'shoe', 'sale'], i = g.f.find(i => !i.c && i.y < V.H * .62 && bad.includes(i.k)); if (f.sw) { f.sw.t += dt * 5; const s = f.sw, a = f.x, b = f.y; f.x = s.x - 170 + 340 * s.t; f.y = s.y + 60 - 120 * s.t; f.on = .2; c.drag(g, a, b, f.x, f.y); if (s.t >= 1) { f.sw = 0; f.cd = .3; } } else if (i && f.cd <= 0) { f.sw = { x: i.x + i.vx * .1, y: i.y + i.vy * .1, t: 0 }; f.x = f.sw.x - 170; f.y = f.sw.y + 60; } return; }
+  if (k === 'step') { if (Math.abs(g.a - .5) < .04) press(q + 190, V.H * .55); return; }
+  if (k === 'jump') { if (g.obs.some(o => !o.h && o.x > V.W * .46 && o.x - V.W * .46 < 175)) press(q + 150, V.H * .6); return; }
+  if (f.cd > 0) return;
+  if (k === 'mash') { press(q + 40, V.H * .5); f.cd = .24; }
+  if (k === 'tug' && Math.abs(g.b) > .14) { press(g.b > 0 ? q - V.W * .33 : q + V.W * .33, V.H * .55); f.cd = .3; }
+  if (k === 'chase' && g.rest > 0 && g.t > .4 && g.n < c.need) { press(g.x, g.y); f.cd = .9; }
+  if (k === 'whack') { const i = g.f.find(i => i.l > .55); if (i) { press(i.x, i.y); f.cd = .5; } }
+  if (k === 'sort' && g.i && !g.i.go && g.i.y > V.H * .3) { if (!f.wt) { f.wt = 1; f.cd = .9; } else { f.wt = 0; press(q + (g.i.a - 1) * Math.min(V.W, 900) / 3, V.H * .8); f.cd = .6; } }
+  if (k === 'busy') { const m = g.v.indexOf(Math.max(...g.v)); if (g.v[m] > .55) { const [x, y] = c.at(m); press(x, y); f.cd = .8; } }
+  if (k === 'serve' && !g.st && g.T - g.tm > .9) { press(q + (c.items.findIndex(i => i[0] === g.k) - 1) * w / 3, V.H * .84); f.cd = .6; }
+  if (k === 'run') { const hot = g.items.filter(i => !i.hit && i.y > V.H * .02 && i.y < V.H * .72), bad = hot.filter(i => c.badK.includes(i.k)).map(i => i.l), good = hot.find(i => !c.badK.includes(i.k) && !bad.includes(i.l)), t = good ? good.l : bad.includes(g.lane) ? [1, 0, 2].find(l => !bad.includes(l)) : g.lane; if (t !== undefined && t !== g.lane) { press(q + (t - 1) * Math.min(V.W, 820) / 3, V.H * .88); f.cd = .5; } }
+};
+const finger = (g, f) => { const s = clamp(V.H / 700, .8, 1.25); if (f.x < 0) return; if (f.on > 0) { const x = AC.x; x.strokeStyle = '#fff'; x.lineWidth = 12; x.globalAlpha = .9; x.beginPath(); x.arc(f.x, f.y, 46 * s, 0, 7); x.stroke(); x.strokeStyle = '#C8552D'; x.lineWidth = 6; x.beginPath(); x.arc(f.x, f.y, 46 * s, 0, 7); x.stroke(); x.globalAlpha = 1; } AC.put(f.im, f.x + 8 * s, f.y + (f.on > 0 ? 54 : 84) * s, 1.25 * s * (f.on > 0 ? .92 : 1.05)); };
+// WHY[ด่าน] = [ตัวนับที่บอกว่าพลาด, คำอธิบาย]
+const WHY = {
+  run: [(g, c) => g.row >= c.rows.length ? 0 : g.hits + (g.stack?.length || 0), 'เราชนของที่ต้องหลบ ให้มองข้างบนไว้ก่อน แล้วแตะช่องที่ว่างเพื่อหนี'],
+  chase: [g => (g.out || 0) > 1 ? 1 : 0, 'แตะไม่โดน รอตอนมันหยุดพัก แล้วค่อยแตะที่ตัวมัน'],
+  jump: [g => g.trip, 'สะดุดใบแจ้งหนี้! ให้แตะจอก่อนมันมาถึงตัว มันนี่จะกระโดดข้าม'],
+  slice: [g => g.oops, 'เราไปโดนของที่ห้ามโดน ให้ยกนิ้วก่อน แล้วลากผ่านเฉพาะของที่ต้องตัด'],
+  block: [g => g.leak, 'ตัวเลขตกถึงโทรศัพท์แล้ว ให้ลากแพลนนิ่งไปรอตรงใต้ตัวเลข'],
+  catch: [g => g.hurt > 0 ? 1 : 0, 'โดนป้ายลดราคา เลยเสียไป 1 ถุง ให้หลบป้าย แล้วรับแค่ถุงเงิน'],
+  whack: [g => g.miss, 'ปิดไม่ทัน! ข้อความอยู่แค่แป๊บเดียว ให้แตะที่ตัวข้อความ มันจะหายไป'],
+  sort: [g => g.bad > 0 ? 1 : 0, 'ยังไม่ตรง ให้อ่านคำข้างบน แล้วแตะกระปุกที่ตรงกัน ไม่ต้องรีบ'],
+  tug: [g => g.tear, 'ซองขาดเพราะเอียงไปฝั่งเดียว ถ้าซองไปทางซ้าย ให้แตะฝั่งขวา'],
+  walk: [g => g.hit, (g, c) => c.whyT + ' ไฟเขียวให้กดค้าง จอแดงให้ยกนิ้วออก'],
+  busy: [g => g.miss, 'แถบเต็มแล้วไม่มีใครดูแล! แตะช่องไหน แถบช่องนั้นจะว่าง ให้แตะช่องที่แถบยาวที่สุดก่อน'],
+  find: [g => g.f.filter(i => i.d && !i.w).length, 'อันนี้ไม่ใช่ของที่หา ให้ลากไฟฉายไปที่อื่น แล้วหยุดค้างไว้บนของที่ใช่'],
+  step: [g => g.miss, 'แตะเร็วไปหรือช้าไป ให้รอรูปเท้าเข้ามาในช่องสีเขียว แล้วค่อยแตะ'],
+  serve: [g => g.miss, 'ดูรูปในวงกลมข้างลูกค้า แล้วแตะปุ่มที่มีรูปเหมือนกัน ก่อนแถบหมด']
+};
+async function whyCard(kind, cfg) { const w = WHY[kind][1]; popup(`<small>เมื่อกี้เกิดอะไรขึ้น?</small>${ic('hand')}<p>${typeof w === 'function' ? w(0, cfg) : w}</p><button class="big">เข้าใจแล้ว เล่นต่อ</button>`, 'chap why'); await press('.big'); unpop(); }
+// เล่นตัวอย่างวนไปจนกว่าจะกดเริ่ม
+function demo(cfg, G) {
+  let on = 1, last = performance.now(), g, f, fresh1; hush = 1; const im = G.im; let hand; AC.img([], ['hand']).then(o => { hand = o.hand; });
+  const start = () => { g = { t: 0, kind: cfg.kind, im, px: V.W / 2, py: V.H / 2, down: false, hint() { }, prog() { }, list() { } }; f = { x: V.W * .72, y: V.H * .7, on: 0, cd: .5 }; AC.parts = []; AC.pops = []; AC.shake = 0; cfg.init?.(g); }; start(); let VW = V.W + V.H;
+  const loop = n => { if (!on) return; const dt = Math.min(.034, (n - last) / 1000) * .85; last = n; if (VW !== V.W + V.H) { VW = V.W + V.H; start(); } if (over.hidden) { hush = 1; g.t += dt; AUTO(g, cfg, f, dt); cfg.update(g, dt); hush = 0; AC.shake = 0; AC.step(dt); AC.frame(g, cfg); f.im = hand; if (hand) finger(g, f); if (g.done || g.t > 11) start(); } requestAnimationFrame(loop); }; hush = 0; requestAnimationFrame(loop);
+  return () => { on = 0; hush = 0; AC.parts = []; AC.pops = []; AC.shake = 0; };
+}
 /* ---------- เส้นเรื่องของแต่ละคน ----------
    ST[ใคร] = ชื่อเรื่อง เป้าหมาย แถบ 2 แถบ (a, b) บท ตอนจบ
    S.a / S.b = ค่าแถบ, S.f = สิ่งที่เคยเลือกไว้ */
@@ -761,10 +863,12 @@ ST.money = {
   async intro() { scene('home', { money: [.32, 'sweat'], coin: [.7, 'normal'] }); await say('money', 'sweat', 'รองเท้าขาดอีกแล้ว… นิ้วเท้าโผล่ออกมาเลย'); await say('coin', 'think', 'ทำไมพ่อไม่ซื้อคู่ใหม่ล่ะครับ?'); await say('money', 'happy', 'ไม่เป็นไรน่า~ ซื้อของให้ลูกก่อนดีกว่า'); await say('coin', 'worried', 'แต่พ่อต้องใส่ไปประชุมใหญ่สิ้นปีนี่ครับ', { o: { money: 'shocked' } }); await nar('มันนี่เลยตั้งใจว่า จะเก็บเงินซื้อรองเท้าให้ทันวันประชุม'); },
   ch: [
     { t: 'เงินเดือนออก!', s: 'มันนี่เพิ่งได้เงินเดือน และทางกลับบ้านต้องเดินผ่านห้าง', i: 'sale', async run() {
-      scene('mall', { money: [.35, 'happy'] }); await say('money', 'happy', 'โอ้โห หุ่นยนต์ลดราคา! เหรียญต้องชอบแน่ๆ', { act: 'jump' }); const k = await opt('มันนี่จะทำยังไงดี?', [['a', 'robot', 'ซื้อหุ่นยนต์ให้ลูก', 'ลูกดีใจ แต่ไม่ได้เก็บเงิน'], ['b', 'shoe', 'ห้ามใจ แล้วเดินกลับบ้าน', 'เล่นด่านเดินผ่านห้าง']]);
+      scene('mall', { money: [.35, 'happy'] }); await say('money', 'happy', 'โอ้โห หุ่นยนต์ลดราคา! เหรียญต้องชอบแน่ๆ', { act: 'jump' }); const k = await opt('มันนี่จะทำยังไงดี?', [['a', 'robot', 'ซื้อหุ่นยนต์ให้ลูก', 'ลูกดีใจ แต่ไม่ได้เก็บเงิน'], ['b', 'shoe', 'ไม่ซื้อ แล้วเดินกลับบ้าน', 'เก็บเงินได้ 1 ถุง ถ้าผ่านร้านลดราคาไปได้']]);
       if (k === 'a') { S.items.robot = 1; S.f.gift = (S.f.gift || 0) + 1; scene('home', { money: [.3, 'happy'], coin: [.68, 'happy'] }); add(0, 1); await say('coin', 'happy', 'เย้! ขอบคุณครับพ่อ!', { act: 'jump' }); await say('money', 'sweat', 'ลูกดีใจก็ดีแล้ว… แต่ค่ารองเท้ายังไม่ได้เก็บเลย'); return; }
-      const g = await action(walk({ title: 'เดินผ่านห้าง!', how: 'กดค้างเพื่อเดิน ถ้าป้ายลดราคาหันมา ให้ปล่อยนิ้ว', tip: 'กดค้างเพื่อเดิน', bad: ['ซื้อมาจนได้!', 'หลงซื้ออีกแล้ว!', 'ใจอ่อนอีกแล้ว!'], win: 'ถึงบ้านแล้ว!', wall: ['#EE7C8E', '#F5C842', '#8FC1D9'], deco: ['tea', 'robot', 'doll', 'gacha'], ch: [['money', 'normal'], ['money', 'sweat'], ['money', 'shocked']], ob: ['sale', 'tea', 'robot', 'doll', 'gacha'], foe(g, x, X, Y, s) { AC.put(g.im.sale, X, Y - 200 * s, 2.3 * s * (g.st === 2 ? 1.25 : 1), g.st === 2 ? wob(g.t, 30, .12) : wob(g.t, 3, .05)); }, me(g, x, X, Y, s, w) { AC.who(g.im[g.hurt > 0 ? 'money_shocked' : w ? 'money_normal' : 'money_sweat'], X, Y, s, w ? wob(g.t, 14, .08) : 0, w ? Math.abs(wob(g.t, 14, .05)) : 0); } }));
-      scene('home', { money: [.3, g.hit < 3 ? 'happy' : 'sweat'], planning: [.7, 'happy'] }, { quiet: 1 }); if (g.hit < 3) { add(1, 0); await say('money', 'happy', 'ผมผ่านห้างมาได้ โดยไม่ซื้ออะไรเลย!', { act: 'jump' }); await say('planning', 'shocked', 'คุณเป็นไข้หรือเปล่าคะเนี่ย!?'); } else { add(0, 1); await say('money', 'sweat', 'ถึงบ้านแล้ว… แต่ได้ของมา 3 ถุงเลย', { o: { planning: 'shocked' } }); } } },
+      const g = await action(walk({ title: 'เดินกลับบ้าน ห้ามซื้อ!', dest: 'home', purse: 3, buy: ['tea', 'robot', 'doll'], whyT: 'มันนี่เดินตอนจอแดง เลยเห็นป้ายลดราคา แล้วเผลอซื้อของ เสียเงินไป 1 ถุง', how: 'ไฟเขียว กดค้างเพื่อเดิน จอแดง ให้ยกนิ้วออก แล้วรอไฟเขียว', tip: 'กดค้างเพื่อเดิน', bad: ['เผลอซื้อชานม!', 'เผลอซื้อหุ่นยนต์!', 'เผลอซื้อตุ๊กตา!'], win: 'ถึงบ้านแล้ว!', wall: ['#EE7C8E', '#F5C842', '#8FC1D9'], deco: ['tea', 'robot', 'doll', 'gacha'], ch: [['money', 'normal'], ['money', 'sweat'], ['money', 'shocked']], ob: ['sale', 'tea', 'robot', 'doll', 'gacha', 'home', 'bag'], foe(g, x, X, Y, s) { // ป้ายหันจริง: ไฟเขียวเห็นด้านหลัง ไฟแดงหันหน้ามามีตา
+        const c = Math.cos(Math.PI * (1 - g.tr)), z = s * (1 + g.tr * .35); x.save(); x.translate(X, Y - 215 * s); x.strokeStyle = OL; x.lineWidth = 12 * s; x.beginPath(); x.moveTo(0, 60 * z); x.lineTo(0, 215 * s); x.stroke(); x.scale(z * Math.max(.08, Math.abs(c)), z); if (g.st === 2) x.rotate(wob(g.t, 26, .05)); x.lineWidth = 9; x.fillStyle = c > 0 ? '#E2504A' : '#B98350'; x.beginPath(); x.rect(-125, -100, 250, 190); x.fill(); x.stroke();
+        if (c > 0) { for (const e of [-1, 1]) { x.fillStyle = '#fff'; x.beginPath(); x.arc(e * 48, -40, 34, 0, 7); x.fill(); x.lineWidth = 7; x.stroke(); x.fillStyle = OL; x.beginPath(); x.arc(e * 48 - 12, -34, 14, 0, 7); x.fill(); } AC.txt('ลด!', 0, 45, 78); } else { x.strokeStyle = '#8a5a35'; x.lineWidth = 8; for (const l of [-45, 0, 45]) { x.beginPath(); x.moveTo(-105, l); x.lineTo(105, l); x.stroke(); } } x.restore(); }, me(g, x, X, Y, s, w) { AC.who(g.im[g.hurt > 0 ? 'money_shocked' : w ? 'money_normal' : 'money_sweat'], X, Y, s, w ? wob(g.t, 14, .08) : 0, w ? Math.abs(wob(g.t, 14, .05)) : 0); } }));
+      scene('home', { money: [.3, g.hit < 3 ? 'happy' : 'sweat'], planning: [.7, 'happy'] }, { quiet: 1 }); if (g.hit < 3) { add(1, 0); await say('money', 'happy', g.hit ? `เผลอซื้อไป ${g.hit} อย่าง แต่ยังเหลือเงินเก็บ!` : 'ผมกลับถึงบ้าน โดยไม่ซื้ออะไรเลย!', { act: 'jump' }); await say('planning', 'shocked', 'คุณเป็นไข้หรือเปล่าคะเนี่ย!?'); } else { add(0, 1); await say('money', 'sweat', 'ถึงบ้านแล้ว… แต่เผลอซื้อของจนไม่เหลือเงินเก็บเลย', { o: { planning: 'shocked' } }); } } },
     { t: 'ชิลชวนกินบุฟเฟต์', s: 'ชิลอยากไปกินบุฟเฟต์กับมันนี่ แต่มันนี่กำลังเก็บเงิน', i: 'heart', async run() {
       scene('road', { money: [.28, 'normal'], chill: [.68, 'happy'] }); await say('chill', 'happy', 'มันนี่! เย็นนี้ไปกินบุฟเฟต์กัน!', { act: 'jump' }); const k = await opt('จะตอบชิลว่าอะไร?', [['a', 'heart', 'ไปสิ!', 'สนุก แต่ไม่ได้เก็บเงิน'], ['b', 'bag', 'บอกตรงๆ ว่ากำลังเก็บเงิน', 'ชิลอาจจะเข้าใจ'], ['c', 'chill', 'โกหกว่าไม่ว่าง', 'เก็บเงินได้ แต่ไม่สบายใจ']]);
       if (k === 'a') { add(0, 1); await say('chill', 'happy', 'อิ่มมาก! จานที่ 14 แล้ว!', { act: 'jump' }); await say('money', 'sweat', 'อิ่มจนเดินไม่ไหว… แล้วค่ารองเท้าล่ะ?'); }
@@ -865,7 +969,7 @@ ST.coin = {
       const b = BOX[S.f.x]; scene('home', { coin: [.28, 'normal'], grandpa: [.7, 'normal'] }); await say('grandpa', 'sweat', 'กล่องเหรอ? ปู่ไม่รู้! ปู่ไม่ได้ช่วยซ่อนด้วย!', { act: 'shake' }); const k = await opt('จะถามปู่ว่าอะไร?', [['a', 'coin', 'ในกล่องคืออะไรครับ?', 'ถามตรงๆ'], ['b', 'grandpa', 'มันใช้ทำอะไรครับ?', 'ถามอ้อมๆ'], ['c', 'candy', 'ให้ลูกอมปู่ 1 เม็ด', 'ปู่ชอบกินลูกอม']]);
       if (k === 'a') { await say('grandpa', 'happy', 'ในกล่องก็มี… อากาศไง! ฮ่าๆๆ', { act: 'jump' }); await say('coin', 'worried', 'ปู่ไม่ยอมบอกเลย…'); } else if (k === 'b') { await say('grandpa', 'happy', 'อ๋อ มันคือ… อุ๊บ! ปู่พูดอะไรออกไป'); await clue(b.gp); } else { add(0, -1); await say('grandpa', 'happy', 'อร่อย! งั้นปู่ใบ้ให้นิดหนึ่งนะ', { act: 'jump' }); await clue(b.gp2); } } },
     { t: 'แอบตามพ่อ', s: 'วันเสาร์พ่อออกไปข้างนอกคนเดียว เหรียญเลยแอบเดินตาม', i: 'shoe', async run() {
-      const b = BOX[S.f.x]; scene('road', { money: [.7, 'happy'], coin: [.2, 'normal'] }); await say('money', 'happy', 'ไปซื้อของแป๊บเดียวนะ! ห้ามใครตามมา!'); const g = await action(walk({ title: 'แอบตามพ่อ!', how: 'กดค้างเพื่อเดิน ถ้าพ่อหันมา ให้ปล่อยนิ้ว เหรียญจะซ่อนหลังพุ่มไม้', tip: 'กดค้างเพื่อเดิน', bad: ['พ่อเห็นแล้ว!', 'เหรียญ!?', 'ใครน่ะ!?'], win: 'ถึงร้านแล้ว!', sky: '#CDEBF5', wall: ['#F6E9CF', '#F9D5DE', '#DCE9E4'], deco: ['leaf', 'book', 'candy'], floor: '#8b8f99', ch: [['money', 'happy'], ['money', 'shocked'], ['money', 'think'], ['coin', 'happy'], ['coin', 'shocked']], ob: ['leaf', 'book', 'candy'], foe(g, x, X, Y, s) { AC.who(g.im[g.st === 2 ? 'money_shocked' : g.st === 1 ? 'money_think' : 'money_happy'], X, Y, s, g.st ? 0 : wob(g.t, 10, .05)); }, me(g, x, X, Y, s, w) { AC.who(g.im[g.hurt > 0 ? 'coin_shocked' : 'coin_happy'], X, Y, s * .74, w ? wob(g.t, 16, .1) : 0); if (!w && g.hurt <= 0) AC.put(g.im.leaf, X, Y - 95 * s, 1.35 * s); } }));
+      const b = BOX[S.f.x]; scene('road', { money: [.7, 'happy'], coin: [.2, 'normal'] }); await say('money', 'happy', 'ไปซื้อของแป๊บเดียวนะ! ห้ามใครตามมา!'); const g = await action(walk({ title: 'แอบตามพ่อ!', dest: 'cart', purse: 3, pIc: 'heart', pT: 'โอกาส', whyT: 'เหรียญเดินตอนจอแดง พ่อมองเห็นพอดี เลยเสียโอกาสไป 1 ครั้ง', how: 'ไฟเขียว กดค้างเพื่อเดิน จอแดง ให้ยกนิ้วออก เหรียญจะซ่อน', tip: 'กดค้างเพื่อเดิน', bad: ['พ่อเห็นแล้ว!', 'เหรียญ!?', 'ใครน่ะ!?'], win: 'ถึงร้านแล้ว!', sky: '#CDEBF5', wall: ['#F6E9CF', '#F9D5DE', '#DCE9E4'], deco: ['leaf', 'book', 'candy'], floor: '#8b8f99', ch: [['money', 'happy'], ['money', 'shocked'], ['money', 'think'], ['coin', 'happy'], ['coin', 'shocked']], ob: ['leaf', 'book', 'candy', 'cart', 'heart'], foe(g, x, X, Y, s) { AC.who(g.im[g.st === 2 ? 'money_shocked' : g.st === 1 ? 'money_think' : 'money_happy'], X, Y, s * (1 + g.tr * .15), g.st ? 0 : wob(g.t, 10, .05)); AC.txt(g.st === 2 ? 'ใครน่ะ!?' : g.st === 1 ? 'เอ๊ะ…' : 'ลา ลา~', X, Y - 415 * s * (1 + g.tr * .15), 50, g.st === 2 ? '#FFD27A' : '#fff'); }, me(g, x, X, Y, s, w) { AC.who(g.im[g.hurt > 0 ? 'coin_shocked' : 'coin_happy'], X, Y, s * .74, w ? wob(g.t, 16, .1) : 0); if (!w && g.hurt <= 0) AC.put(g.im.leaf, X, Y - 95 * s, 1.35 * s); } }));
       scene('mall', { money: [.7, 'happy'], coin: [.24, g.hit < 3 ? 'happy' : 'sweat'] }, { quiet: 1 }); if (g.hit < 3) await clue(b.dad); else { await say('money', 'shocked', 'เหรียญ! ตามพ่อมาทำไมเนี่ย!'); await say('coin', 'sweat', 'ผม… มาซื้อขนมครับ'); await nar('พ่อจับได้! เลยไม่ได้เบาะแสจากตอนนี้'); } } },
     { t: 'สมุดของแม่', s: 'แม่จดทุกอย่างลงสมุด ในนั้นต้องมีคำตอบแน่ๆ', i: 'note', async run() {
       const b = BOX[S.f.x]; scene('home', { planning: [.68, 'normal'], coin: [.28, 'normal'] }); await say('planning', 'normal', 'สมุดนี้ห้ามดูนะลูก มันเป็น… เรื่องของผู้ใหญ่'); const k = await opt('จะทำยังไงดี?', [['a', 'note', 'แอบเปิดดูตอนแม่เผลอ', 'ได้เบาะแส แต่แม่อาจเสียใจ'], ['b', 'coin', 'บอกแม่ว่าอยากช่วยเก็บเงิน', 'พูดกับแม่ตรงๆ'], ['c', 'candy', 'ให้ลูกอมแม่ 1 เม็ด', 'แม่ชอบของหวาน', S.b < 1 ? 'ลูกอมหมดแล้ว' : '']]);
@@ -1183,7 +1287,7 @@ const EV = {
     rows.push(pr('robot', 'uni'), pr('cart', 'piggy'), pr('gym', 'sale'), pr('box', 'cart'), pr('med', 'robot'), pr('egg', 'doll'), pr('uni', 'gym'), pr('piggy', 'sale'), pr('cart', 'sale'));
     const paint = g => g.list(need.map(k => `<span class="${g.got.includes(k) ? 'y' : ''}">${ic(k)}</span>`).join(''));
     const g = await action(runner({
-      title: 'ลุยห้างลดราคา!', how: 'แตะหรือลากซ้าย-ขวา ให้มันนี่เปลี่ยนช่อง', key: kk(['egg', 'med'], 'ของที่จดไว้ เก็บ!') + kk(['doll', 'sale'], 'ของไม่จำเป็น หลบ!'), tip: 'เก็บของที่จดไว้ให้ครบ', ch: [['money', 'happy'], ['money', 'shocked'], ['planning', 'shocked']], ob: [...need, ...tmp, 'cart', 'box', 'sale'], rows, gap: 1.62, side: '#D8CBE8', floor: '#F3ECFA', line: '#D3C4E6',
+      title: 'ลุยห้างลดราคา!', how: 'แตะหรือลากซ้าย-ขวา ให้มันนี่เปลี่ยนช่อง', key: kk(['egg', 'med'], 'เก็บ!') + kk(['doll', 'sale'], 'หลบ!'), tip: 'เก็บของที่จดไว้ให้ครบ', ch: [['money', 'happy'], ['money', 'shocked'], ['planning', 'shocked']], ob: [...need, ...tmp, 'cart', 'box', 'sale'], rows, badK: ['cart', 'sale', 'doll', 'robot', 'gym', 'box'], gap: 1.62, side: '#D8CBE8', floor: '#F3ECFA', line: '#D3C4E6',
       setup(g) { g.stack = []; g.near = 0; g.pn = 0; g.bonk = 0; paint(g); },
       hit(g, i, X, Y) {
         if (need.includes(i.k)) { if (!g.got.includes(i.k)) g.got.push(i.k); snd('coin'); AC.burst(X, Y, 7, ['#8BD48B', '#fff']); AC.pop({ egg: 'ไข่!', med: 'ยาปู่!', uni: 'ชุดนักเรียน!', piggy: 'กระปุก!' }[i.k], X, Y - 90, '#B9F0B0', 62); paint(g); }
@@ -1210,7 +1314,7 @@ const EV = {
     if (k === 'c') { enter('coin', .43, 'normal', { from: -.4 }); await say('coin', 'think', 'น้าชิลครับ ถ้ารถล้ม ใครจะจ่ายค่าหมอล่ะ?', { snd: 'boing' }); await say('chill', 'normal', 'เอ่อ… น้าไม่เคยคิดเลย…'); await say('coin', 'happy', 'งั้นใส่หมวก แล้วทำประกันก่อนไปนะครับ', { o: { chill: 'shocked', money: 'shocked' }, snd: 'bonk' }); }
     const hel = k !== 'a', rows = [[['hole', 1]], [['dog', 0]], [['heart', 2]], [['hole', 0], ['hole', 1]], [['dog', 1], ['heart', 0]], [['hole', 2], ['dog', 1]], [['heart', 1], ['hole', 0]], [['dog', 0], ['hole', 2]], [['hole', 1], ['heart', 2]]];
     const g = await action(runner({
-      title: hel ? 'ใส่หมวกแล้ว ไปกัน!' : 'ซิ่งไปเล่นน้ำ!', how: 'แตะหรือลากซ้าย-ขวา ให้รถเปลี่ยนช่อง', key: kk(['hole', 'dog'], 'หลบ!') + kk(['heart'], 'เก็บ!'), tip: hel ? 'หลบหลุมและหมา เก็บหัวใจ' : 'หลบหลุมและหมา เก็บหัวใจ', ch: [['chill', 'happy', { phone: false, rightArm: 'down' }], ['chill', 'shocked'], ['money', 'happy'], ['money', 'shocked']], ob: ['hole', 'dog', 'heart', 'moto', 'helmet', 'melon'], rows: [...rows, [['melon', 0], ['melon', 1], ['melon', 2]]], gap: 1.5, side: '#9CCB86', floor: '#8b8f99', line: '#fff',
+      title: hel ? 'ใส่หมวกแล้ว ไปกัน!' : 'ซิ่งไปเล่นน้ำ!', how: 'แตะหรือลากซ้าย-ขวา ให้รถเปลี่ยนช่อง', key: kk(['hole', 'dog'], 'หลบ!') + kk(['heart'], 'เก็บ!'), tip: hel ? 'หลบหลุมและหมา เก็บหัวใจ' : 'หลบหลุมและหมา เก็บหัวใจ', ch: [['chill', 'happy', { phone: false, rightArm: 'down' }], ['chill', 'shocked'], ['money', 'happy'], ['money', 'shocked']], ob: ['hole', 'dog', 'heart', 'moto', 'helmet', 'melon'], rows: [...rows, [['melon', 0], ['melon', 1], ['melon', 2]]], badK: ['hole', 'dog', 'melon'], gap: 1.5, side: '#9CCB86', floor: '#8b8f99', line: '#fff',
       setup(g) { g.love = 0; },
       hit(g, i, X, Y) { if (i.k === 'heart') { g.love++; snd('coin'); AC.pop('สนุก!', X, Y - 90, '#FFB9C6', 60); return; } g.hits++; g.hurt = .8; AC.shake = .35; snd(hel ? 'bonk' : 'crash'); AC.burst(X, Y, 10, i.k === 'melon' ? ['#E2504A', '#4E9A4A'] : undefined); AC.pop(i.k === 'melon' ? 'รถแตงโม!!!' : i.k === 'dog' ? 'โฮ่ง!!' : hel ? 'โป๊ก! หมวกช่วยไว้' : 'โอ๊ยยย!', X, Y - 100, '#FFD27A', 62); },
       item(g, x, i, X, Y, s, a) { AC.put(g.im[i.k], X, Y, s * (i.k === 'melon' ? 1.2 : 1), i.k === 'melon' ? g.t * 5 : 0, 1, 1, Math.max(0, a)); },
@@ -1401,7 +1505,7 @@ async function howTo() {
   if (S?.st) { const t = bookS(); popup(`<h2>วิธีเล่น</h2><p class="em">${t.goal}</p><div class="alb hw">${t.teach.map(q => `<div class="y">${ic(q[0] === '#nbB' ? 'note' : t.bars[q[0] === '.ga.m' ? 0 : 1][0])}<span><b>${q[1]}</b><small>${q[2]}</small></span></div>`).join('')}<div class="y">${ic('hand')}<span><b>ด่านแอคชั่น</b><small>มีบอกวิธีก่อนเริ่มทุกด่าน พลาดก็เล่นต่อได้</small></span></div></div><button class="big">เข้าใจแล้ว</button>`, 'nb res'); await press('.big'); unpop(); return; }
   const r = (i, b, t) => `<div class="y">${i}<span><b>${b}</b><small>${t}</small></span></div>`;
   popup(`<h2>วิธีเล่น</h2><div class="alb hw">${r(ic('note'), 'เป้าหมาย', 'เติมสมุดให้ครบ 6 ช่องก่อนหมดปี โดยไม่ให้เงินหรือความสุขใกล้หมด')}${r(faceIc('money', 'happy', ''), 'ปุ่มส้ม: ตามใจมันนี่', 'กดได้ไม่จำกัด บางครั้งก็ดีที่สุด')}${r(faceIc('planning', 'shocked', ''), 'ปุ่มม่วง: แพลนนิ่งห้าม', 'ใช้ได้ 2 ครั้งต่อรอบ เก็บไว้ใช้กับเรื่องสำคัญ')}${r(faceIc('coin', 'think', ''), 'ปุ่มเหลือง: เหรียญถาม', 'ใช้ได้ 2 ครั้งต่อรอบ อาจเจอเรื่องที่ไม่มีใครรู้')}${r(ic('hand'), 'ด่านแอคชั่น', 'มีบอกวิธีก่อนเริ่มทุกด่าน พลาดก็เล่นต่อได้')}</div><div class="mn2"><button class="big s">สอนใหม่</button><button class="big">เข้าใจแล้ว</button></div>`, 'nb res');
-  if (await press('.big') === 0) { store.d.co = {}; store.d.know = 0; store.save(); } unpop();
+  if (await press('.big') === 0) { store.d.co = {}; store.d.why = {}; store.d.know = 0; store.save(); } unpop();
 }
 layout(); (async () => { for (; ;) { S = await home(); await play(); } })();
 document.fonts?.ready.then(layout);
