@@ -63,7 +63,7 @@ svg{display:block;overflow:visible}h1,h2,.big,.ask{font-family:Kanit,sans-serif;
 .res{gap:.4rem}.res h1{font-size:2.2rem;line-height:1.2;color:var(--orange)}.res canvas{width:min(9.8rem,25vh);height:auto;border:var(--b);border-radius:.7rem}.scr{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}.res .sh{font-size:1.45rem}.sm a{border:.15rem solid var(--ol);border-radius:.8rem;background:#fff;color:var(--ol);text-decoration:none;font:500 1rem Kanit;min-height:2.75rem;display:grid;place-items:center}.cr{font-size:.92rem;border-top:.12rem dashed #b9a987;padding-top:.4rem;width:100%}
 .hr{display:flex;align-items:center;justify-content:center;gap:.7rem;min-height:9.9rem}.hr i{font:700 2rem Kanit}.hp{width:5.5rem;height:8.6rem}.hi svg{width:6rem;height:6rem}.mc{display:grid;justify-items:center;background:var(--c);border:var(--b);border-radius:.9rem;padding:.6rem .3rem;width:5.6rem}.mc svg{width:3rem;height:3rem}.mc b{font:700 .95rem Kanit}.mc.on{transform:translateY(-.8rem) scale(1.1);box-shadow:0 .3rem 0 var(--ol)}.hw h2{font-size:1.7rem}.hw p{font-size:1.2rem}
 .kl{display:grid;gap:.15rem;justify-items:start;font-size:1rem}.kl p{display:flex;align-items:center;gap:.5rem}.kl svg{width:1.8rem;height:1.8rem}
-.lf{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;width:100%}.lfb{grid-column:1/3}.lfb b{font-size:1.4rem}.lf div{display:flex;align-items:center;justify-content:center;gap:.3rem;border:.15rem dashed #b9a987;border-radius:.9rem;color:#75684c;font-size:.98rem;min-height:3rem;padding:.2rem .3rem;line-height:1.4}.lf svg{width:1.4rem;height:1.4rem;flex:none}
+.lf{display:grid;gap:.45rem;width:100%}.lfb{display:flex;align-items:center;gap:.7rem;background:#fff;color:var(--ol);text-align:left;padding:.35rem .7rem;line-height:1.3}.lfb svg{width:2.9rem;height:2.9rem;flex:none}.lfb span{flex:1}.lfb b{display:block;font-size:1.2rem}.lfb small{font-size:.86rem;line-height:1.38}.lfb .u{color:#1c7a45}.lfb .d{color:#b3261e}.lfb .u::before{content:"+ "}.lfb .d::before{content:"− "}
 .gl{display:grid;gap:.6rem;width:100%}.glb{display:flex;align-items:center;gap:.8rem;background:#fff;color:var(--ol);text-align:left}.glb svg{width:3.4rem;height:3.4rem;flex:none}.glb b{font-size:1.35rem;display:block}.glb small{font-size:1rem}.glb span{flex:1}.glb em{font:500 .95rem Kanit;background:#F1E6CF;border-radius:.6rem;padding:.15rem .5rem;white-space:nowrap}
 /* หน้าแรก */
 .home #strip{display:none}.home #panel{height:auto;padding:1rem 1.2rem 1.1rem;text-align:center;gap:.7rem}.home #panel h1{font-size:2rem;line-height:1.25;color:var(--orange)}.home #panel p{font-size:1.1rem}.hero{position:absolute;inset:auto 0 0}.hero svg{width:100%;max-height:100%}.home #pw{display:none}
@@ -112,13 +112,14 @@ svg{display:block;overflow:visible}h1,h2,.big,.ask{font-family:Kanit,sans-serif;
 .tight .pp:has(>.one){gap:.2rem;padding-block:.5rem;font-size:1rem}.tight .pp:has(>.one) .cb{height:2.3rem}.tight .pp:has(>.one) h2{font-size:1.25rem}.tight .cmpw{gap:.4rem}.tight .one{font-size:.92rem;padding:.1rem .6rem}.tight .one>b{font-size:1rem}
 .tight .res{gap:.25rem;padding-block:.4rem}.tight .res h1{font-size:1.6rem}.tight .res .big{min-height:2.5rem;padding:.2rem;font-size:1.15rem}.tight .res .sm a{min-height:2.3rem}.tight .cr{font-size:.82rem;padding-top:.15rem}
 .tight .inf{gap:0;font-size:.82rem;line-height:1.3}.tight .inf b{font-size:.95rem}.tight .inf svg{width:1.3rem;height:1.3rem}
+.land .lf{grid-template-columns:1fr 1fr}.land .lfb:last-child{grid-column:1/3}.tight .lv{gap:.3rem;padding-block:.5rem}.tight .lf{gap:.35rem}.tight .lfb{padding:.15rem .5rem;min-height:2.6rem}.tight .lfb svg{width:2.3rem;height:2.3rem}.tight .lfb b{font-size:1.05rem}.tight .lfb small{font-size:.8rem}
 @media (max-width:740px){.tight #strip{grid-template-columns:7rem minmax(0,1fr);gap:.3rem}.tight #pyr svg{width:7rem;height:auto}.tight .say p{font-size:.76rem}.tight .say b{font-size:.76rem}.tight .say .fa{width:1.7rem;height:1.7rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 
 </style>
 </head>
 <body>
-<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261227-0339)</noscript>
+<noscript>เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ครับ (รุ่น 20261227-0405)</noscript>
 <div id="app"><header id="hud"></header><main id="stage"><svg id="bd" aria-hidden="true"></svg><div id="fx"></div></main><section id="strip"><div id="pyr"></div><div id="talk"></div></section><section id="panel" aria-live="polite"></section></div>
 <div id="over" hidden></div>
 <script>
@@ -392,29 +393,39 @@ const BG = {
   sea: (W, H, G) => `<rect width="${W}" height="${H}" fill="#BFE6F2"/>` + c(W / 2 + 250, H * .16, 50, '#F5C842') + `<rect y="${G - 250}" width="${W}" height="150" fill="#4FA9C9"/><path d="M0 ${G - 215} ${'q25 -16 50 0 t50 0 '.repeat(Math.ceil(W / 100))}" stroke="#fff" stroke-width="7" fill="none"/><path d="M0 ${G - 170} ${'q35 -18 70 0 t70 0 '.repeat(Math.ceil(W / 140))}" stroke="#fff" stroke-width="7" fill="none"/><rect y="${G - 110}" width="${W}" height="${H}" fill="#F3DDA6"/><path d="M0 ${G - 110} H${W}" ${W5}/>`,
   show: (W, H, G) => `<rect width="${W}" height="${H}" fill="#7a2f3a"/>` + Array.from({ length: Math.ceil(W / 80) }, (_, i) => `<rect x="${i * 80}" width="38" height="${H}" fill="#96404c"/>`).join('') + `<ellipse cx="${W / 2}" cy="${G}" rx="330" ry="46" fill="#FBE9B0" opacity=".8"/><rect y="${G - 60}" width="${W}" height="${H}" fill="#B98350"/><path d="M0 ${G - 60} H${W}" ${W5}/><ellipse cx="${W / 2}" cy="${G + 4}" rx="280" ry="34" fill="#FBE9B0" opacity=".7"/>` + T(W / 2, H * .13, 'งานแสดงอนุบาล', 54, '#FBE9B0')
 };
-/* ---------- กติกา (ร่าง 5): ไม่มีการวาดหน้าจอ เอาไปจำลองเล่นได้ ---------- */
-const LEN = 36, PAY = [8, 15, 22, 29], WILL = 34; // เส้นชัย, วันเงินเข้า, มรดก (สองอย่างหลังเดินผ่านก็ได้ ไม่ต้องหยุด)
-const NBIG = 9, NSMALL = 10; // จำนวนช่องเรื่องใหญ่ และเรื่องไม่คาดคิด เจอเฉพาะตอนตกช่องพอดี
-const INV = 3, RES = 6; // ลงทุน 1 ใบ (ฐานเพิ่ม 1 อย่าง ได้เพิ่ม 1), เงินสำรอง 1 ใบช่วยได้
-const NEED = { edu: 54, home: 58, old: 64 };
+/* ---------- กติกา (ร่าง 6): ไม่มีการวาดหน้าจอ เอาไปจำลองเล่นได้ ---------- */
+const RES = 6, WCOST = 2; // เงินสำรอง 1 ใบช่วยได้, เขียนมรดกใช้เงินเป้าหมาย
+// ชีวิต 5 แบบ: len ทางยาว, inv ลงทุน 1 ใบ (ฐานเพิ่ม 1 อย่าง ได้เพิ่ม 1), start เงินตอนเริ่ม, add ค่าเสียหายที่เพิ่ม (ตามชนิดเรื่อง), swing รายได้ขึ้นลง, leak เงินรั่ววันเงินเข้าถ้ายังไม่จัดเงินใช้
+const LIFE = {
+  family: { len: 36, inv: 3, add: { s: 1 }, need: { edu: 54, home: 58, old: 64 } },
+  first: { len: 41, inv: 2, add: {}, need: { edu: 63, home: 67, old: 73 } },
+  free: { len: 36, inv: 3, swing: 2, add: { sick: 2 }, need: { edu: 54, home: 58, old: 64 } },
+  shop: { len: 36, inv: 4, leak: 4, add: {}, need: { edu: 60, home: 64, old: 70 } },
+  fifty: { len: 27, inv: 3, start: 12, add: { p: 2, o: 2 }, need: { edu: 43, home: 46, old: 51 } }
+};
+const lifeOf = s => LIFE[s.life || 'family'], lenOf = s => s.road.length - 1;
 // t: s เรื่องเล็กในบ้าน, w มาชวนจ่าย, m เรื่องกลาง, p เรื่องใหญ่ของคน, o เรื่องใหญ่ของข้าวของ, g โชคดี
-const EVR = { wash: ['s', 4], oldcar: ['s', 4], sale: ['w', 3], fad: ['w', 4], scam: ['w', 5], job: ['m', 5], parent: ['m', 5], bonus: ['g', 3], sick: ['p', 8], night: ['p', 8], crash: ['o', 8], flood: ['o', 8] };
+const EVR = { wash: ['s', 3], oldcar: ['s', 3], sale: ['w', 3], fad: ['w', 4], scam: ['w', 5], job: ['m', 5], parent: ['m', 5], bonus: ['g', 3], sick: ['p', 8], night: ['p', 8], crash: ['o', 8], flood: ['o', 8] };
+const costOf = (s, k) => { const a = lifeOf(s).add; return EVR[k][1] + (a[k] || 0) + (a[EVR[k][0]] || 0); };
 const RND = n => Math.random() * n | 0, mixA = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = RND(i--);[a[i], a[j]] = [a[j], a[i]]; } return a; };
-function newGame(goal) {
-  const road = Array(LEN + 1).fill('n'), fix = [...PAY, WILL], big = []; // เรื่องใหญ่เริ่มช่อง 6 ขึ้นไป และไม่อยู่ติดกัน
-  for (const i of mixA([...road.keys()].filter(i => i > 5 && i < WILL && !fix.includes(i)))) if (big.length < NBIG && !big.some(b => Math.abs(b - i) < 2)) big.push(i);
-  mixA([...road.keys()].filter(i => i > 2 && i < LEN && !fix.includes(i) && !big.includes(i))).slice(0, NSMALL).forEach(i => road[i] = 'e');
-  PAY.forEach(i => road[i] = 'p'); big.forEach(i => road[i] = 'B'); road[WILL] = 'W'; road[LEN] = 'F';
-  return { v: 3, log: [], goal, need: NEED[goal], pos: 0, g: 0, n: 0, l1: 0, l2: 0, l2ever: 0, p: 0, o: 0, will: 0, wait: 2, ch: 0, rolls: 0, base4: 0, road, small: mixA(['wash', 'oldcar', 'sale', 'fad', 'scam', 'job', 'parent', 'bonus', 'bonus']), big: mixA(['sick', 'night', 'crash', 'flood']), hist: [], prem: 0 };
+function newGame(goal, life = 'family') {
+  const L = LIFE[life], len = L.len, will = len - 2, pay = []; for (let i = 8; i <= len - 5; i += 7) pay.push(i); // วันเงินเข้าและมรดกเดินผ่านก็ได้ ไม่ต้องหยุด
+  const road = Array(len + 1).fill('n'), fix = [...pay, will], big = []; // เรื่องใหญ่เริ่มช่อง 6 ขึ้นไป และไม่อยู่ติดกัน เจอเฉพาะตอนตกช่องพอดี
+  for (const i of mixA([...road.keys()].filter(i => i > 5 && i < will && !fix.includes(i)))) if (big.length < Math.round(len / 4) && !big.some(b => Math.abs(b - i) < 2)) big.push(i);
+  mixA([...road.keys()].filter(i => i > 2 && i < len && !fix.includes(i) && !big.includes(i))).slice(0, Math.round(len * .28)).forEach(i => road[i] = 'e');
+  pay.forEach(i => road[i] = 'p'); big.forEach(i => road[i] = 'B'); road[will] = 'W'; road[len] = 'F';
+  return { v: 4, life, log: [], goal, need: L.need[goal], pos: 0, g: L.start || 0, n: 0, l1: 0, l2: 0, l2ever: 0, p: 0, o: 0, will: 0, wait: 2, ch: 0, rolls: 0, base4: 0, mod: 0, road, small: mixA(['wash', 'oldcar', 'sale', 'fad', 'scam', 'job', 'parent', 'bonus', 'bonus']), big: mixA(['sick', 'night', 'crash', 'flood']), hist: [], prem: 0 };
 }
 const core = s => (s.l1 > 0) + (s.l2ever > 0) + (s.p > 0) + (s.o > 0);
 const offer = s => mixA(['inv', ...mixA([!s.l1 && 'l1', s.l2 < 2 && 'l2', s.p < 2 && 'p', s.o < 2 && 'o'].filter(Boolean)).slice(0, 2)]);
-const invN = s => INV + core(s); // ฐานแน่นขึ้น = ลงทุนได้มากขึ้น
-function takeCard(s, k, o) { s.log.push(['c', k, o || [], s.pos]); s.ch++; if (k === 'inv') { s.g += invN(s); s.n++; } else s[k]++; if (k === 'l2') s.l2ever++; if (!s.base4 && core(s) === 4) s.base4 = s.ch; }
-function plan(s, d) { const to = Math.min(LEN, s.pos + d), on = i => i > s.pos && i <= to; return { to, pays: PAY.filter(on), will: on(WILL) }; } // ทอยได้เท่าไร เดินเท่านั้น
-function payday(s) { s.log.push(['p']); const r = { inv: s.n, l1: s.l1, prem: s.p + s.o, from: s.g }; s.g += r.inv + r.l1 - r.prem; s.prem += r.prem; r.to = s.g; return r; }
+const invN = (s, mod = s.mod || 0) => lifeOf(s).inv + core(s) + mod; // ฐานแน่นขึ้น = ลงทุนได้มากขึ้น
+const income = s => { const w = lifeOf(s).swing; s.mod = w ? [-w, 0, w][RND(3)] : 0; return s.mod; }; // ฟรีแลนซ์: บางตางานชุก บางตางานเงียบ
+function takeCard(s, k, o) { s.log.push(['c', k, o || [], s.pos, s.mod || 0]); s.ch++; if (k === 'inv') { s.g += invN(s); s.n++; } else s[k]++; if (k === 'l2') s.l2ever++; if (!s.base4 && core(s) === 4) s.base4 = s.ch; }
+function plan(s, d) { const to = Math.min(lenOf(s), s.pos + d), on = t => [...s.road.keys()].filter(i => i > s.pos && i <= to && s.road[i] === t); return { to, pays: on('p'), will: on('W')[0] }; } // ทอยได้เท่าไร เดินเท่านั้น
+function payday(s) { s.log.push(['p']); const r = { inv: s.n, l1: s.l1, leak: s.l1 ? 0 : lifeOf(s).leak || 0, prem: s.p + s.o, from: s.g }; s.g += r.inv + r.l1 - r.leak - r.prem; s.prem += r.prem; r.to = s.g; return r; }
+const writeWill = (s, who) => { s.log.push(['w']); s.g -= WCOST; s.will = who; }; // เขียนมรดก: ได้ยอดพีระมิด แต่ใช้เงินเป้าหมาย
 const calc = (s, k, wait) => { // ลำดับ: ห้ามไว้ทัน > ชั้นที่ตรงเรื่อง > เงินสำรอง > เงินเป้าหมาย
-  const [t, c0] = EVR[k], st = []; let c = c0, use = 0;
+  const t = EVR[k][0], c0 = costOf(s, k), st = []; let c = c0, use = 0;
   if (t === 'g') return { t, c0, st, lost: -c0, use };
   if (t === 'w' && wait) return { t, c0, st: [['wait', c0]], lost: 0, use };
   if (t === 's') { st.push(['l1', s.l1 ? c : 0]); if (s.l1) c = 0; }
@@ -426,15 +437,23 @@ const calc = (s, k, wait) => { // ลำดับ: ห้ามไว้ทั�
 function hit(s, k, wait) { s.log.push(['e', k, !!wait]); const r = calc(s, k, wait); r.k = k; r.from = s.g; if (r.st[0]?.[0] === 'wait') s.wait--; s.l2 -= r.use; s.g -= r.lost; r.to = s.g; r.at = s.pos; s.hist.push({ k, lost: r.lost, c0: r.c0, st: r.st, t: r.t }); return r; }
 // เล่นรอบเดิมซ้ำ โดยเปลี่ยนการตัดสินใจครั้งเดียว ดูว่าเงินตอนจบต่างไปเท่าไร
 function replay(s, i, alt) {
-  const x = newGame(s.goal); for (let j = 0; j < s.log.length; j++) { const [a, k, w] = s.log[j]; if (a === 'c') { const c = j === i ? alt : k; if (c === 'l1' && x.l1 || c !== 'inv' && x[c] > 1) return null; takeCard(x, c); } else if (a === 'p') payday(x); else hit(x, k, (j === i ? alt : w) && x.wait > 0); } return x.g; }
+  const x = newGame(s.goal, s.life); for (let j = 0; j < s.log.length; j++) { const [a, k, w, , mod] = s.log[j]; if (a === 'w') writeWill(x, 1); else if (a === 'c') { x.mod = mod || 0; const c = j === i ? alt : k; if (c === 'l1' && x.l1 || c !== 'inv' && x[c] > 1) return null; takeCard(x, c); } else if (a === 'p') payday(x); else hit(x, k, (j === i ? alt : w) && x.wait > 0); } return x.g; }
 function oneChange(s) { // ครั้งเดียวที่ถ้าเลือกต่างไปจะได้เงินมากที่สุด
   let best = null; s.log.forEach(([a, k, o, pos], i) => { const alts = a === 'c' ? o.filter(c => c !== k) : a === 'e' && EVR[k][0] === 'w' && !o ? [true] : []; for (const alt of alts) { const g = replay(s, i, alt); if (g !== null && g > s.g && (!best || g > best.g)) best = { g, a, k, alt, pos }; } }); return best; }
 const won = s => s.g >= s.need;
 function style(s) { const c = core(s), b = s.ch - s.n; return s.p + s.o > 2 || b > s.n ? 'fear' : c <= 1 ? (won(s) ? 'luck' : 'bold') : s.base4 && s.base4 <= 7 ? 'base' : 'mix'; }
 
 /* ---------- ข้อความทั้งหมด ---------- */
-const LIFES = [['family', 'มนุษย์เงินเดือนมีลูก', 'เงินเข้าแน่นอน แต่เรื่องในบ้านเยอะ', 1], ['first', 'First jobber'], ['free', 'ฟรีแลนซ์'], ['shop', 'เจ้าของร้าน'], ['fifty', 'วัย 50 ใกล้เกษียณ']];
+// k, ชื่อ, จุดเด่น, จุดอ่อน (สั้นๆ บนปุ่มเลือก), รูป, คำเตือนก่อนเริ่ม
+const LIFES = [
+  ['family', 'มนุษย์เงินเดือนมีลูก', 'เงินเข้าแน่นอน', 'เรื่องเล็กในบ้านแพงกว่า', 'house'],
+  ['first', 'First jobber', 'มีเวลาเก็บนานที่สุด', 'เงินเดือนน้อย ลงทุนได้ทีละนิด', 'uni'],
+  ['free', 'ฟรีแลนซ์', 'บางเดือนงานชุก เงินเยอะ', 'บางเดือนงานเงียบ ป่วยแพงกว่า', 'laptop'],
+  ['shop', 'เจ้าของร้าน', 'ลงทุนได้ทีละเยอะ', 'เงินร้านปนเงินบ้าน หายไม่รู้ตัว', 'shop'],
+  ['fifty', 'วัย 50 ใกล้เกษียณ', 'มีเงินเก็บมาแล้ว 12 ถุง', 'เวลาน้อย เรื่องใหญ่แพงกว่า', 'beach']];
 const GOALS = { edu: { n: 'ทุนเรียนลูก', m: 'เงินเรียนลูก', ic: 'book', lv: 'ง่ายสุด', win: 'ลูกได้เรียนต่ออย่างที่ฝัน', lose: 'ค่าเรียนลูกยังขาดอยู่' }, home: { n: 'บ้านของเรา', m: 'เงินบ้าน', ic: 'house', lv: 'กลางๆ', win: 'ได้กุญแจบ้านของตัวเองแล้ว', lose: 'เงินซื้อบ้านยังไม่พอ' }, old: { n: 'เกษียณสบาย', m: 'เงินเกษียณ', ic: 'beach', lv: 'ยากสุด', win: 'ได้พักจริงๆ โดยไม่ต้องห่วงเรื่องเงิน', lose: 'เงินเกษียณยังไม่พอใช้' } };
+const GX = { first: { edu: { n: 'ทุนเรียนต่อ', m: 'เงินเรียนต่อ', win: 'ได้เรียนต่ออย่างที่ฝัน', lose: 'ค่าเรียนต่อยังขาดอยู่' } } }; // First jobber ยังไม่มีลูก จึงเก็บเงินเรียนต่อของตัวเอง
+const goalOf = (life, k) => ({ ...GOALS[k], ...GX[life]?.[k] });
 const CD = { // n ชื่อ, a ได้อะไรทันที, b ผลที่ตามมา
   inv: { n: 'ลงทุน', ic: 'plant', col: '#CDB4EE', a: 'เงินเป้าหมาย<br><b>+3 ถุง</b>', b: 'วันเงินเข้า<br>ได้เพิ่ม 1 ถุง' },
   l1: { n: 'จัดเงินใช้', ic: 'mjar', col: '#A9D88F', a: 'เรื่องเล็ก<br><b>ไม่เสียเงิน</b>', b: 'วันเงินเข้า<br>ได้เพิ่ม 1 ถุง' },
@@ -444,7 +463,7 @@ const CD = { // n ชื่อ, a ได้อะไรทันที, b ผล
   p2: { n: 'ประกันคน 2', ic: 'umbP', col: '#9CCBE8', a: 'ป่วยหนัก<br><b>ไม่เสียเลย</b>', b: 'จ่ายเบี้ยเพิ่ม 1 ถุง<br>ทุกวันเงินเข้า' },
   o2: { n: 'ประกันรถบ้าน 2', ic: 'umbO', col: '#9CCBE8', a: 'รถชน น้ำท่วม<br><b>ไม่เสียเลย</b>', b: 'จ่ายเบี้ยเพิ่ม 1 ถุง<br>ทุกวันเงินเข้า' }
 };
-const cdOf = (s, k) => k === 'inv' ? { ...CD.inv, a: `เงินเป้าหมาย<br><b>+${invN(s)} ถุง</b>` } : CD[(k === 'p' || k === 'o') && s[k] ? k + '2' : k];
+const cdOf = (s, k) => k === 'inv' ? { ...CD.inv, a: `${s.mod ? (s.mod > 0 ? 'งานชุก!' : 'งานเงียบ') : 'เงินเป้าหมาย'}<br><b>+${invN(s)} ถุง</b>` } : k === 'l1' && lifeOf(s).leak ? { ...CD.l1, b: 'เงินร้านไม่หาย<br>แถมได้ 1 ถุง' } : CD[(k === 'p' || k === 'o') && s[k] ? k + '2' : k];
 // h หัวข้อ, q เล่าเรื่อง, ok/bad ประโยคปิด, who/ex ใครโผล่ในฉาก
 const EVT = {
   wash: { h: 'เครื่องซักผ้าพัง!', q: 'ชุดนักเรียนลูกยังอยู่ในถัง พรุ่งนี้ต้องใส่ด้วย', ok: 'มีเงินใช้แยกไว้ ซ่อมได้เลย ไม่ต้องแตะเงินเป้าหมาย', bad: 'ไม่ได้แยกเงินไว้ ต้องดึงเงินเป้าหมายมาจ่าย' },
@@ -460,6 +479,21 @@ const EVT = {
   crash: { h: 'รถชน!', q: 'ฝนตก ถนนลื่น โครม! ไม่มีใครเจ็บ แต่รถยับ', ok: 'มีคนช่วยค่าซ่อม ไม่ต้องควักเองทั้งหมด', bad: 'ค่าซ่อมสองคัน เงินเป้าหมายหายไปเยอะเลย', big: 'รถบ้าน' },
   flood: { h: 'น้ำท่วมบ้าน!', q: 'ฝนตกทั้งคืน ตู้เย็นลอยได้แล้ว', ok: 'มีคนช่วยค่าซ่อมบ้าน ไม่ต้องควักเองทั้งหมด', bad: 'ซ่อมบ้านทั้งหลัง เงินเป้าหมายหายไปเยอะเลย', big: 'รถบ้าน' }
 };
+// ข้อความที่เปลี่ยนตามชีวิต
+const EVX = {
+  first: { wash: { q: 'ชุดทำงานยังอยู่ในถัง พรุ่งนี้ต้องใส่ด้วย' }, job: { q: 'ไม่ผ่านทดลองงาน เดือนนี้ไม่มีเงินเดือน' }, bonus: { h: 'โบนัสก้อนแรก!', q: 'ได้โบนัสครั้งแรกในชีวิต เงินเพิ่ม 3 ถุง' }, night: { q: 'ฝันว่าบ้านไม่มีคุณ แล้วแม่ถามว่า "ใครจะช่วยค่าบ้านล่ะ?"', bad: 'ตกใจจนรีบกันเงินก้อนไว้ให้พ่อแม่ เงินเป้าหมายเลยหาย' } },
+  free: { wash: { q: 'ชุดที่จะใส่ไปหาลูกค้ายังอยู่ในถัง' }, job: { h: 'ลูกค้ายกเลิกงาน!', q: 'งานก้อนใหญ่หลุดไปกลางเดือน' }, bonus: { h: 'งานด่วนเข้า!', q: 'ลูกค้าเก่ากลับมาจ้าง ได้เงินเพิ่ม 3 ถุง' }, sick: { q: 'นอนโรงพยาบาลหลายคืน ไม่ได้ทำงาน เลยไม่มีเงินเข้าด้วย' }, night: { q: 'ฝันว่าบ้านไม่มีคุณ แล้วที่บ้านถามว่า "เดือนนี้เอาเงินที่ไหน?"', bad: 'ตกใจจนรีบกันเงินก้อนไว้ให้ที่บ้าน เงินเป้าหมายเลยหาย' } },
+  shop: { wash: { q: 'ผ้ากันเปื้อนของร้านอยู่ในถังทั้งกอง' }, job: { h: 'ร้านเงียบ!', q: 'ฝนตกทั้งอาทิตย์ ลูกค้าแทบไม่เข้าร้าน', ok: 'เงินสำรองช่วยพยุงร้านไว้ได้' }, bonus: { h: 'ร้านขายดี!', q: 'วันหยุดยาว คนต่อคิวหน้าร้าน ได้เงินเพิ่ม 3 ถุง' } },
+  fifty: { wash: { q: 'ผ้าทั้งบ้านอยู่ในถัง น้ำก็ไม่ยอมไหลออก' }, job: { q: 'บริษัทปรับทีม เดือนนี้ไม่มีเงินเดือน' }, bonus: { q: 'ทำงานมานาน ปีนี้ได้เงินเพิ่ม 3 ถุง' } }
+};
+const evOf = (s, k) => ({ ...EVT[k], ...EVX[s.life]?.[k] });
+// มรดก: เลือกว่าจะเขียนตอนนี้หรือไว้ทีหลัง ให้ใครก็ไม่มีผิดถูก ต่างกันที่ฉากตอนจบ
+const HEIR = {
+  kid: { b: 'ให้ลูก', q: 'ลูกเปิดอ่านแล้วยิ้ม "คิดถึงเราไว้ก่อนแล้วนี่นา"', sc: 'willKid' },
+  par: { b: 'ให้พ่อแม่', q: 'พ่อกับแม่เปิดอ่านแล้วยิ้ม "โตแล้วจริงๆ ลูกเรา"', sc: 'willPar' },
+  all: { b: 'แบ่งทั้งบ้าน', q: 'ทุกคนนั่งอ่านพร้อมกัน แล้วกินข้าวเย็นกันต่อ', sc: 'willAll' }
+};
+const heirsOf = s => s.life === 'first' ? ['par', 'all'] : ['kid', 'all'];
 const LAYN = { l1: 'จัดเงินใช้', l2: 'เงินสำรอง', p: 'ประกันคน', o: 'ประกันรถบ้าน', wait: 'เดี๋ยวก่อนนะ!' };
 const STY = {
   base: ['สายวางฐาน', 'เตรียมตัวก่อนลุย เรื่องร้ายมาก็ยังยิ้มได้', 'planning'],
@@ -470,7 +504,7 @@ const STY = {
 };
 // คำแนะนำ: [ใคร, สีหน้า, ชี้การ์ดไหน, พูดว่า] ไม่ได้ถูกทุกครั้ง
 function advise(s, o) {
-  const has = k => o.includes(k), A = [], early = s.pos < 14, late = s.pos > 27, add = (w, e, k, t) => has(k) && A.push([w, e, k, t]);
+  const has = k => o.includes(k), A = [], early = s.pos < 14, late = s.pos > lenOf(s) - 9, add = (w, e, k, t) => has(k) && A.push([w, e, k, t]);
   if (!s.p) { add('grandma', 'worried', 'p', 'ย่าเคยป่วยทีเดียว เงินหายไปเยอะเลย'); add('planning', 'think', 'p', 'ถ้าเราป่วยขึ้นมา ใครจะจ่ายล่ะ?'); }
   if (!s.o) add('planning', 'worried', 'o', 'หน้าฝนทีไร ถนนลื่น น้ำก็ท่วม'), add('grandpa', 'normal', 'o', 'บ้านปู่เคยน้ำท่วม จำได้ไม่ลืม');
   if (!s.l2) add('planning', 'worried', 'l2', 'ถ้าเดือนหน้าไม่มีเงินเข้าล่ะ?'), add('coin', 'think', 'l2', 'ทำไมหมูออมสินว่างล่ะ?');
@@ -496,6 +530,8 @@ Object.assign(P, {
   flag: p('M-30 58 V-56', 'none', Sk(8)) + p('M-28 -54 H50 L34 -30 L50 -6 H-28 Z', '#C8402D') + p('M-28 -54 h20 v16 h-20 Z M12 -54 h20 v16 h-20 Z M-8 -38 h20 v16 h-20 Z M-28 -22 h20 v16 h-20 Z M12 -22 h20 v16 h-20 Z', '#fff', ''),
   beach: p('M-60 46 H60', 'none', Sk(8)) + p('M-6 44 L10 -34', 'none', Sk(7)) + p('M-46 -14 Q-32 -62 16 -50 Q60 -38 56 4 Z', '#EE7C8E') + p('M-18 -36 Q-14 -50 14 -50 Q22 -30 20 -4 L-12 -8 Z', '#fff', W4) + p('M-54 20 L-34 40 H14', 'none', Sk(8)),
   graph: r(-54, -46, 108, 92, 10, '#2d2d3a') + p('M-38 26 L-16 -2 L4 12 L34 -28', 'none', 'stroke="#ff6a5a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"') + p('M16 -30 H36 V-10', 'none', 'stroke="#ff6a5a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"'),
+  shop: r(-50, -14, 100, 66, 4, '#FFF3DF') + r(-36, 8, 30, 44, 3, '#8a5a30', W4) + r(4, 6, 36, 24, 3, '#BFE6F2', W4) + p('M-58 -14 L-46 -50 H46 L58 -14 Z', '#C8552D') + p('M-29 -14 L-23 -50 H0 V-14 Z M29 -14 L23 -50 H46 L58 -14 Z', '#fff', W4),
+  laptop: r(-42, -42, 84, 60, 8, '#4a4a5c') + r(-32, -32, 64, 40, 3, '#CFE6F2', W4) + p('M-18 -4 L-6 -16 L4 -8 L18 -22', 'none', W4) + p('M-42 18 H42 L58 40 H-58 Z', '#b9b9c4'),
   bang: c(0, 0, 50, '#F5C842') + T(0, 26, '!', 76), roof: p('M-60 10 L0 -46 L60 10 Z', '#C8552D') + p('M-6 -20 L10 -10 L-2 0', 'none', W4) + [[-30, 34], [0, 46], [28, 32]].map(q => p(`M${q[0]} ${q[1] - 14} q10 16 0 20 q-10 -4 0 -20 Z`, '#7fb3e6', W4)).join(''),
   lock: r(-34, -8, 68, 56, 10, '#b9b9c4') + p('M-20 -8 V-26 Q-20 -46 0 -46 Q20 -46 20 -26 V-8', 'none', Sk(8)) + c(0, 18, 7, OL, '')
 });
@@ -521,11 +557,15 @@ const SC = {
   crash: () => rays('#9FB0C4', '#8FA2B8') + rain + put('car', 260, 210, 1.9, -8) + `<g transform="translate(520 210) scale(-1 1)">${put('carX', 0, 0, 1.9, -8)}</g>` + p('M390 110 l14 36 l38 -12 l-18 34 l36 18 l-40 8 l6 40 l-30 -26 l-26 30 l0 -40 l-40 -4 l34 -20 l-22 -34 l38 10 Z', '#F5C842') + who('chill', 'shocked', 90, 120, .5),
   flood: () => rays('#8FB4CC', '#7FA6C0') + rain + put('house', 350, 150, 2.3) + who('money', 'shocked', 130, 160, .8) + who('coin', 'shocked', 570, 170, .8) + `<path d="M0 250 ${'q25 -18 50 0 t50 0 '.repeat(7)} V330 H0 Z" fill="#4FA9C9" ${W5}/>`,
   legacy: () => rays('#FBE9B0', '#F7DC90') + put('scroll', 350, 160, 2) + who('grandpa', 'happy', 130, 165, .85) + who('grandma', 'happy', 570, 170, .85),
+  willKid: () => rays('#FBE9B0', '#F7DC90') + put('scroll', 400, 165, 1.9) + who('coin', 'happy', 240, 200, .95) + who('grandma', 'happy', 580, 170, .85),
+  willPar: () => rays('#FBE9B0', '#F7DC90') + put('scroll', 350, 165, 1.8) + put('heart', 350, 50, .5) + who('grandpa', 'happy', 150, 165, .9) + who('grandma', 'happy', 550, 170, .9),
+  willAll: () => rays('#FBE9B0', '#F7DC90') + put('scroll', 350, 120, 1.5) + who('grandpa', 'happy', 70, 190, .62) + who('planning', 'happy', 195, 180, .75) + who('money', 'happy', 505, 180, .75) + who('grandma', 'happy', 635, 195, .62) + who('coin', 'happy', 350, 262, .6),
+  willNo: () => rays('#D5DBE6', '#C6CEDC') + put('box', 350, 200, 1.7) + who('money', 'sweat', 150, 165, .9) + who('planning', 'think', 550, 170, .9),
   pay: () => rays('#CFEACB', '#BDE0B8') + put('bag', 350, 170, 1.8) + who('planning', 'happy', 140, 165, .85) + who('money', 'happy', 560, 165, .85),
   safe: () => rays('#FBE9B0', '#F5D67C') + put('star', 350, 110, 1.6) + who('coin', 'happy', 200, 190, .95) + who('money', 'happy', 500, 165, .9),
   storm: () => rays('#5d6780', '#525c74') + put('storm', 350, 130, 2.1) + who('money', 'shocked', 130, 170, .85) + who('planning', 'shocked', 580, 170, .85),
-  win: g => rays('#FBE9B0', '#F5D67C') + put(GOALS[g].ic, 350, 160, 2.3) + who('grandpa', 'happy', 70, 195, .6) + who('planning', 'happy', 185, 185, .7) + who('money', 'happy', 520, 185, .7) + who('grandma', 'happy', 640, 195, .6) + who('coin', 'happy', 350, 250, .6),
-  lose: g => rays('#D5DBE6', '#C6CEDC') + `<g opacity=".45">${put(GOALS[g].ic, 350, 140, 2.2)}</g>` + who('planning', 'think', 160, 175, .85) + who('money', 'sweat', 540, 175, .85) + who('coin', 'normal', 350, 225, .75)
+  win: g => rays('#FBE9B0', '#F5D67C') + put(g, 350, 160, 2.3) + who('grandpa', 'happy', 70, 195, .6) + who('planning', 'happy', 185, 185, .7) + who('money', 'happy', 520, 185, .7) + who('grandma', 'happy', 640, 195, .6) + who('coin', 'happy', 350, 250, .6),
+  lose: g => rays('#D5DBE6', '#C6CEDC') + `<g opacity=".45">${put(g, 350, 140, 2.2)}</g>` + who('planning', 'think', 160, 175, .85) + who('money', 'sweat', 540, 175, .85) + who('coin', 'normal', 350, 225, .75)
 };
 const scene = (k, a) => `<svg class="scn" viewBox="0 0 700 330" preserveAspectRatio="xMidYMid slice">${SC[k](a)}</svg>`;
 
@@ -569,7 +609,7 @@ const Mus = { on: false, i: 0, next: 0, fast: false, tick() { if (!this.on || ac
 setInterval(() => Mus.tick(), 120);
 
 
-const bagN = n => `<b class="bg">${n} ถุง</b>`, G = () => GOALS[S.goal];
+const bagN = n => `<b class="bg">${n} ถุง</b>`, G = () => goalOf(S.life, S.goal);
 
 /* ---------- แถบบนและพีระมิด ---------- */
 function drawHud() {
@@ -586,7 +626,7 @@ function pyrSVG(s, o = {}) { // พีระมิด 5 ชั้น: ช่อ�
 function drawPyr(hot) { pyrEl.innerHTML = pyrSVG(S, { hot }); }
 function drawTalk(a) {
   if (a) { talkEl.innerHTML = a.map(([w, e, k, t]) => `<div class="say" style="--c:${WCOL[w]}">${faceIc(w, e, 'fa')}<p><b>${CAST[w].name}:</b> ${t}</p></div>`).join(''); return; }
-  const left = LEN - S.pos, c = core(S); talkEl.innerHTML = `<div class="inf"><p>${ic('flag')}<span>อีก <b>${left}</b> ช่องถึงเส้นชัย</span></p><p>${ic('plant')}<span>ฐานมีแล้ว <b>${c}</b> จาก 4<br>ลงทุนได้ใบละ <b>${invN(S)}</b> ถุง</span></p><p>${faceIc('planning', 'normal', 'f2')}<span class="nw">"เดี๋ยวก่อนนะ!" เหลือ <b>${S.wait}</b></span></p></div>`;
+  const left = lenOf(S) - S.pos, c = core(S), w = lifeOf(S).swing; talkEl.innerHTML = `<div class="inf"><p>${ic('flag')}<span>อีก <b>${left}</b> ช่องถึงเส้นชัย</span></p><p>${ic('plant')}<span>ฐานมีแล้ว <b>${c}</b> จาก 4<br>ลงทุนได้ใบละ <b>${w ? `${invN(S, -w)}-${invN(S, w)}` : invN(S)}</b> ถุง</span></p><p>${faceIc('planning', 'normal', 'f2')}<span class="nw">"เดี๋ยวก่อนนะ!" เหลือ <b>${S.wait}</b></span></p></div>`;
 }
 const WCOL = { money: '#F6CDB9', planning: '#E3D5F7', coin: '#FFE2C2', grandpa: '#EFE3C6', grandma: '#F9D9E0', chill: '#D5DBE6' };
 
@@ -594,15 +634,15 @@ const WCOL = { money: '#F6CDB9', planning: '#E3D5F7', coin: '#FFE2C2', grandpa: 
 const TX = i => 90 + i * 118, TY = i => 8 + Math.sin(i * .85) * 60;
 const TIC = { n: ['#FFFDF5', null], e: ['#F9A8A0', 'bang'], B: ['#7d88a3', 'storm'], p: ['#A9D88F', 'bag'], W: ['#F7B58C', 'scroll'], F: ['#F5C842', null] };
 function drawBoard() {
-  const mid = V.H * .6, W = TX(LEN) + 420; let s = '', sky = '';
-  const seg = [['#CDEBF5', '#9CCB86'], ['#D9EFE0', '#8FC67F'], ['#FBE3B8', '#B5C878'], ['#F9CDB5', '#C9BE78']]; seg.forEach(([a, b], i) => { const x = i ? TX(i * 9) - 60 : -400, w = i === 3 ? 2400 : TX((i + 1) * 9) - 60 - x + 2; sky += `<rect x="${x}" width="${w}" height="${V.H}" fill="${b}"/><rect x="${x}" width="${w}" height="${mid - 90}" fill="${a}"/>`; });
-  for (let i = -1; i < 19; i++) sky += `<path d="M${i * 300 - 60} ${mid - 88} Q${i * 300 + 90} ${mid - 190 - (i % 3) * 22} ${i * 300 + 260} ${mid - 88} Z" fill="${i % 2 ? '#86bb79' : '#93c585'}" ${W5}/>`;
-  for (let i = 0; i < 16; i++) s += i % 3 === 0 ? put('house', i * 310 + 40, mid - 106, .85) : `<g transform="translate(${i * 310 + 30} ${mid - 92}) scale(.5)">${r(-9, 0, 18, 44, 4, '#8a5a30')}${P.leaf}</g>`;
+  const mid = V.H * .6, LEN = lenOf(S), Q = LEN / 4; let s = '', sky = '';
+  const seg = [['#CDEBF5', '#9CCB86'], ['#D9EFE0', '#8FC67F'], ['#FBE3B8', '#B5C878'], ['#F9CDB5', '#C9BE78']]; seg.forEach(([a, b], i) => { const x = i ? TX(i * Q) - 60 : -400, w = i === 3 ? 2400 : TX((i + 1) * Q) - 60 - x + 2; sky += `<rect x="${x}" width="${w}" height="${V.H}" fill="${b}"/><rect x="${x}" width="${w}" height="${mid - 90}" fill="${a}"/>`; });
+  for (let i = -1; i < 21; i++) sky += `<path d="M${i * 300 - 60} ${mid - 88} Q${i * 300 + 90} ${mid - 190 - (i % 3) * 22} ${i * 300 + 260} ${mid - 88} Z" fill="${i % 2 ? '#86bb79' : '#93c585'}" ${W5}/>`;
+  for (let i = 0; i < 18; i++) s += i % 3 === 0 ? put('house', i * 310 + 40, mid - 106, .85) : `<g transform="translate(${i * 310 + 30} ${mid - 92}) scale(.5)">${r(-9, 0, 18, 44, 4, '#8a5a30')}${P.leaf}</g>`;
   const pts = Array.from({ length: LEN + 1 }, (_, i) => [TX(i), mid + TY(i)]), path = 'M' + pts.map(q => q.join(' ')).join(' L'); s += `<path d="${path}" fill="none" stroke="${OL}" stroke-width="50" stroke-linejoin="round" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#E9CF9A" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/>`;
   pts.forEach(([x, y], i) => { const t = i ? S.road[i] : 's', [col, k] = TIC[t] || ['#fff', null], big = t === 'B' || t === 'F'; s += `<g transform="translate(${x} ${y})" class="${i < S.pos ? 'past' : ''}">${big ? r(-52, -46, 104, 92, 24, col) : `<ellipse rx="44" ry="38" fill="${col}" ${W5}/>`}${i === 0 ? T(0, 64, 'เริ่ม', 23) : t === 'F' ? `<g transform="translate(0 -14) scale(1.25)">${P[G().ic]}</g>` : k ? `<g transform="scale(${big ? .72 : .5})">${P[k]}</g>` : `<g transform="scale(.62)">${r(-22, -30, 34, 50, 7, '#E3D5F7', W4)}${r(-8, -22, 34, 50, 7, '#fff', W4)}</g>`}${t === 'B' ? T(0, 72, 'เรื่องใหญ่', 23) : t === 'p' ? T(0, 62, 'เงินเข้า', 21) : t === 'W' ? T(0, 62, 'มรดก', 21) : t === 'F' ? T(0, 84, 'เส้นชัย', 25) : ''}</g>`; });
   bd.innerHTML = `<g id="cam">${sky}${s}<g id="pw"><g class="hop">${pawn}</g></g></g>`; camTo(S.pos, true);
 }
-function camTo(i, now) { const mid = V.H * .6, x = TX(i), cx = clamp(x - V.W * .2, -20, TX(LEN) + 130 - V.W), c = $('#cam'), w = $('#pw'); if (now) c.style.transition = w.style.transition = 'none'; c.style.transform = `translate(${-cx}px,0)`; w.style.transform = `translate(${x}px,${mid + TY(i) - 4}px)`; if (now) { c.getBoundingClientRect(); c.style.transition = w.style.transition = ''; } }
+function camTo(i, now) { const mid = V.H * .6, x = TX(i), cx = clamp(x - V.W * .2, -20, TX(lenOf(S)) + 130 - V.W), c = $('#cam'), w = $('#pw'); if (now) c.style.transition = w.style.transition = 'none'; c.style.transform = `translate(${-cx}px,0)`; w.style.transform = `translate(${x}px,${mid + TY(i) - 4}px)`; if (now) { c.getBoundingClientRect(); c.style.transition = w.style.transition = ''; } }
 async function walkTo(to) { while (S.pos < to) { S.pos++; camTo(S.pos); const h = $('#pw .hop'); h.classList.remove('go'); h.getBoundingClientRect(); h.classList.add('go'); tone(420 + S.pos * 12, .07, .14, 'triangle'); await wait(270); } }
 function floatN(n) { const d = document.createElement('div'); d.className = 'fl ' + (n < 0 ? 'd' : 'u'); d.textContent = (n > 0 ? '+' : '−') + Math.abs(n) + ' ถุง'; app.append(d); setTimeout(() => d.remove(), 1500); }
 
@@ -615,18 +655,18 @@ async function roll(box) { const n = 1 + RND(6); snd('whoosh'); box.classList.ad
 
 /* ---------- เลือกการ์ด ---------- */
 async function pickCard(head) {
-  const o = offer(S), adv = advise(S, o); drawPyr(); drawTalk(adv);
+  income(S); const o = offer(S), adv = advise(S, o); drawPyr(); drawTalk(adv); if (S.mod) head = S.mod > 0 ? 'เดือนนี้งานชุก! ลงทุนได้เยอะ' : 'เดือนนี้งานเงียบ ลงทุนได้น้อย';
   panel.innerHTML = `<div class="ask">${head}</div><div class="cds">${o.map((k, i) => { const d = cdOf(S, k), f = adv.filter(a => a[2] === k); return `<button class="cd" data-k="${k}" style="--c:${d.col};--i:${i}"><span class="ci">${ic(d.ic)}</span><b>${d.n}</b><span class="ca">${d.a}</span><small>${d.b}</small>${f.map((a, j) => `<i class="stk" style="--j:${j}">${faceIc(a[0], a[1], '')}</i>`).join('')}</button>`; }).join('')}</div>`;
   if (!store.d.tCard) { store.d.tCard = 1; store.save(); panel.classList.add('hl'); }
   const teach = !store.d.n && S.ch < 2; if (teach) $('.ask', panel).insertAdjacentHTML('beforeend', '<small>แตะการ์ดที่อยากได้</small>'); const k = await press('.cd', panel); panel.classList.remove('hl'); const el = $(`.cd[data-k=${k}]`, panel); $$('.cd', panel).forEach(x => { x.disabled = true; x.classList.add(x === el ? 'yes' : 'nah'); });
-  const c0 = core(S), at = invN(S); takeCard(S, k, o); snd('up'); drawPyr(k); drawHud(); if (k === 'inv') floatN(at); if (core(S) > c0) { snd('tada'); const q = document.createElement('div'); q.className = 'halt'; q.innerHTML = `${core(S) === 4 ? 'ฐานครบแล้ว!' : 'ฐานแน่นขึ้น!'}<small>ต่อไปลงทุนได้ใบละ ${invN(S)} ถุง</small>`; app.append(q); await wait(core(S) === 4 ? 1700 : 1200); q.remove(); } if (teach) $('.ask', panel).innerHTML = `ได้ "${CD[k].n}" แล้ว ดูในพีระมิดด้านบน`; await wait(teach ? 1700 : 750); drawPyr();
+  const c0 = core(S), at = invN(S); takeCard(S, k, o); snd('up'); drawPyr(k); drawHud(); if (k === 'inv') floatN(at); if (core(S) > c0) { snd('tada'); const q = document.createElement('div'); q.className = 'halt'; q.innerHTML = `${core(S) === 4 ? 'ฐานครบแล้ว!' : 'ฐานแน่นขึ้น!'}<small>${lifeOf(S).swing ? 'ต่อไปลงทุนได้เพิ่มใบละ 1' : `ต่อไปลงทุนได้ใบละ ${invN(S)}`} ถุง</small>`; app.append(q); await wait(core(S) === 4 ? 1700 : 1200); q.remove(); } if (teach) $('.ask', panel).innerHTML = `ได้ "${CD[k].n}" แล้ว ดูในพีระมิดด้านบน`; await wait(teach ? 1700 : 750); drawPyr();
 }
 
 /* ---------- เหตุการณ์ ---------- */
 const barH = (v) => `<div class="mb"><small>${G().m}</small><div class="br"><i style="width:${clamp(v / S.need * 100, 0, 100)}%"></i></div><b id="mv">${v < 0 ? 'หนี้ ' + -v : v}</b></div>`;
 async function slide(from, to) { const n = Math.abs(to - from), i = $('.mb .br i', over), t = $('#mv', over), d = Math.sign(to - from); i.style.width = clamp(to / S.need * 100, 0, 100) + '%'; for (let k = 1; k <= n; k++) { const v = from + d * k; t.textContent = v < 0 ? 'หนี้ ' + -v : v; if (d < 0) { const b = document.createElement('i'); b.className = 'fly'; b.innerHTML = ic('bag'); b.style.cssText = `left:${rnd(20, 80)}%;--dx:${rnd(-7, 7)}rem;--r:${rnd(-200, 200)}deg`; $('.pp', over).append(b); setTimeout(() => b.remove(), 1000); } tone(d < 0 ? 300 - k * 8 : 700 + k * 40, .06, .12, 'square'); await wait(clamp(900 / n, 55, 160)); } }
 async function event(k) {
-  const e = EVT[k], [t, c] = EVR[k], big = !!e.big; let no = false; snd(t === 'g' ? 'tada' : big ? 'crash' : 'ring');
+  const e = evOf(S, k), t = EVR[k][0], c = costOf(S, k), big = !!e.big; let no = false; snd(t === 'g' ? 'tada' : big ? 'crash' : 'ring');
   const intro = `${scene(k)}${big ? '<b class="bigt">เรื่องใหญ่</b>' : ''}<h2>${e.h}</h2><p>${e.q}</p>`;
   if (t === 'g') { pop(`${intro}${barH(S.g)}${btn('เก็บเข้าเงินเป้าหมาย')}`, 'ev good'); await press('.big'); $('.big', over).disabled = true; const r = hit(S, k); await slide(r.from, r.to); await wait(300); unpop(); drawHud(); floatN(3); return; }
   if (t === 'w') { pop(`${intro}<p class="cst">ถ้าตามใจ จะเสีย ${bagN(c)}</p><div class="two">${btn(`ไม่เป็นไรน่า~<small>ยอมจ่าย</small>`, 'a', 'w')}${S.wait ? btn(`เดี๋ยวก่อนนะ!<small>แพลนนิ่งช่วยห้าม เหลือ ${S.wait} ครั้ง</small>`, 'b', 'pu') : `<div class="usd">แพลนนิ่งช่วยห้าม<br>ครบ 2 ครั้งแล้ว</div>`}</div>`, 'ev bad'); no = await press('.big') === 'b'; }
@@ -639,28 +679,29 @@ async function event(k) {
 }
 async function doPay() {
   const r = payday(S), L = (a, b, n) => `<li class="in ${n < 0 ? 'n' : 'y'}"><span>${a}<small>${b}</small></span><b>${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}</b></li>`, sum = r.to - r.from; snd('coin');
-  pop(`${scene('pay')}<h2>วันเงินเข้า!</h2><ul class="lg">${L('ลงทุน', r.inv ? `ลงทุนไว้ ${r.inv} ใบ` : 'ยังไม่ได้ลงทุน', r.inv)}${L('จัดเงินใช้', r.l1 ? 'เหลือเก็บเพิ่ม' : 'ยังไม่มีการ์ดนี้', r.l1)}${L('ค่าเบี้ยประกัน', r.prem ? `มีประกัน ${r.prem} ใบ` : 'ยังไม่มีประกัน', -r.prem)}</ul>${barH(r.from)}<p class="end">${sum > 0 ? `รวมแล้วได้เพิ่ม ${sum} ถุง` : sum < 0 ? `รวมแล้วลดลง ${-sum} ถุง` : 'รอบนี้เท่าเดิม'}</p>${btn('ไปต่อ')}`, 'ev good'); const b = $('.big', over); b.disabled = true; if (sum) await slide(r.from, r.to); b.disabled = false; await press('.big'); unpop(); drawHud(); if (sum) floatN(sum);
+  pop(`${scene('pay')}<h2>วันเงินเข้า!</h2><ul class="lg">${L('ลงทุน', r.inv ? `ลงทุนไว้ ${r.inv} ใบ` : 'ยังไม่ได้ลงทุน', r.inv)}${r.leak ? L('เงินร้านปนเงินบ้าน', 'ยังไม่ได้จัดเงินใช้', -r.leak) : L('จัดเงินใช้', r.l1 ? 'เหลือเก็บเพิ่ม' : 'ยังไม่มีการ์ดนี้', r.l1)}${L('ค่าเบี้ยประกัน', r.prem ? `มีประกัน ${r.prem} ใบ` : 'ยังไม่มีประกัน', -r.prem)}</ul>${barH(r.from)}<p class="end">${sum > 0 ? `รวมแล้วได้เพิ่ม ${sum} ถุง` : sum < 0 ? `รวมแล้วลดลง ${-sum} ถุง` : 'รอบนี้เท่าเดิม'}</p>${btn('ไปต่อ')}`, 'ev good'); const b = $('.big', over); b.disabled = true; if (sum) await slide(r.from, r.to); b.disabled = false; await press('.big'); unpop(); drawHud(); if (sum) floatN(sum);
 }
-async function doWill() {
-  snd('tada'); if (S.g <= 6) { pop(`${scene('legacy')}<h2>ถ้ามีเหลือ จะให้ใคร?</h2><p>ปู่: "เรื่องนี้คิดไว้ก่อนก็ดีนะ แต่ตอนนี้เก็บเงินให้พอใช้ก่อนเถอะ"</p>${btn('ไปต่อ')}`, 'ev'); await press('.big'); unpop(); return; }
-  pop(`${scene('legacy')}<h2>ถ้ามีเหลือ จะให้ใคร?</h2><p>ย่า: "เขียนไว้ให้ชัด คนข้างหลังจะได้ไม่ต้องทะเลาะกัน"</p><div class="two">${btn('ให้ลูก', 'ลูก', 'w')}${btn('แบ่งทั้งบ้าน', 'ทั้งบ้าน', 'w')}</div>`, 'ev'); S.will = await press('.big'); snd('up'); pop(`${scene('legacy')}<h2>เขียนไว้แล้ว: ให้${S.will}</h2><p>ได้ยอดพีระมิดแล้ว! ข้อนี้ไม่มีผลกับเงินเป้าหมาย</p><div class="pyb">${pyrSVG(S, { hot: 'will' })}</div>${btn('ไปต่อ')}`, 'ev good'); await press('.big'); unpop(); drawPyr();
+async function doWill() { // เขียนตอนนี้: ใช้เงินเป้าหมาย ได้ยอดพีระมิด / ไว้ทีหลัง: เงินอยู่ครบ ยอดว่าง
+  snd('tada'); if (S.g < WCOST) { pop(`${scene('legacy')}<h2>ถ้ามีเหลือ จะให้ใคร?</h2><p>ปู่: "เรื่องนี้คิดไว้ก่อนก็ดีนะ แต่ตอนนี้เก็บเงินให้พอใช้ก่อนเถอะ"</p>${btn('ไปต่อ')}`, 'ev'); await press('.big'); unpop(); return; }
+  const gap = S.need - S.g; pop(`${scene('legacy')}<h2>เขียนพินัยกรรมไว้ไหม?</h2><p>ย่า: "เขียนไว้ให้ชัด คนข้างหลังจะได้รู้ว่าเราตั้งใจยังไง"</p><p class="cst">${gap > 0 ? `ตอนนี้ขาดอีก ${bagN(gap)}` : `ตอนนี้เกินเป้าอยู่ ${bagN(-gap)}`}</p><div class="two">${btn(`เขียนไว้เลย<small>ใช้เงิน ${WCOST} ถุง<br>ได้ยอดพีระมิด</small>`, 'y', 'pu')}${btn('ไว้ทีหลัง<small>เงินอยู่ครบ<br>ยอดยังว่าง</small>', 'n', 'w')}</div>`, 'ev'); const y = await press('.big') === 'y'; GC.once(S, 'เส้นทางชีวิต | มรดก ' + (y ? 'เขียนไว้เลย' : 'ไว้ทีหลัง')); if (!y) { unpop(); return; }
+  pop(`${scene('legacy')}<h2>ถ้ามีเหลือ จะให้ใคร?</h2><p>เลือกแบบไหนก็ได้ บ้านใครบ้านมัน</p><div class="two">${heirsOf(S).map(k => btn(HEIR[k].b, k, 'w')).join('')}</div>`, 'ev'); const k = await press('.big'); writeWill(S, k); drawHud(); snd('up'); pop(`${scene('legacy')}<h2>เขียนไว้แล้ว: ${HEIR[k].b}</h2><p>ได้ยอดพีระมิดแล้ว! ใช้เงินเป้าหมายไป ${WCOST} ถุง</p><div class="pyb">${pyrSVG(S, { hot: 'will' })}</div>${btn('ไปต่อ')}`, 'ev good'); await press('.big'); unpop(); drawPyr(); floatN(-WCOST);
 }
 
 /* ---------- หนึ่งตา ---------- */
 const save = () => { store.d.run = JSON.parse(JSON.stringify(S)); store.save(); };
 async function turn() {
   save(); drawPyr(); drawTalk(); drawHud(); const bad = [1, 2, 3, 4, 5, 6].filter(d => S.road[S.pos + d] === 'B'), msg = (!store.d.n && !S.rolls ? 'แตะปุ่ม ทอยได้เท่าไร ตัวคุณเดินเท่านั้น<br>' : '') + (bad.length ? `ถ้าทอยได้ ${bad.map(d => `<b class="stp">${d}</b>`).join(' หรือ ')} จะเจอเรื่องใหญ่` : ''); panel.innerHTML = `${msg ? `<div class="ask nr">${msg}</div>` : ''}<div class="rollb"><div class="dc" id="dc">${die(S.last || 1)}</div><button class="big rb">ทอยเต๋า</button></div>`; await press('.rb', panel); $('.rb', panel).disabled = true;
-  const d = await roll($('#dc', panel)); S.last = d; S.rolls++; const m = plan(S, d), stops = [...m.pays, ...(m.will ? [WILL] : [])].sort((a, b) => a - b);
-  for (const q of stops) { await walkTo(q); if (q === WILL) { await doWill(); continue; } await doPay(); await pickCard(q === PAY[0] ? 'เงินเข้าแล้ว รอบนี้เอาไปทำอะไรดี?' : 'รอบนี้เอาเงินไปทำอะไรดี?'); }
+  const d = await roll($('#dc', panel)); S.last = d; S.rolls++; const m = plan(S, d), stops = [...m.pays, ...(m.will ? [m.will] : [])].sort((a, b) => a - b);
+  for (const q of stops) { await walkTo(q); if (q === m.will) { await doWill(); continue; } await doPay(); await pickCard(q === m.pays[0] && S.road.indexOf('p') === q ? 'เงินเข้าแล้ว รอบนี้เอาไปทำอะไรดี?' : 'รอบนี้เอาเงินไปทำอะไรดี?'); }
   if (stops.includes(m.to)) return; await walkTo(m.to); const t = S.road[m.to]; await wait(200);
   if (t === 'e') await event(S.small.shift() || 'wash'); else if (t === 'B') await event(S.big.shift() || S.small.shift() || 'wash');
   if (t !== 'W' && t !== 'F') await pickCard(t === 'n' ? 'รอบนี้เอาเงินไปทำอะไรดี?' : 'ไปต่อ! รอบนี้เอาเงินไปทำอะไรดี?');
 }
-async function game(goal) {
-  if (goal) { S = newGame(goal); GC.once(S, 'เส้นทางชีวิต | เริ่มเล่น'); GC.once(S, 'เส้นทางชีวิต | เป้าหมาย ' + GOALS[goal].n); }
+async function game(goal, life) {
+  if (goal) { S = newGame(goal, life); GC.once(S, 'เส้นทางชีวิต | เริ่มเล่น'); GC.once(S, 'เส้นทางชีวิต | เป้าหมาย ' + GOALS[goal].n); GC.once(S, 'เส้นทางชีวิต | ชีวิต ' + LIFES.find(l => l[0] === life)[1]); }
   stage.classList.remove('ti'); app.classList.remove('home'); unpop(); layout(); drawHud(); drawPyr(); Mus.on = true;
   while (S.ch < 2) { save(); await pickCard(S.ch ? 'ก่อนออกเดินทาง เลือกได้อีก 1 ใบ' : 'ก่อนออกเดินทาง เลือกการ์ด 1 ใบ'); }
-  while (S.pos < LEN) { await turn(); if (S.pos > 17) GC.once(S, 'เส้นทางชีวิต | ถึงครึ่งทาง'); }
+  while (S.pos < lenOf(S)) { await turn(); if (S.pos * 2 >= lenOf(S)) GC.once(S, 'เส้นทางชีวิต | ถึงครึ่งทาง'); }
   await ending();
 }
 
@@ -671,12 +712,13 @@ function lesson() { // หยิบเรื่องที่เสียมา
   const sv = [...h].filter(x => x.st[0]?.[0] !== 'safe').sort((a, b) => b.c0 - b.lost - a.c0 + a.lost)[0]; return sv && sv.c0 - sv.lost > 2 ? { bad: 0, ...sv, f: sv.st.filter(q => q[1]).sort((a, b) => b[1] - a[1])[0][0] } : null;
 }
 const nmC = k => k === 'inv' ? 'ลงทุน' : CD[k].n; // การตัดสินใจครั้งเดียวที่เปลี่ยนผลรอบนี้ คำนวณจากการเล่นรอบเดิมซ้ำจริง
-const chH = c => `<div class="one"><b>${c.g >= S.need ? 'เปลี่ยนแค่ครั้งเดียว ก็ถึงเป้าแล้ว!' : 'ครั้งเดียวที่ช่วยได้มากที่สุด'}</b><p>${c.a === 'c' ? `${c.pos ? `ช่องที่ ${c.pos}` : 'ก่อนออกเดินทาง'} ถ้าเลือก <b class="nw">${nmC(c.alt)}</b> <span class="nw">แทน${nmC(c.k)}</span>` : `ตอน "${EVT[c.k].h.replace('!', '')}" ถ้าบอกว่า <b>เดี๋ยวก่อนนะ!</b>`} <span class="nw">จะจบที่ <b>${c.g} ถุง</b></span></p></div>`;
+const chH = c => `<div class="one"><b>${c.g >= S.need ? 'เปลี่ยนแค่ครั้งเดียว ก็ถึงเป้าแล้ว!' : 'ครั้งเดียวที่ช่วยได้มากที่สุด'}</b><p>${c.a === 'c' ? `${c.pos ? `ช่องที่ ${c.pos}` : 'ก่อนออกเดินทาง'} ถ้าเลือก <b class="nw">${nmC(c.alt)}</b> <span class="nw">แทน${nmC(c.k)}</span>` : `ตอน "${evOf(S, c.k).h.replace('!', '')}" ถ้าบอกว่า <b>เดี๋ยวก่อนนะ!</b>`} <span class="nw">จะจบที่ <b>${c.g} ถุง</b></span></p></div>`;
 async function ending() {
   GC.once(S, 'เส้นทางชีวิต | เล่นจบ'); const w = won(S), g = G(), ch = w ? null : oneChange(S); S.sty = style(S); if (!store.d.sty.includes(S.sty)) store.d.sty.push(S.sty); store.d.run = null; store.d.n = (store.d.n || 0) + 1; store.save(); GC.once(S, 'เส้นทางชีวิต | จบ ' + STY[S.sty][0]); snd(w ? 'tada' : 'sad'); drawHud();
-  pop(`${scene(w ? 'win' : 'lose', S.goal)}<h2>${w ? 'ถึงเป้าหมายแล้ว!' : `ขาดอีก ${S.need - S.g} ถุง`}</h2><p>${w ? g.win : g.lose}</p>${barH(S.g)}<p class="cst">${S.g < 0 ? `ติดหนี้อยู่ ${bagN(-S.g)}` : `เก็บได้ ${bagN(S.g)}`} จากเป้า ${bagN(S.need)}</p>${btn(lesson() || ch ? 'ดูว่าเกิดอะไรขึ้น' : 'ดูว่าคุณเป็นสายไหน')}`, 'ev ' + (w ? 'good' : '')); await press('.big');
-  const l = lesson(); if (!l && ch) { pop(`${scene('lose', S.goal)}<h2>ถ้าย้อนกลับไปได้...</h2>${chH(ch)}${btn('ดูว่าคุณเป็นสายไหน')}`, 'ev'); await press('.big'); } if (l) { const e = EVT[l.k], a = l.bad ? l.lost : l.c0, b = l.bad ? l.alt : l.lost, m = Math.max(a, b, 1), nm = LAYN[l.f], col = (t, v, c) => `<div class="cmp ${c}"><b>${t}</b><div class="cb"><i style="height:${Math.max(4, v / m * 100)}%"></i></div><span>${v ? v + ' ถุง' : 'ไม่เสียเลย'}</span></div>`;
-    snd('whoosh'); pop(`${scene(l.k)}<h2>${l.bad ? 'ถ้าย้อนกลับไปได้...' : 'ดีที่เตรียมไว้!'}</h2><p>${l.bad ? `เรื่องที่ทำให้เสียเงินมากที่สุดคือ <b>${e.h.replace('!', '')}</b>` : `เรื่องที่ฐานช่วยไว้มากที่สุดคือ <b>${e.h.replace('!', '')}</b>`}</p><div class="cmpw">${l.bad ? col('ที่เกิดขึ้นจริง', a, 'r') + col(l.f === 'wait' ? 'ถ้าห้ามไว้ทัน' : `ถ้ามี${nm}`, b, 'g') : col('ค่าเสียหายทั้งหมด', a, 'r') + col('คุณเสียจริง', b, 'g')}</div>${ch ? chH(ch) : l.f === 'wait' ? '' : `<p class="nt">${nm}ก็มีราคานะ ต้องใช้การ์ด 1 ใบแทนการลงทุน${l.f === 'p' || l.f === 'o' ? ' และจ่ายเบี้ยทุกวันเงินเข้า' : ''}</p>`}${btn('ดูว่าคุณเป็นสายไหน')}`, 'ev'); await press('.big'); }
+  pop(`${scene(w ? 'win' : 'lose', g.ic)}<h2>${w ? 'ถึงเป้าหมายแล้ว!' : `ขาดอีก ${S.need - S.g} ถุง`}</h2><p>${w ? g.win : g.lose}</p>${barH(S.g)}<p class="cst">${S.g < 0 ? `ติดหนี้อยู่ ${bagN(-S.g)}` : `เก็บได้ ${bagN(S.g)}`} จากเป้า ${bagN(S.need)}</p>${btn(lesson() || ch ? 'ดูว่าเกิดอะไรขึ้น' : 'ไปต่อ')}`, 'ev ' + (w ? 'good' : '')); await press('.big');
+  const l = lesson(); if (!l && ch) { pop(`${scene('lose', g.ic)}<h2>ถ้าย้อนกลับไปได้...</h2>${chH(ch)}${btn('ไปต่อ')}`, 'ev'); await press('.big'); } if (l) { const e = evOf(S, l.k), a = l.bad ? l.lost : l.c0, b = l.bad ? l.alt : l.lost, m = Math.max(a, b, 1), nm = LAYN[l.f], col = (t, v, c) => `<div class="cmp ${c}"><b>${t}</b><div class="cb"><i style="height:${Math.max(4, v / m * 100)}%"></i></div><span>${v ? v + ' ถุง' : 'ไม่เสียเลย'}</span></div>`;
+    snd('whoosh'); pop(`${scene(l.k)}<h2>${l.bad ? 'ถ้าย้อนกลับไปได้...' : 'ดีที่เตรียมไว้!'}</h2><p>${l.bad ? `เรื่องที่ทำให้เสียเงินมากที่สุดคือ <b>${e.h.replace('!', '')}</b>` : `เรื่องที่ฐานช่วยไว้มากที่สุดคือ <b>${e.h.replace('!', '')}</b>`}</p><div class="cmpw">${l.bad ? col('ที่เกิดขึ้นจริง', a, 'r') + col(l.f === 'wait' ? 'ถ้าห้ามไว้ทัน' : `ถ้ามี${nm}`, b, 'g') : col('ค่าเสียหายทั้งหมด', a, 'r') + col('คุณเสียจริง', b, 'g')}</div>${ch ? chH(ch) : l.f === 'wait' ? '' : `<p class="nt">${nm}ก็มีราคานะ ต้องใช้การ์ด 1 ใบแทนการลงทุน${l.f === 'p' || l.f === 'o' ? ' และจ่ายเบี้ยทุกวันเงินเข้า' : ''}</p>`}${btn('ไปต่อ')}`, 'ev'); await press('.big'); }
+  const W = HEIR[S.will]; snd(W ? 'tada' : 'whoosh'); pop(W ? `${scene(W.sc)}<h2>วันที่คนในบ้านเปิดอ่าน</h2><p>${W.q}</p><p>คุณเขียนไว้ว่า <b>${W.b}</b><br>ทุกคนเลยรู้ว่าคุณตั้งใจอะไร</p>${btn('ดูว่าคุณเป็นสายไหน')}` : `${scene('willNo')}<h2>คนในบ้านยังไม่รู้...</h2><p>แพลนนิ่ง: "ถ้ามีเหลือ เขาอยากให้ใครนะ?"<br>มันนี่: "ไม่เคยบอกไว้เลย"</p><div class="one"><b>ข้อคิดเล็กๆ</b><p>ถ้าไม่ได้เขียนพินัยกรรมไว้ ทรัพย์สินจะแบ่งตามกฎหมาย ซึ่งอาจไม่ตรงกับที่เราตั้งใจ</p></div>${btn('ดูว่าคุณเป็นสายไหน')}`, 'ev wl'); await press('.big');
   await result();
 }
 async function result() {
@@ -696,9 +738,9 @@ async function card(cv) {
   const t = (s, Y, f, c = OL, X = 540, m = 980) => { x.font = f; x.fillStyle = c; x.textAlign = 'center'; x.fillText(s, X, Y, m); };
   x.fillStyle = '#ECE1CC'; x.fillRect(0, 0, 1080, 1350); x.fillStyle = 'rgba(22,22,28,.08)'; for (let a = 15; a < 1080; a += 30) for (let b = 15; b < 1350; b += 30) x.fillRect(a, b, 4, 4);
   t('ฉันใช้เงิน...', 96, '500 48px Kanit,sans-serif', '#6a5a3c'); t(y[0], 236, '700 136px Kanit,sans-serif', '#C8552D'); t(y[1], 322, '600 44px Mali,sans-serif');
-  const faceW = await img(rays('#FBE9B0', '#F5D67C').replace(/330/, '350') + who(y[2], w ? 'happy' : 'think', 190, 165, 1.02) + put(GOALS[S.goal].ic, 520, 165, 2), '0 0 700 350'); x.save(); x.beginPath(); x.roundRect(60, 350, 960, 480, 36); x.clip(); x.drawImage(faceW, 60, 350, 960, 480); x.restore(); x.lineWidth = 9; x.strokeStyle = OL; x.beginPath(); x.roundRect(60, 350, 960, 480, 36); x.stroke();
+  const faceW = await img(rays('#FBE9B0', '#F5D67C').replace(/330/, '350') + who(y[2], w ? 'happy' : 'think', 190, 165, 1.02) + put(G().ic, 520, 165, 2), '0 0 700 350'); x.save(); x.beginPath(); x.roundRect(60, 350, 960, 480, 36); x.clip(); x.drawImage(faceW, 60, 350, 960, 480); x.restore(); x.lineWidth = 9; x.strokeStyle = OL; x.beginPath(); x.roundRect(60, 350, 960, 480, 36); x.stroke();
   const rows = [['จัดเงินใช้', S.l1, '#A9D88F'], ['เงินสำรอง', S.l2ever, '#F7D774'], ['ประกันภัย', S.p + S.o, '#9CCBE8'], ['ลงทุน', S.n, '#CDB4EE'], ['มรดก', S.will ? 1 : 0, '#F7B58C']]; rows.forEach(([n, v, c], i) => { const Y = 1236 - i * 72, a = 330 - i * 50, b = a - 50, X = 370; x.beginPath(); x.moveTo(X - a, Y); x.lineTo(X + a, Y); x.lineTo(X + b, Y - 72); x.lineTo(X - b, Y - 72); x.closePath(); x.fillStyle = v ? c : '#fffdf5'; x.fill(); x.lineWidth = 7; x.setLineDash(v ? [] : [14, 10]); x.strokeStyle = OL; x.stroke(); x.setLineDash([]); t(n + (v > 1 ? ' ×' + v : ''), Y - 22, `700 ${i === 4 ? 32 : 38}px Kanit,sans-serif`, v ? OL : '#857a63', X, 2 * b); });
-  t('เป้าหมาย', 935, '500 40px Kanit,sans-serif', '#6a5a3c', 850); t(GOALS[S.goal].n, 996, '700 56px Kanit,sans-serif', OL, 850, 380); t(w ? 'ถึงแล้ว!' : S.g < 0 ? 'ติดหนี้' : 'เกือบแล้ว', 1090, '700 74px Kanit,sans-serif', w ? '#1c7a45' : '#b3261e', 850, 380); t(`${S.g < 0 ? -S.g : S.g} / ${S.need} ถุง`, 1156, '500 44px Kanit,sans-serif', OL, 850, 380);
+  t('เป้าหมาย', 935, '500 40px Kanit,sans-serif', '#6a5a3c', 850); t(G().n, 996, '700 56px Kanit,sans-serif', OL, 850, 380); t(w ? 'ถึงแล้ว!' : S.g < 0 ? 'ติดหนี้' : 'เกือบแล้ว', 1090, '700 74px Kanit,sans-serif', w ? '#1c7a45' : '#b3261e', 850, 380); t(`${S.g < 0 ? -S.g : S.g} / ${S.need} ถุง`, 1156, '500 44px Kanit,sans-serif', OL, 850, 380);
   t('เส้นทางชีวิต บ้านมันนี่ · แล้วคุณล่ะ สายไหน?', 1308, '700 42px Kanit,sans-serif', '#6a5a3c');
   if (!w && S.g >= 0 && S.g < S.need * .7) { x.fillStyle = '#ECE1CC'; x.fillRect(655, 1025, 390, 84); t('ยังไม่พอ', 1090, '700 74px Kanit,sans-serif', '#b3261e', 850, 380); }
 }
@@ -707,18 +749,20 @@ async function card(cv) {
 const HOW = [
   () => [`<div class="hr"><span class="dc">${die(4)}</span><i>→</i><svg viewBox="-50 -150 100 165" class="hp">${pawn}</svg></div>`, 'ทอยเต๋า แล้วเดิน', 'พาตัวเองไปให้ถึงเส้นชัย'],
   () => [`<div class="hr">${['l2', 'inv', 'p'].map((k, i) => `<span class="mc ${i === 1 ? 'on' : ''}" style="--c:${CD[k].col}">${ic(CD[k].ic)}<b>${CD[k].n}</b></span>`).join('')}</div>`, 'เลือกการ์ด 1 จาก 3 ใบ', 'จะลงทุนให้ถึงเป้าเร็วๆ หรือสร้างฐานไว้กันเรื่องร้ายก็ได้'],
-  () => [`<div class="exw"><p>${ic('virus')}<b>ป่วยหนัก ค่ารักษา ${EVR.sick[1]} ถุง</b></p><div class="ex"><span class="y">${ic('umbP')}มีประกันคน<b>เสีย 1 ถุง</b></span><span class="n">${ic('umbP')}ไม่มี<b>เสีย ${EVR.sick[1]} ถุง</b></span></div></div>`, 'เรื่องร้ายมา ฐานช่วยจ่าย', 'ฐานตรงไหนยังว่าง จะหักจากเงินเป้าหมายของคุณแทน']];
+  () => [`<div class="exw"><p>${ic('virus')}<b>ป่วยหนัก ค่ารักษา ${S ? costOf(S, 'sick') : EVR.sick[1]} ถุง</b></p><div class="ex"><span class="y">${ic('umbP')}มีประกันคน<b>เสีย 1 ถุง</b></span><span class="n">${ic('umbP')}ไม่มี<b>เสีย ${S ? costOf(S, 'sick') : EVR.sick[1]} ถุง</b></span></div></div>`, 'เรื่องร้ายมา ฐานช่วยจ่าย', 'ฐานตรงไหนยังว่าง จะหักจากเงินเป้าหมายของคุณแทน']];
 async function how(first) { for (let i = 0; i < HOW.length; i++) { const [p1, h, t] = HOW[i](); pop(`<p class="nt">วิธีเล่น ${i + 1}/3</p>${p1}<h2>${h}</h2><p>${t}</p>${btn(i < 2 ? 'ต่อไป' : first ? 'เลือกเป้าหมาย' : 'เข้าใจแล้ว')}`, 'hw'); await press('.big'); } unpop(); store.d.how = 1; store.save(); }
 async function menu() { if (!over.hidden) return; pop(`<h2>เมนู</h2>${btn('เล่นต่อ', 'x')}${btn('วิธีเล่น', 'h', 'w')}${btn(mute ? 'เปิดเสียง' : 'ปิดเสียง', 's', 'w')}${btn('เริ่มใหม่ตั้งแต่ต้น', 'r', 'w')}<div class="kl"><p>${ic('bang')} เรื่องไม่คาดคิด</p><p>${ic('storm')} เรื่องใหญ่ เสียเงินเยอะ เจอเมื่อตกช่องนี้พอดี</p><p>${ic('bag')} วันเงินเข้า</p></div>`, 'mnu'); const k = await press('.big'); unpop(); if (k === 'h') await how(); if (k === 's') tgl(); if (k === 'r') { store.d.run = null; store.save(); location.reload(); } }
 async function choose() {
-  pop(`<h2>ชีวิตไหนใกล้ตัวคุณ?</h2><div class="lf">${LIFES.map(([k, n, t, on]) => on ? `<button class="big lfb" data-k="${k}"><b>${n}</b><small>${t}</small></button>` : `<div>${ic('lock')}<span>${n}</span></div>`).join('')}</div><p class="nt">อีก 4 ชีวิต กำลังจะตามมา</p>`, 'ch1'); await press('.lfb');
-  pop(`<h2>คุณเก็บเงินเพื่ออะไร?</h2><div class="gl">${Object.entries(GOALS).map(([k, g]) => `<button class="big glb" data-k="${k}">${ic(g.ic)}<span><b>${g.n}</b><small>เป้า ${NEED[k]} ถุงเงิน</small></span><em>${g.lv}</em></button>`).join('')}</div>`, 'ch1'); return await press('.glb');
+  for (; ;) {
+    pop(`<h2>ชีวิตไหนใกล้ตัวคุณ?</h2><div class="lf">${LIFES.map(([k, n, a, b, i]) => `<button class="big lfb" data-k="${k}">${ic(i)}<span><b>${n}</b><small class="u">${a}</small><small class="d">${b}</small></span></button>`).join('')}</div>`, 'ch1 lv'); const life = await press('.lfb'), L = LIFES.find(l => l[0] === life);
+    pop(`<h2>คุณเก็บเงินเพื่ออะไร?</h2><p class="nt">${L[1]}</p><div class="gl">${Object.keys(GOALS).map(k => { const g = goalOf(life, k); return `<button class="big glb" data-k="${k}">${ic(g.ic)}<span><b>${g.n}</b><small>เป้า ${LIFE[life].need[k]} ถุงเงิน</small></span><em>${g.lv}</em></button>`; }).join('')}</div>${btn('เปลี่ยนชีวิต', 'back', 'w s glb0')}`, 'ch1'); const g = await press('.glb,.glb0'); if (g !== 'back') return [g, life];
+  }
 }
 async function home() {
-  S = null; app.classList.add('home'); Mus.on = false; stage.classList.add('ti'); layout(); drawHud(); pyrEl.innerHTML = talkEl.innerHTML = ''; const R0 = store.d.run?.v === 3 && store.d.run.pos < LEN ? store.d.run : null; S = newGame('home'); S.pos = 0; layout(); S = null;
+  S = null; app.classList.add('home'); Mus.on = false; stage.classList.add('ti'); layout(); drawHud(); pyrEl.innerHTML = talkEl.innerHTML = ''; const R0 = store.d.run?.v >= 3 && store.d.run.pos < lenOf(store.d.run) ? store.d.run : null; S = newGame('home'); S.pos = 0; layout(); S = null;
   fxl.innerHTML = `<div class="hero"><svg viewBox="0 0 700 330">${who('grandpa', 'happy', 70, 175, .62)}${who('grandma', 'happy', 640, 175, .62)}${who('chill', 'happy', 530, 160, .74)}${who('money', 'happy', 318, 170, .7)}${who('planning', 'think', 178, 160, .74)}${who('coin', 'happy', 415, 215, .7)}</svg></div>`;
   panel.innerHTML = `<h1>เงินของคุณ<br>จะไปถึงเป้าหมายไหม?</h1><p>ทอยเต๋า เลือกการ์ด ฟังคำแนะนำจากบ้านมันนี่<br>แล้วดูว่าคุณใช้เงินสายไหน</p>${R0 ? btn('เล่นต่อจากเดิม', 'c') + btn('เริ่มใหม่', 'n', 'w s') : btn('เริ่มเล่น', 'n')}<p class="nt">เล่นราว 5 นาที ไม่จับเวลา</p>`;
-  const k = await press('.big', panel); fxl.innerHTML = ''; wake(); if (k === 'c') { S = R0; game(); return; } if (!store.d.how) await how(1); const g = await choose(); game(g);
+  const k = await press('.big', panel); fxl.innerHTML = ''; wake(); if (k === 'c') { S = R0; S.life ||= 'family'; if (S.will && !HEIR[S.will]) S.will = S.will === 'ลูก' ? 'kid' : 'all'; game(); return; } if (!store.d.how) await how(1); game(...await choose());
 }
 layout(); home(); document.fonts?.ready.then(layout);
 
